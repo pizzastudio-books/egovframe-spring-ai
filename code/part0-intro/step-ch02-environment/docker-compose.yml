@@ -1,0 +1,32 @@
+# =========================================================
+#  2장 — Ollama 로컬 실행 환경 (망분리 시뮬레이션용)
+#  =========================================================
+#  외부 LLM(OpenAI)을 사용하는 dev 프로파일에서는 이 파일을 띄울 필요가 없다.
+#  망분리(airgap) 프로파일을 시연하려면 다음을 수행한다.
+#
+#    docker compose up -d
+#    docker compose exec ollama ollama pull qwen3:4b   # 약 3GB
+#    docker compose logs -f ollama                              # 다운로드 진행 확인
+#
+#  주의: 사내 망분리 환경에서는 미리 모델을 archive 형태로 반입한 뒤
+#  로컬 Ollama 모델 디렉토리에 풀어 두는 패턴이 일반적이다. 15장에서 본격 다룬다.
+# =========================================================
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ch02-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    # GPU가 있다면 다음 주석을 해제. 없으면 CPU로 동작(느림).
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+volumes:
+  ollama_data:

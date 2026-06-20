@@ -1,0 +1,60 @@
+global:
+  registry: ""
+  imagePullSecrets: []
+  storageClass: ""
+
+app:
+  image: egov/spring-ai-app:1.0.0
+  replicas: 3
+  profile: prod-airgap
+  port: 8080
+  resources:
+    requests:
+      cpu: "500m"
+      memory: 1Gi
+    limits:
+      cpu: "2"
+      memory: 4Gi
+  extraEnv: []
+
+redis:
+  image: redis/redis-stack-server:7.2.0-v9
+  storage: 5Gi
+  resources:
+    limits:
+      memory: 1Gi
+
+pgvector:
+  image: pgvector/pgvector:pg16
+  storage: 10Gi
+  database: egov_rag
+  user: egov
+  password: CHANGE_ME_STRONG_PASSWORD
+  resources:
+    limits:
+      memory: 2Gi
+
+ollama:
+  enabled: true
+  image: ollama/ollama:latest
+  replicas: 2
+  model: "qwen3:4b"
+  gpu: true
+  nodeSelector: {}
+  storage: 20Gi
+  resources:
+    limits:
+      memory: 8Gi
+
+networkPolicy:
+  enabled: true
+  dataNamespace: egov-data
+  dnsCidr: 10.0.0.0/8
+
+ingress:
+  enabled: true
+  className: nginx
+  host: egov-springai.intranet.example.go.kr
+  tls:
+    enabled: true
+    secretName: egov-springai-tls

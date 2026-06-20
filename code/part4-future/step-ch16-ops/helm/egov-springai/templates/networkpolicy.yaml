@@ -1,0 +1,27 @@
+{{- if .Values.networkPolicy.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "egov-springai.fullname" . }}-egress-block
+  labels:
+    {{- include "egov-springai.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      app: egov-springai
+  policyTypes:
+    - Egress
+  egress:
+    # (1) Redis·pgvector·Ollama 데이터 네임스페이스
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              name: {{ .Values.networkPolicy.dataNamespace }}
+    # (2) 사내 DNS만 (UDP 53)
+    - to:
+        - ipBlock:
+            cidr: {{ .Values.networkPolicy.dnsCidr }}
+      ports:
+        - port: 53
+          protocol: UDP
+{{- end }}

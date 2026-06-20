@@ -1,0 +1,26 @@
+# =========================================================
+#  3장 — Ollama 로컬 실행 환경 (망분리 시뮬레이션용)
+# =========================================================
+#  2장 docker-compose와 동일 구성. 본 챕터는 데이터베이스·벡터스토어가
+#  아직 필요 없으므로 Ollama 하나만 띄운다. 5장에서 Redis Stack, 6장에서
+#  pgvector가 추가된다.
+# =========================================================
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ch03-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    # GPU가 있다면 다음 주석 해제. 없으면 CPU 동작(느림).
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+volumes:
+  ollama_data:

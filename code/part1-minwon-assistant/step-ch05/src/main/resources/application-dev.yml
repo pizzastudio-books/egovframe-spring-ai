@@ -1,0 +1,27 @@
+# =========================================================
+#  dev 프로파일 — 외부 LLM(OpenAI) 사용
+# =========================================================
+#  2장과 동일한 설정 패턴. 본 챕터에서는 페르소나 분기·시스템 메시지 변경만
+#  있고 LLM 모델 자체의 분기는 변화 없다.
+# =========================================================
+spring:
+  ai:
+    # 어떤 ChatModel 자동 설정을 활성화할지 명시한다. 이 값이 없으면 openai·ollama
+    # 두 스타터가 모두 ChatModel 빈을 만들어 충돌한다(NoUniqueBeanDefinitionException).
+    # dev=openai, airgap=ollama로 갈라 정확히 하나만 활성화한다.
+    model:
+      chat: openai
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      chat:
+        options:
+          model: gpt-4o-mini
+          # 시민 응답은 약간의 다양성, 민원관 응답은 보수적 톤이 필요.
+          # 두 페르소나에 같은 temperature를 두는 것은 의도된 한계다 —
+          # 4장에서 구조화 응답에 맞춰 temperature를 더 낮추고, 9장에서 분기.
+          temperature: 0.3
+    # dev에서는 Ollama를 쓰지 않지만(위 model.chat=openai), 두 스타터가 모두 클래스패스에
+    # 있어 OllamaApi 빈은 생성된다. base-url을 빈 문자열로 두면 OllamaApi 생성이 실패하므로
+    # 기본값을 그대로 둔다. 실제 호출은 일어나지 않는다.
+    ollama:
+      base-url: http://localhost:11434

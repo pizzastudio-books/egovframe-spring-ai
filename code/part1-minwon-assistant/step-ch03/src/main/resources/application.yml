@@ -1,0 +1,45 @@
+# =========================================================
+#  3장 공통 설정 — 모든 프로파일에 적용
+# =========================================================
+#  2장 설정과의 차이:
+#    - 애플리케이션 이름: step-ch02-environment → step-ch03-first-chatbot
+#    - egov.minwon.* 도메인 메타 키 추가
+#  LLM·임베딩 설정은 프로파일별 파일로 분리한다.
+#    - application-dev.yml      : 외부 LLM(OpenAI)
+#    - application-airgap.yml   : 망분리, Ollama 로컬
+# =========================================================
+spring:
+  application:
+    name: step-ch03-first-chatbot
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+
+# 본 챕터에서 도입하는 도메인 메타 — EgovMinwonProperties에 매핑된다.
+# 운영에서는 실제 시청·구청 정보로 교체.
+egov:
+  minwon:
+    org-name: "○○시청"
+    phone: "02-000-0000"
+    default-channel: "온라인"
+
+# Actuator는 health endpoint 정도만 공개
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when-authorized
+
+# 본 서적 공통 로깅 패턴 — MDC traceId·spanId 자리 마련
+logging:
+  level:
+    root: INFO
+    egovframework.springai: DEBUG
+    org.springframework.ai: INFO
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level [%X{traceId:-},%X{spanId:-}] %logger{36} - %msg%n"
+
+server:
+  port: 8080

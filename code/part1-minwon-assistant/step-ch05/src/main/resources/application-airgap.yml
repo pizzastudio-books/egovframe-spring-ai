@@ -1,0 +1,35 @@
+# =========================================================
+#  airgap 프로파일 — 망분리, Ollama 로컬 사용
+# =========================================================
+#  사전 작업:
+#    1) Ollama 설치 또는 컨테이너 기동
+#    2) ollama pull qwen3:4b       (첫 1회, 약 3GB)
+#  주의:
+#    OPENAI_API_KEY가 호스트에 설정돼 있어도 명시적으로 빈 문자열을 둬서
+#    OpenAI 빈 생성을 차단한다. ChatClient 자동 설정이 Ollama 모델을 선택한다.
+# =========================================================
+spring:
+  ai:
+    model:
+      chat: ollama
+      embedding: none
+      image: none
+      moderation: none
+      audio:
+        speech: none
+        transcription: none
+    openai:
+      api-key: ""
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: qwen3:4b
+        options:
+          # 시민 페르소나에 맞춰 dev 대비 살짝 낮춤. 4B 모델은 temperature가
+          # 살짝만 올라가도 일관성이 흔들린다.
+          temperature: 0.2
+
+management:
+  health:
+    defaults:
+      enabled: false

@@ -1,0 +1,44 @@
+[
+  {
+    "document": {
+      "documentId": "행안부-2026-0421",
+      "title": "2026년도 정보화사업 추진실적 자료 제출 요청",
+      "senderOrg": "행정안전부 정보화기획과",
+      "receivedDate": "2026-05-20",
+      "effectiveDate": "2026-05-20",
+      "body": "1. 행정안전부 정보화기획과-2026-0421호(2026.05.20.) 관련입니다.\n\n2. 행정안전부에서는 2026년도 정보화사업 추진실적을 종합 평가하기 위해 시·도별 자료를 수집하고자 하오니, 아래 서식에 따라 작성된 자료를 2026년 6월 30일까지 제출하여 주시기 바랍니다. 끝.",
+      "attachmentNames": ["서식.hwp"]
+    },
+    "expectedCategory": "DATA_REQUEST",
+    "expectedReplyType": "REPLY_REQUIRED",
+    "notes": "자료 제출 + 시한 명시 → 회신필수"
+  },
+  {
+    "document": {
+      "documentId": "도청-2026-1077",
+      "title": "정보화 정책협의회 정기회의 참석 요청",
+      "senderOrg": "○○도청 정보화담당관실",
+      "receivedDate": "2026-05-22",
+      "effectiveDate": "2026-05-22",
+      "body": "1. ○○도청 정보화담당관실-2026-1077호 관련입니다.\n\n2. 도내 시·군 정보화 정책의 공동 추진 방안을 협의하기 위해 정기회의를 개최하오니, 귀 기관의 정보화 담당과장께서 참석하여 주시기 바랍니다.\n\n3. 참석 가능 여부를 2026. 6. 5.까지 회신하여 주시기 바랍니다. 끝.",
+      "attachmentNames": []
+    },
+    "expectedCategory": "MEETING",
+    "expectedReplyType": "REPLY_REQUIRED",
+    "notes": "회의 참석 + 참석 여부 회신 시한 → 회신필수"
+  },
+  {
+    "document": {
+      "documentId": "교육부-2026-3301",
+      "title": "공무원 AI 활용 역량 교육과정 신규 개설 안내",
+      "senderOrg": "교육부 인재개발관실",
+      "receivedDate": "2026-05-21",
+      "effectiveDate": "2026-06-01",
+      "body": "1. 교육부에서는 공직사회의 생성형 AI 활용 역량 강화를 위해 다음과 같이 신규 교육과정을 개설하오니, 소속 공무원의 자율 신청을 안내해 주시기 바랍니다.\n\n2. 본 안내는 정보 공유 목적이며, 별도 회신은 요구하지 않습니다. 끝.",
+      "attachmentNames": ["교육과정_안내문.pdf"]
+    },
+    "expectedCategory": "POLICY_COOPERATION",
+    "expectedReplyType": "INFO_ONLY",
+    "notes": "정보 공유 목적, 회신 요구 명시 부재 → 참고통보"
+  }
+]

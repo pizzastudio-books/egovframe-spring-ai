@@ -1,0 +1,43 @@
+global:
+  scrape_interval: 30s
+  evaluation_interval: 30s
+  external_labels:
+    org: '○○시청'
+    env: 'prod-airgap'
+
+rule_files:
+  - alerts.yml
+
+scrape_configs:
+  - job_name: 'egov-springai-app'
+    metrics_path: '/actuator/prometheus'
+    scrape_interval: 15s
+    static_configs:
+      - targets: ['egov-springai-app:8080']
+        labels:
+          service: 'egov-springai-app'
+          part: '1-2-3'
+
+  - job_name: 'redis'
+    static_configs:
+      - targets: ['redis:6379']
+
+  - job_name: 'pgvector'
+    static_configs:
+      - targets: ['pgvector:5432']
+
+  # Ollama (망분리 LLM)
+  - job_name: 'ollama'
+    static_configs:
+      - targets: ['ollama:11434']
+
+  # Prometheus 자체
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+# 사내 알림 채널 (운영 시 추가)
+# alerting:
+#   alertmanagers:
+#     - static_configs:
+#         - targets: ['alertmanager:9093']

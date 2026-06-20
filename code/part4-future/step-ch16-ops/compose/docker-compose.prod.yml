@@ -1,0 +1,115 @@
+services:
+  egov-springai-app:
+    image: ${REGISTRY:-harbor.intranet.example.go.kr}/egov/spring-ai-app:1.0.0
+    container_name: egov-springai-app
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      SPRING_PROFILES_ACTIVE: prod-airgap
+      JAVA_TOOL_OPTIONS: "-Xms512m -Xmx2048m -Duser.timezone=Asia/Seoul -Dfile.encoding=UTF-8"
+    ports:
+      - "8080:8080"
+    depends_on:
+      redis: { condition: service_healthy }
+      pgvector: { condition: service_healthy }
+      ollama: { condition: service_started }
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 2G
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: ${REGISTRY:-harbor.intranet.example.go.kr}/library/redis-stack:7.2.0-v9
+    container_name: egov-redis
+    restart: unless-stopped
+    volumes:
+      - redis-data:/data
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  pgvector:
+    image: ${REGISTRY:-harbor.intranet.example.go.kr}/library/pgvector:pg16
+    container_name: egov-pgvector
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - pgvector-data:/var/lib/postgresql/data
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Ollama (망분리 LLM)
+  ollama:
+    image: ${REGISTRY:-harbor.intranet.example.go.kr}/library/ollama:latest
+    container_name: egov-ollama
+    restart: unless-stopped
+    volumes:
+      - ollama-data:/root/.ollama  # 모델 파일 사전 반입 PV
+    deploy:
+      resources:
+        limits:
+          memory: 8G
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  # Prometheus (관측 — 본 챕터 신규)
+  prometheus:
+    image: ${REGISTRY:-harbor.intranet.example.go.kr}/library/prometheus:v2.55.0
+    container_name: egov-prometheus
+    restart: unless-stopped
+    volumes:
+      # compose/ 기준 상대경로. prometheus.yml + alerts.yml을 함께 마운트
+      - ../prometheus:/etc/prometheus:ro
+      - prometheus-data:/prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+    ports:
+      - "9090:9090"
+
+  # Grafana (대시보드)
+  grafana:
+    image: ${REGISTRY:-harbor.intranet.example.go.kr}/library/grafana:11.4.0
+    container_name: egov-grafana
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+    volumes:
+      # 데이터소스·대시보드 자동 프로비저닝 (compose/ 기준 상대경로)
+      - ../grafana/provisioning:/etc/grafana/provisioning:ro
+      - ../grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+
+volumes:
+  redis-data:
+  pgvector-data:
+  ollama-data:
+  prometheus-data:
+  grafana-data:

@@ -1,0 +1,47 @@
+# =========================================================
+#  airgap 프로파일 — 망분리 환경, Ollama 로컬 사용
+#  =========================================================
+#  사용 조건:
+#    - 로컬 또는 사내 Ollama가 11434 포트에서 동작 중
+#    - 외부 LLM 호출 불가 (OpenAI 키가 없거나 외부망 차단)
+#  사전 작업:
+#    1) Ollama 설치 (https://ollama.ai)
+#    2) ollama pull qwen3:4b       # 약 3GB 다운로드
+#  주의:
+#    OPENAI_API_KEY가 설정되어 있어도, openai.api-key를 명시적으로 비워 두어
+#    OpenAI ChatModel 빈이 생성되지 않게 한다. 그래야 ChatClient 자동 설정이
+#    Ollama 모델을 선택한다.
+# =========================================================
+spring:
+  ai:
+    model:
+      chat: ollama
+      embedding: none
+      image: none
+      moderation: none
+      audio:
+        speech: none
+        transcription: none
+    # 외부 LLM 완전 차단
+    openai:
+      api-key: ""
+
+    # 망분리용 LLM — Ollama
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        # qwen3:4b
+        #   - 약 3GB의 4비트 양자화 모델
+        #   - 한국어 응답 품질이 4B 모델 중 우수
+        #   - RTX 4090 한 장 또는 CPU 16GB 환경에서 동작
+        #   - 6장에서 다른 한국어 sLLM(EXAONE·HyperCLOVA X 등)과 본격 비교
+        model: qwen3:4b
+        options:
+          temperature: 0.2
+
+# 망분리 환경에서는 외부 호출이 0건이 되어야 한다.
+# Actuator의 외부 의존 health check도 비활성화한다.
+management:
+  health:
+    defaults:
+      enabled: false

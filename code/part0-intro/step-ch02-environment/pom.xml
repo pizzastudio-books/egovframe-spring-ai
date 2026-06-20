@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  2장 — eGovFrame 5.0 + Spring AI 통합 환경 구축
+  ============================================
+  이 모듈은 본 서적의 첫 완결형 프로젝트다. 다음을 검증하는 것이 목적이다.
+    1. eGovFrame 5.0 부모 POM 위에서 Spring AI 1.0.8 의존성이 정상 해석되는가
+    2. 외부 LLM(OpenAI) ↔ 망분리 LLM(Ollama)을 프로파일로 전환 가능한가
+    3. ChatClient를 통한 첫 호출이 성공하는가
+
+  버전·의존성 베이스라인:  manuscript/resources/baseline.md
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+      eGovFrame 5.0.0 Final 부모 POM
+      ↓ Spring Boot 3.5.6, Spring Framework 6.2.11, Java 17, Spring AI BOM 등을
+        모두 이 부모에서 관리한다. 자식 POM은 의존성 버전을 명시하지 않는다.
+    -->
+    <parent>
+        <groupId>org.egovframe.boot</groupId>
+        <artifactId>egovframe-boot-starter-parent</artifactId>
+        <version>5.0.0</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>egovframework.springai</groupId>
+    <artifactId>step-ch02-environment</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <name>step-ch02-environment</name>
+    <description>2장 — eGovFrame + Spring AI 통합 환경 첫 셋업</description>
+
+    <properties>
+        <!-- 본 서적 전체에서 Java 17 LTS로 고정. eGovFrame 5.0 공식 샘플과 동일. -->
+        <java.version>17</java.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- eGovFrame 5.0 부모 POM은 spring.ai.version=1.0.1을 핀한다. 이 책의 베이스라인인
+             1.0.8(1.0 라인 최신 안정판)로 올려 고정한다. 부모가 관리하는 spring-ai 아티팩트가
+             모두 이 값으로 해석된다. -->
+        <spring.ai.version>1.0.8</spring.ai.version>
+    </properties>
+
+    <dependencies>
+        <!-- ===== Spring Boot 스타터 ===== -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+        <!-- ===== Spring AI 핵심 =====
+             ChatClient·ChatModel·PromptTemplate 등 텍스트 대화의 표준 API를 제공한다. -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-client-chat</artifactId>
+        </dependency>
+
+        <!-- ===== LLM 모델 스타터 — OpenAI =====
+             외부망(개발·검증) 환경에서 사용. OPENAI_API_KEY 환경변수가 있을 때만 동작. -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-starter-model-openai</artifactId>
+            <version>${spring.ai.version}</version>
+        </dependency>
+
+        <!-- ===== LLM 모델 스타터 — Ollama =====
+             망분리(airgap) 환경에서 사용. 로컬 11434 포트에서 동작 가정. -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-starter-model-ollama</artifactId>
+        </dependency>
+
+        <!-- ===== eGovFrame 실행환경 =====
+             EgovAbstractServiceImpl, EgovUserDetailsHelper 등 표준 컴포넌트.
+             본 챕터는 가장 가벼운 mvc만 의존한다. 다른 챕터에서 점진 확장. -->
+        <dependency>
+            <groupId>org.egovframe.rte</groupId>
+            <artifactId>egovframe-rte-ptl-mvc</artifactId>
+        </dependency>
+
+        <!-- ===== Lombok ===== -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- ===== 테스트 ===== -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

@@ -1,0 +1,21 @@
+# =========================================================
+#  dev 프로파일 — 외부 LLM(OpenAI) + 외부 임베딩
+# =========================================================
+spring:
+  ai:
+    model:
+      chat: openai
+      embedding: openai
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      chat:
+        options:
+          model: gpt-4o-mini
+          temperature: 0.3
+      embedding:
+        # 1536차원, 한국어 품질·비용 균형 우수.
+        # 차원이 pgvector dimensions와 일치해야 한다 (application.yml: 1536).
+        options:
+          model: text-embedding-3-small
+    ollama:
+      base-url: http://localhost:11434

@@ -1,0 +1,25 @@
+# =========================================================
+#  4장 — Ollama 로컬 실행 환경 (망분리 시뮬레이션용)
+# =========================================================
+#  3장 docker-compose와 동일. 4장은 구조화 응답이 추가되지만 외부 의존
+#  서비스는 변경 없음. 5장에서 Redis Stack, 6장에서 pgvector가 추가된다.
+# =========================================================
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ch04-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    # GPU가 있다면 다음 주석 해제. 없으면 CPU 동작(느림).
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+volumes:
+  ollama_data:

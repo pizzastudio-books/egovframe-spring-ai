@@ -1,0 +1,67 @@
+groups:
+  - name: egov-springai-slo
+    rules:
+      - alert: HighLlmCallFailureRate
+        expr: |
+          sum(rate(llm_call_total{status="failure"}[5m]))
+            / sum(rate(llm_call_total[5m])) > 0.01
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "LLM 호출 실패율 1% 초과 ({{ $value | humanizePercentage }})"
+
+      - alert: HighLlmLatencyP95
+        expr: |
+          histogram_quantile(0.95, sum(rate(llm_call_latency_ms_bucket[5m])) by (le)) > 5000
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "LLM p95 지연 5초 초과 ({{ $value }}ms)"
+
+      - alert: LowSemanticCacheHitRate
+        expr: |
+          sum(rate(cache_hit_total{result="hit"}[30m]))
+            / sum(rate(cache_hit_total[30m])) < 0.2
+        for: 30m
+        labels:
+          severity: info
+        annotations:
+          summary: "시맨틱 캐시 적중률 20% 미만 ({{ $value | humanizePercentage }})"
+
+      - alert: HighNoEvidenceRate
+        expr: |
+          sum(rate(rag_search_total{result="no_evidence"}[1h]))
+            / sum(rate(rag_search_total[1h])) > 0.3
+        for: 1h
+        labels:
+          severity: warning
+        annotations:
+          summary: "NO_EVIDENCE 비율 30% 초과 ({{ $value | humanizePercentage }})"
+
+      - alert: DailyTokenCostBudgetExceeded
+        expr: increase(llm_cost_usd_total[24h]) > 50
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "일일 LLM 비용 예산(50 USD) 초과 (${{ $value }})"
+
+  - name: egov-springai-infra
+    rules:
+      - alert: HighGpuMemoryUsage
+        expr: ollama_gpu_memory_bytes / ollama_gpu_memory_max_bytes > 0.9
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Ollama GPU 메모리 90% 초과"
+
+      - alert: AppDown
+        expr: up{job="egov-springai-app"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "egov-springai-app 스크레이프 실패"

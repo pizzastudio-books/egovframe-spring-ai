@@ -1,0 +1,23 @@
+# Spring AI 2.0 + Spring Boot 4.0 데모 설정
+#
+# 본 모듈은 본 서적 베이스라인(eGovFrame 5.0)과 분리된 별도 프로젝트.
+# 외부망 환경에서만 동작 (망분리 시나리오는 15장 본격).
+
+spring:
+  application:
+    name: step-ch14-spring-ai-2-preview
+
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      chat:
+        options:
+          model: gpt-4o-mini
+          temperature: 0.2
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.example.springai2demo: DEBUG

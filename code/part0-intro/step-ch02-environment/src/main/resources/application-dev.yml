@@ -1,0 +1,30 @@
+# =========================================================
+#  dev 프로파일 — 외부 LLM(OpenAI) 사용
+#  =========================================================
+#  사용 조건:
+#    - OPENAI_API_KEY 환경변수가 설정되어 있을 것
+#    - 외부 인터넷이 가능한 환경
+#  적용 시점:
+#    - 로컬 개발 시
+#    - 외부 API 호출이 허용되는 검증/스테이지 환경
+# =========================================================
+spring:
+  ai:
+    model:
+      chat: openai
+      embedding: openai
+    # OpenAI ChatModel 활성화. spring-ai-starter-model-openai 의존성이 있을 때만 동작.
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      chat:
+        options:
+          # 본 서적 전체에서 행정 답변용 모델로 GPT-4o-mini를 베이스라인으로 채택.
+          # 비용·지연시간·한국어 품질의 균형이 가장 좋다.
+          model: gpt-4o-mini
+          # 행정 답변은 보수적 톤이 필요하므로 temperature를 낮게.
+          # 1장에서 설명한 "샘플링 옵션" 중 가장 자주 만지는 값이다.
+          temperature: 0.2
+
+    # 망분리용 Ollama는 dev에서는 비활성화. 의존성이 있어도 base-url이 없으면 빈이 생성되지 않는다.
+    ollama:
+      base-url: http://localhost:11434

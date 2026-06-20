@@ -1,0 +1,21 @@
+# 검증용 인프라 — 컨텍스트 기동/통합 검증에 필요한 Redis + pgvector.
+# 사용: docker compose -f code/docker-compose.verify.yml up -d
+# (각 장의 운영용 docker-compose.yml과 별개. 검증 전용.)
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+  pgvector:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: egov_rag
+      POSTGRES_USER: egov
+      POSTGRES_PASSWORD: egov
+    ports:
+      - "5432:5432"
+    command: >
+      bash -c "docker-entrypoint.sh postgres &
+               until pg_isready -U egov -d egov_rag; do sleep 1; done;
+               psql -U egov -d egov_rag -c 'CREATE EXTENSION IF NOT EXISTS vector;';
+               wait"

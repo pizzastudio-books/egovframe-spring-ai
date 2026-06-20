@@ -1,0 +1,44 @@
+# =========================================================
+#  5장 — Redis Stack + Ollama
+# =========================================================
+#  4장 docker-compose에 Redis Stack 7+를 추가했다. Redis Stack은
+#  RediSearch·RedisJSON 모듈을 포함하며, Spring AI Redis ChatMemoryRepository가
+#  의존한다. 일반 Redis 7도 동작은 하지만, 6장에서 도입하는 Redis Semantic Cache
+#  관련 모듈을 위해 Stack을 통일해 둔다.
+#
+#  망분리 환경에서는 redis/redis-stack-server 이미지를 사내 archive로 반입한다.
+# =========================================================
+services:
+  redis:
+    image: redis/redis-stack:7.2.0-v9
+    container_name: ch05-redis-stack
+    ports:
+      - "6379:6379"
+      # Redis Stack 관리 UI(8001) — 학습용이며 운영에선 외부 노출 금지.
+      - "8001:8001"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ch05-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+volumes:
+  redis_data:
+  ollama_data:

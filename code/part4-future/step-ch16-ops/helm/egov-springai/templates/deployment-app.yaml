@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "egov-springai.fullname" . }}-app
+  labels:
+    {{- include "egov-springai.labels" . | nindent 4 }}
+    app.kubernetes.io/component: app
+spec:
+  replicas: {{ .Values.app.replicas }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ .Release.Name }}
+      app.kubernetes.io/component: app
+  template:
+    metadata:
+      labels:
+        {{- include "egov-springai.labels" . | nindent 8 }}
+        app.kubernetes.io/component: app
+        app: egov-springai
+    spec:
+      {{- with .Values.global.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: app
+          image: "{{ if .Values.global.registry }}{{ .Values.global.registry }}/{{ end }}{{ .Values.app.image }}"
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: {{ .Values.app.port }}
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: {{ .Values.app.profile | quote }}
+            - name: JAVA_TOOL_OPTIONS
+              value: "-Duser.timezone=Asia/Seoul -Dfile.encoding=UTF-8"
+            - name: SPRING_DATA_REDIS_HOST
+              value: {{ include "egov-springai.fullname" . }}-redis
+            - name: SPRING_DATASOURCE_URL
+              value: "jdbc:postgresql://{{ include "egov-springai.fullname" . }}-pgvector:5432/{{ .Values.pgvector.database }}"
+            - name: SPRING_DATASOURCE_USERNAME
+              value: {{ .Values.pgvector.user | quote }}
+            - name: SPRING_DATASOURCE_PASSWORD
+              value: {{ .Values.pgvector.password | quote }}
+            {{- if .Values.ollama.enabled }}
+            - name: SPRING_AI_OLLAMA_BASE_URL
+              value: "http://{{ include "egov-springai.fullname" . }}-ollama:11434"
+            - name: SPRING_AI_OLLAMA_CHAT_MODEL
+              value: {{ .Values.ollama.model | quote }}
+            {{- end }}
+            {{- with .Values.app.extraEnv }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+          resources:
+            {{- toYaml .Values.app.resources | nindent 12 }}
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: {{ .Values.app.port }}
+            initialDelaySeconds: 20
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /actuator/health
+              port: {{ .Values.app.port }}
+            initialDelaySeconds: 60
+            periodSeconds: 30

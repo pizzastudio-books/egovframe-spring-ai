@@ -1,0 +1,33 @@
+# airgap(prod) 오버라이드 — 망분리 운영. 외부망 호출 0건.
+# 사용: helm install egov ./egov-springai -f values.yaml -f values-airgap.yaml
+
+global:
+  # 사내 컨테이너 레지스트리(외부 출처 0건)
+  registry: harbor.intranet.example.go.kr
+  imagePullSecrets:
+    - name: harbor-cred
+  storageClass: csi-rbd   # 사내 표준 StorageClass
+
+app:
+  replicas: 3
+  profile: prod-airgap
+
+ollama:
+  enabled: true
+  replicas: 2
+  gpu: true
+  nodeSelector:
+    nvidia.com/gpu: "present"   # GPU 노드에만 스케줄
+
+networkPolicy:
+  enabled: true
+  dataNamespace: egov-data
+  dnsCidr: 10.0.0.0/8
+
+ingress:
+  enabled: true
+  className: nginx
+  host: egov-springai.intranet.example.go.kr
+  tls:
+    enabled: true
+    secretName: egov-springai-tls

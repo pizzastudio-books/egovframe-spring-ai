@@ -1,0 +1,51 @@
+# =========================================================
+#  5장 공통 설정 — 모든 프로파일에 적용
+# =========================================================
+#  4장 설정과의 차이:
+#    - 애플리케이션 이름: step-ch04-structured-output → step-ch05-memory-advisor
+#    - spring.data.redis.* 추가 — ChatMemoryRepository(Redis) 자동 설정
+#    - logging.pattern에 auditId MDC 키 추가
+# =========================================================
+spring:
+  application:
+    name: step-ch05-memory-advisor
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+
+  # ===== Redis Stack — ChatMemoryRepository 백엔드 =====
+  # docker-compose의 redis 서비스에 연결. 망분리 환경에서는 사내 Redis로 교체.
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      # Redis 인증이 있는 환경에서만 채운다. 망분리에선 보통 사내 PW 정책 적용.
+      password: ${REDIS_PASSWORD:}
+      timeout: 3s
+      connect-timeout: 3s
+
+egov:
+  minwon:
+    org-name: "○○시청"
+    phone: "02-000-0000"
+    default-channel: "온라인"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when-authorized
+
+logging:
+  level:
+    root: INFO
+    egovframework.springai: DEBUG
+    org.springframework.ai: INFO
+  pattern:
+    # auditId MDC 키 추가 — AuditLogAdvisor가 부착한 호출 ID가 모든 로그에 노출됨
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level [audit=%X{auditId:-},%X{traceId:-}] %logger{36} - %msg%n"
+
+server:
+  port: 8080
