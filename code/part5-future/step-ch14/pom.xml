@@ -4,8 +4,8 @@
   ============================================
   본 모듈은 이 책 1~13장과 완전히 분리된 별도 베이스라인이다.
 
-  - Spring Boot 4.0 (eGovFrame 5.0와 호환 불가, 차세대 대비)
-  - Spring AI 2.0 GA
+  - Spring Boot 4.0 (eGovFrame 5.0과 호환 불가, 차세대 대비)
+  - Spring AI 2.0.0-M8 (마일스톤)
   - Java 21 (Spring Boot 4.0 최소 요구)
   - Jackson 3 (Spring Boot 4.0 표준)
   - 일반 vanilla 프로젝트 (egovframe-boot-starter-parent 미사용)
@@ -13,7 +13,7 @@
   본 모듈의 목적:
     1. 2, 3부의 핵심 코드 일부를 2.0으로 재작성
     2. 1.x → 2.0 호환성 매핑 예시
-    3. 책의 수명을 2~3년 확보 (eGovFrame 차세대 대비)
+    3. eGovFrame 차세대 버전 대비
 
   베이스라인 차이는 부록 D 마이그레이션 가이드에서 본격 정리.
 -->

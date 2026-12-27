@@ -5,7 +5,7 @@
 이 책 1~13장의 베이스라인(eGovFrame 5.0 + Spring Boot 3.5.6 + Spring AI 1.0.x)과 **완전히 분리된 별도 프로젝트**다. eGovFrame이 차세대(Spring Boot 4.0 기반)로 가는 시점을 대비한 학습용 모듈.
 
 - Spring Boot **4.0**
-- Spring AI **2.0**
+- Spring AI **2.0.0-M8**
 - Java **21** (Spring Boot 4.0 최소 요구)
 - Jackson **3** (Spring Boot 4.0 표준)
 - eGovFrame 부모 POM **미사용** (호환 불가)
@@ -19,7 +19,8 @@ mvn spring-boot:run
 ```
 
 ```bash
-curl 'http://localhost:8080/api/v2/migrate/hello?msg=주민등록증 재발급 절차'
+curl -G 'http://localhost:8080/api/v2/migrate/hello' \
+  --data-urlencode 'msg=주민등록증 재발급 절차'
 ```
 
 ## 1.x ↔ 2.0 핵심 차이

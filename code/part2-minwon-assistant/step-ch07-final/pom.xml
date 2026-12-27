@@ -3,15 +3,14 @@
   7장: 법령, 조례 검색 품질과 근거 인용 (2부 최종)
   ============================================
   이 모듈은 6장 step-ch06의 RAG 위에
-  메타 필터링, 하이브리드 검색, 리랭킹, 근거 인용 의무화를 얹은
+  메타 필터링, 하이브리드 검색, 근거 인용을 추가한
   2부 완성형 민원, 법령 어시스턴트다.
 
   6장 대비 추가된 것:
     1. EgovMetadataFilterBuilder: 시행일, 법령ID, 부서 기반 검색 필터
     2. KeywordHybridRetriever: pgvector 시맨틱 검색 + 조항 키워드 매칭 결합
-    3. BgeRerankerService: 검색 결과를 BGE Reranker(또는 외부 API)로 재정렬
-    4. CitedAnswerAdvisor: 답변에 [근거: ...] 자동 부착, 검색 결과 0개면 답변 거부
-    5. /api/v1/minwon/retrieval/inspect: 검색 결과 디버깅 엔드포인트
+    3. CitedAnswerService: 답변과 근거 조항(citations)을 함께 반환, 검색 결과가 없으면 정형 안내문 반환
+    4. /api/v1/minwon/retrieval/inspect: 검색 결과 디버깅 엔드포인트
 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -35,7 +34,7 @@
     <artifactId>step-ch07-final-retrieval-quality</artifactId>
     <version>1.0.0-SNAPSHOT</version>
     <name>step-ch07-final-retrieval-quality</name>
-    <description>7장: 법령, 조례 검색 품질과 근거 인용 (1부 완성형)</description>
+    <description>7장: 법령, 조례 검색 품질과 근거 인용 (2부 완성형)</description>
 
     <properties>
         <java.version>17</java.version>

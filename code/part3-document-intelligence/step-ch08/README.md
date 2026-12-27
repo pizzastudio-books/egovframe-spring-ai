@@ -103,7 +103,7 @@ mvn test
 | 도메인 | 시민 민원 분류 1건 | 수신 공문 분석 (분류+요약+결정+회신+부서 후보) |
 | 응답 객체 | `MinwonClassification` (단일 평면) | `DocumentAnalysis` (리스트 + 중첩 record 2개) |
 | 답변 | 시민 답변 + Citation | 답신 초안 + ReferencedSource |
-| ChatClient | citizen/officer/classifier | + documentAnalysis / replyDraft |
+| ChatClient | citizen/cited/officer/classifier | + documentAnalysis / replyDraft |
 | 새 패키지 | - | `egovframework.springai.document.*` |
 | RAG 재사용 | - | `KeywordHybridRetriever`, `EgovMetadataFilterBuilder` 그대로 |
 
@@ -111,7 +111,7 @@ mvn test
 
 1. **복잡 구조화 응답의 표준**. 리스트 2개 + 중첩 record 2개. Bean Validation의 `@Valid`로 중첩 검증 트리거.
 2. **필드 간 의존성 검증**. `DocumentAnalysis#isInternallyConsistent()`: Bean Validation으로 표현 곤란한 규칙은 도메인 메서드에 둔다.
-3. **RAG 코어 재사용**. 2부에서 만든 검색, 필터, 청킹이 도메인을 가로질러 가치를 만든다. 3부에서 새 인프라를 만들지 않는다.
+3. **RAG 코어 재사용**. 2부에서 만든 검색, 필터, 청킹이 다른 업무에서도 그대로 재사용된다. 3부에서 새 인프라를 만들지 않는다.
 4. **분석 vs 초안 분리**. 분석은 항상, 초안은 회신 필요할 때만. 토큰 비용 절반 이하.
 5. **Human-in-the-loop**. 답신 초안에 `[담당자 확인 필요: ...]` 마커 + ReferencedSource 노출. 검토 전 발송 금지가 이 책의 일관 원칙.
 

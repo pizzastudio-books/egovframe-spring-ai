@@ -13,7 +13,7 @@
 |------|-----------|
 | Java | 17 LTS (Temurin 또는 OpenJDK 권장) |
 | Maven | 3.9+ |
-| Docker (옵션) | 망분리 예시 시 Ollama 컨테이너 기동 |
+| Docker (옵션) | 망분리 환경을 실습할 때 Ollama 컨테이너 기동 |
 | OpenAI API Key (옵션) | 외부망 dev 프로파일 사용 시 |
 
 ## 실행 방법
@@ -36,7 +36,8 @@ mvn spring-boot:run -Dspring-boot.run.profiles=dev
 다른 터미널에서 동작 확인:
 
 ```bash
-curl 'http://localhost:8080/api/v1/hello?msg=주민등록증 재발급 절차를 알려주세요'
+curl -G 'http://localhost:8080/api/v1/hello' \
+  --data-urlencode 'msg=주민등록증 재발급 절차를 알려주세요'
 ```
 
 ### 2-B. 망분리(Ollama)로 실행
@@ -62,7 +63,7 @@ mvn test
 
 ## 이전 단계와의 차이
 
-이 장은 이 책의 **첫 코드 프로젝트**다. 이전 단계가 없다. 다음 장(`step-ch03-first-chatbot`)는 이 프로젝트의 ChatClient 위에 PromptTemplate과 시스템 메시지를 본격 활용한 민원 응답 챗봇을 얹는다.
+이 장은 이 책의 **첫 코드 프로젝트**다. 이전 단계가 없다. 다음 장(`step-ch03`)에서는 이 프로젝트의 ChatClient에 PromptTemplate과 시스템 메시지를 적용해 민원 응답 챗봇을 만든다.
 
 ## 학습 포인트
 

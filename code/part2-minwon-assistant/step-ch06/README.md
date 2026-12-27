@@ -31,7 +31,7 @@ curl -X POST http://localhost:8080/api/v1/minwon/rag/ingest/text \
   -H 'Content-Type: application/json' \
   -d @- << 'EOF'
 {
-  "body": "제1조(목적) 이 조례는 ○○시민의 자전거 이용을 활성화하여 ...",
+  "body": "제1조(목적) 이 조례는 ○○시민의 자전거 이용을 활성화하는 데에 필요한 사항을 정함을 목적으로 한다.\n제3조(시장의 책무) 시장은 자전거 이용을 활성화하기 위하여 다음 각 호의 사항을 추진하여야 한다.\n① 자전거도로의 신설·확충 및 정비\n② 자전거 보관시설의 설치 및 관리",
   "metadata": {
     "lawId": "○○시 자전거 이용 활성화 조례",
     "effectiveDate": "2024-03-01"
@@ -40,18 +40,19 @@ curl -X POST http://localhost:8080/api/v1/minwon/rag/ingest/text \
 EOF
 ```
 
-또는 classpath 자원 적재:
+PDF 적재(준비한 파일의 경로를 지정한다):
 
 ```bash
 curl -X POST http://localhost:8080/api/v1/minwon/rag/ingest/pdf \
   -H 'Content-Type: application/json' \
-  -d '{"path": "classpath:data/sample-jorye.txt", "metadata": {"source": "sample"}}'
+  -d '{"path": "/data/jorye.pdf", "metadata": {"source": "sample"}}'
 ```
 
 RAG 답변 시연:
 
 ```bash
-curl 'http://localhost:8080/api/v1/minwon?persona=citizen&q=자전거도로 정비는 누가 하나요?'
+curl -G 'http://localhost:8080/api/v1/minwon?persona=citizen' \
+  --data-urlencode 'q=자전거도로 정비는 누가 하나요?'
 # → "제3조 시장의 책무에 따라 시장은 자전거도로의 신설, 확충 및 정비를 ..."
 ```
 

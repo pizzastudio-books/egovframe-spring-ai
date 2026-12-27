@@ -8,6 +8,8 @@ import egovframework.springai.document.batch.DocumentBatchService;
 import egovframework.springai.document.domain.OfficialDocument;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -79,7 +81,7 @@ public class EgovDocumentBatchController {
                     "jobId", jobId
             ));
         }
-        Map<String, Object> body = new LinkedHashMap<>();   // 진행 중에는 finishedAt이 null
+        Map<String, Object> body = new LinkedHashMap<>();
         body.put("jobId", status.jobId());
         body.put("status", status.status());
         body.put("total", status.total());
@@ -87,7 +89,7 @@ public class EgovDocumentBatchController {
         body.put("failed", status.failed());
         body.put("progress", status.progressLabel());
         body.put("startedAt", status.startedAt());
-        body.put("finishedAt", status.finishedAt());
+        body.put("finishedAt", status.finishedAt());   // 진행 중에는 null
         body.put("deadLetterCount", deadLetterStore.size(jobId));
         return ResponseEntity.ok(body);
     }
@@ -112,7 +114,7 @@ public class EgovDocumentBatchController {
 
     /** 배치 요청 본문. */
     public record BatchSubmitRequest(
-            @Valid @NotEmpty List<OfficialDocument> documents
+            @NotEmpty @Size(max = 10_000) List<@NotNull @Valid OfficialDocument> documents
     ) {
     }
 }

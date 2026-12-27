@@ -15,6 +15,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.time.LocalDateTime;
+import java.util.Collections;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
@@ -63,6 +64,29 @@ class EgovDocumentBatchControllerTest {
         mvc.perform(post("/api/v2/documents/batch")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"documents\": []}"))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    @DisplayName("목록에 빈 문서가 있으면 접수하지 않는다")
+    void rejectsNullDocument() throws Exception {
+        mvc.perform(post("/api/v2/documents/batch")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"documents\": [null]}"))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    @DisplayName("10,000건을 초과하면 접수하지 않는다")
+    void rejectsTooManyDocuments() throws Exception {
+        String document = """
+                {"documentId": "D", "title": "제목", "senderOrg": "기관",
+                 "receivedDate": "2026-05-20", "body": "본문"}""";
+        String documents = String.join(",", Collections.nCopies(10_001, document));
+
+        mvc.perform(post("/api/v2/documents/batch")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"documents\": [" + documents + "]}"))
                 .andExpect(status().isBadRequest());
     }
 

@@ -56,7 +56,8 @@ curl -X POST http://localhost:8080/api/v1/minwon/classify \
 3장 대화 엔드포인트도 동일하게 동작:
 
 ```bash
-curl 'http://localhost:8080/api/v1/minwon?persona=citizen&q=주민등록증을 잃어버렸어요'
+curl -G 'http://localhost:8080/api/v1/minwon?persona=citizen' \
+  --data-urlencode 'q=주민등록증을 잃어버렸어요'
 ```
 
 망분리(Ollama):
@@ -84,7 +85,7 @@ mvn test
 
 ## 학습 포인트
 
-1. **StructuredOutputConverter**: LLM의 자연어 응답을 자바 객체로 매핑하는 표준 표면.
+1. **StructuredOutputConverter**: LLM의 자연어 응답을 자바 객체로 매핑하는 표준 인터페이스.
 2. **enum vs 한국어 라벨**: LLM은 한국어 라벨을 더 안정적으로 출력한다. enum 변환은 우리 측에서.
 3. **분류 ChatClient는 다른 빈**: temperature, 시스템 메시지, 옵션이 대화용과 완전히 다르다.
 4. **재시도는 Validator 결과로**: JSON 파싱 성공 + 검증 실패 케이스를 둘 다 잡는다.

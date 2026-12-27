@@ -1,0 +1,40 @@
+package egovframework.springai.agent.react;
+
+import egovframework.springai.document.governance.CorrelationIdFilter;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
+import org.springframework.web.filter.OncePerRequestFilter;
+
+import java.io.IOException;
+
+/**
+ * 요청이 끝나면 메모리에 남은 트레이스를 삭제한다.
+ *
+ * <p>{@code /ask-react}는 서비스에서 트레이스를 회수해 응답에 넣는다. {@code /ask}처럼
+ * 트레이스를 반환하지 않는 요청의 기록은 이 필터에서 삭제한다.
+ */
+@Component
+@RequiredArgsConstructor
+public class ReactTraceCleanupFilter extends OncePerRequestFilter {
+
+    private final ReactDecisionLog decisionLog;
+
+    @Override
+    protected void doFilterInternal(HttpServletRequest request,
+                                    HttpServletResponse response,
+                                    FilterChain chain) throws ServletException, IOException {
+        try {
+            chain.doFilter(request, response);
+        } finally {
+            // CorrelationIdFilter가 응답 헤더에 넣은 값을 사용하므로 두 필터의 순서와 무관하다.
+            String correlationId = response.getHeader(CorrelationIdFilter.HEADER);
+            if (correlationId != null) {
+                decisionLog.finishAndDrain(correlationId);
+            }
+        }
+    }
+}

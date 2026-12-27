@@ -22,7 +22,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * 분석 호출에 감사 로그, 시맨틱 캐시, 비용 추적을 둘러 입히는 데코레이터.
+ * 분석 호출에 감사 로그, 시맨틱 캐시, 비용 추적을 추가하는 데코레이터.
  *
  * <p>이 클래스는 {@link EgovDocumentAnalysisService}를 구현하면서 8장의 기본 구현체를
  * 내부에서 호출한다. 클래식 데코레이터 패턴.

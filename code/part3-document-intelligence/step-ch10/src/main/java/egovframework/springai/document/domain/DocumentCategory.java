@@ -54,7 +54,7 @@ public enum DocumentCategory {
 
     /**
      * LLM이 돌려준 한국어 라벨(또는 enum 이름)을 enum으로 매핑한다. Jackson이 구조화 응답을
-     * 역직렬화할 때 사용한다. 표에 없는 값은 OTHER으로 폴백한다(LLM 환각 방어).
+     * 역직렬화할 때 사용한다. 표에 없는 값은 OTHER로 폴백한다(LLM 환각 방어).
      */
     @JsonCreator
     public static DocumentCategory fromLabel(String raw) {

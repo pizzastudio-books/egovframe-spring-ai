@@ -4,6 +4,7 @@ import egovframework.springai.document.domain.DocumentAnalysis;
 import egovframework.springai.document.domain.OfficialDocument;
 import egovframework.springai.document.domain.ReplyDraft;
 import egovframework.springai.document.prompt.DocumentPromptTemplates;
+import egovframework.springai.minwon.advisor.PiiMaskAdvisor;
 import egovframework.springai.minwon.config.EgovMinwonProperties;
 import egovframework.springai.minwon.rag.EgovMetadataFilterBuilder;
 import egovframework.springai.minwon.rag.KeywordHybridRetriever;
@@ -25,7 +26,7 @@ import java.util.List;
  *
  * <p>이 구현은 2부의 RAG 코어({@link KeywordHybridRetriever},
  * {@link EgovMetadataFilterBuilder})를 그대로 재사용한다. <strong>이것이 이 장의
- * 핵심 메시지다</strong>: 잘 짠 RAG 코어 하나가 도메인을 가로질러 가치를 만든다.
+ * 핵심 메시지다</strong>: 잘 짠 RAG 코어 하나가 다른 업무에서도 그대로 재사용된다.
  *
  * <p>2부 RAG와 다른 점:
  * <ul>
@@ -65,7 +66,7 @@ public class EgovReplyDraftServiceImpl implements EgovReplyDraftService {
         }
 
         // 1) RAG 검색: "공문 제목 + 요약"을 질의로 써서 관련 내부 규정/과거 회신 추출
-        String ragQuery = document.title() + " " + analysis.summary();
+        String ragQuery = PiiMaskAdvisor.maskPii(document.title() + " " + analysis.summary());
         List<Document> hits = retriever.retrieve(
                 ragQuery,
                 RAG_TOP_K,

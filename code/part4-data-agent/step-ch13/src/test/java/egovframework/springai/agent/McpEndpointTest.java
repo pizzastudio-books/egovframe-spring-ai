@@ -7,11 +7,13 @@ import egovframework.springai.agent.mcp.McpServerController;
 import egovframework.springai.agent.mcp.McpToolRegistry;
 import egovframework.springai.agent.react.ReactDecisionLog;
 import egovframework.springai.agent.react.ReactProperties;
+import egovframework.springai.agent.react.ReactTraceCleanupFilter;
 import egovframework.springai.agent.tools.BudgetTools;
 import egovframework.springai.agent.tools.HrTools;
 import egovframework.springai.agent.tools.PublicDataTools;
 import egovframework.springai.agent.tools.ToolInvocationAuditor;
 import egovframework.springai.document.governance.AuditLogStore;
+import egovframework.springai.document.governance.CorrelationIdFilter;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.autoconfigure.ImportAutoConfiguration;
@@ -30,15 +32,17 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 /** 내장 톰캣에서 MCP 엔드포인트를 호출한다. Redis와 LLM은 사용하지 않는다. */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, classes = {
         McpServerController.class, McpToolRegistry.class, McpAuthFilter.class,
-        UserContextFilter.class, EgovUserContextHolder.class,
+        UserContextFilter.class, EgovUserContextHolder.class, CorrelationIdFilter.class,
         BudgetTools.class, HrTools.class, PublicDataTools.class,
-        ToolInvocationAuditor.class, ReactDecisionLog.class, ReactProperties.class
+        ToolInvocationAuditor.class, ReactDecisionLog.class, ReactProperties.class,
+        ReactTraceCleanupFilter.class
 })
 @ImportAutoConfiguration({
         PropertyPlaceholderAutoConfiguration.class,
@@ -53,6 +57,9 @@ class McpEndpointTest {
 
     @LocalServerPort
     private int port;
+
+    @Autowired
+    private ReactDecisionLog decisionLog;
 
     @MockitoBean
     private AuditLogStore auditLogStore;
@@ -96,6 +103,14 @@ class McpEndpointTest {
     void rejectsPathParameterBypass() throws Exception {
         var response = send("POST", "/mcp;v=1/tools/call", null, "BUDGET_READ", BUDGET_CALL);
         assertThat(response.statusCode()).isEqualTo(401);
+    }
+
+    @Test
+    @DisplayName("요청이 끝나면 도구 호출 트레이스를 메모리에 남기지 않는다")
+    void clearsTraceAfterRequest() throws Exception {
+        var response = send("POST", "/mcp/tools/call", "TOKEN_PLANNING", null, BUDGET_CALL);
+        String correlationId = response.headers().firstValue(CorrelationIdFilter.HEADER).orElseThrow();
+        assertThat(decisionLog.currentStepCount(correlationId)).isZero();
     }
 
     @Test

@@ -1,5 +1,6 @@
 package egovframework.springai.minwon.controller;
 
+import egovframework.springai.minwon.advisor.PiiMaskAdvisor;
 import egovframework.springai.minwon.rag.EgovMetadataFilterBuilder;
 import egovframework.springai.minwon.rag.KeywordHybridRetriever;
 import lombok.RequiredArgsConstructor;
@@ -42,7 +43,7 @@ public class EgovRetrievalInspectController {
                                        @RequestParam(value = "department", required = false) String department) {
 
         List<Document> hits = retriever.retrieve(
-                question,
+                PiiMaskAdvisor.maskPii(question),
                 topK,
                 filterBuilder.citizenDefault(department)
         );

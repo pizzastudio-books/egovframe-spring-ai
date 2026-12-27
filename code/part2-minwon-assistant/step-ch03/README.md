@@ -37,10 +37,12 @@ mvn spring-boot:run -Dspring-boot.run.profiles=dev
 
 ```bash
 # 시민 페르소나
-curl 'http://localhost:8080/api/v1/minwon?persona=citizen&q=주민등록증을 잃어버렸어요. 어떻게 해야 하나요?'
+curl -G 'http://localhost:8080/api/v1/minwon?persona=citizen' \
+  --data-urlencode 'q=주민등록증을 잃어버렸어요. 어떻게 해야 하나요?'
 
 # 민원관 페르소나 (회신 초안)
-curl 'http://localhost:8080/api/v1/minwon?persona=officer&q=주민등록증 분실 회신 초안을 작성해 주세요.'
+curl -G 'http://localhost:8080/api/v1/minwon?persona=officer' \
+  --data-urlencode 'q=주민등록증 분실 회신 초안을 작성해 주세요.'
 ```
 
 POST 요청:
@@ -87,7 +89,7 @@ mvn test
 
 ## 학습 포인트
 
-1. **시스템 메시지는 역할을 부여하는 핵심 표면**: 시민, 민원관 두 페르소나가 같은 모델에서 어떻게 다른 응답을 만드는지 손으로 본다.
+1. **시스템 메시지는 역할을 지정하는 핵심 수단**: 시민, 민원관 두 페르소나가 같은 모델에서 어떻게 다른 응답을 만드는지 직접 확인한다.
 2. **PromptTemplate은 자산이다**: 코드 안에 흩어진 문자열 대신 한 곳(`MinwonPromptTemplates`)에 모으면, 7장에서 근거 인용 의무화 같은 규칙을 추가할 때 한 군데만 고치면 된다.
 3. **두 ChatClient 빈**: 같은 ChatModel을 공유하지만 다른 Advisor, 다른 ChatMemory를 누적할 준비. 5장에서 진가 발휘.
 4. **ConfigurationProperties로 도메인 메타 분리**: 시청, 구청 단위로 기관명, 전화가 다른 현실에 대응.

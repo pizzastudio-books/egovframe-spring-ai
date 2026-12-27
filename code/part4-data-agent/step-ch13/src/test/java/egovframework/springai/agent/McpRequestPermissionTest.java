@@ -21,6 +21,7 @@ class McpRequestPermissionTest {
 
     private final EgovUserContextHolder userContext = new EgovUserContextHolder();
     private Boolean budgetAllowed;
+    private boolean authEnabled = true;
 
     @Test
     @DisplayName("MCP 요청에는 토큰 권한을 적용한다")
@@ -45,6 +46,14 @@ class McpRequestPermissionTest {
     }
 
     @Test
+    @DisplayName("토큰 인증을 끄면 MCP 요청에도 헤더 권한을 적용한다")
+    void usesHeaderPermissionWhenAuthDisabled() throws Exception {
+        authEnabled = false;
+        call("/mcp/tools/call", null, "BUDGET_READ");
+        assertThat(budgetAllowed).isTrue();
+    }
+
+    @Test
     @DisplayName("다른 API에는 기존 헤더 권한을 적용한다")
     void keepsHeaderPermissionForOtherApis() throws Exception {
         call("/api/v3/agent/ask", null, "BUDGET_READ");
@@ -53,7 +62,10 @@ class McpRequestPermissionTest {
 
     private MockHttpServletResponse call(String uri, String authorization, String permissions) throws Exception {
         McpAuthFilter mcpAuthFilter = new McpAuthFilter(userContext);
-        ReflectionTestUtils.setField(mcpAuthFilter, "authEnabled", true);
+        ReflectionTestUtils.setField(mcpAuthFilter, "authEnabled", authEnabled);
+
+        UserContextFilter userContextFilter = new UserContextFilter(userContext);
+        ReflectionTestUtils.setField(userContextFilter, "mcpAuthEnabled", authEnabled);
 
         MockHttpServletRequest request = new MockHttpServletRequest("POST", uri);
         request.setServletPath(uri.replaceAll(";[^/]*", ""));   // 톰캣과 같이 경로 매개변수를 제외
@@ -67,7 +79,7 @@ class McpRequestPermissionTest {
             }
         };
         MockHttpServletResponse response = new MockHttpServletResponse();
-        new MockFilterChain(endpoint, mcpAuthFilter, new UserContextFilter(userContext))
+        new MockFilterChain(endpoint, mcpAuthFilter, userContextFilter)
                 .doFilter(request, response);
         return response;
     }

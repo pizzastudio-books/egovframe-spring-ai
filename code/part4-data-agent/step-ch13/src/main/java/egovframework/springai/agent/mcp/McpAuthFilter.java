@@ -36,7 +36,7 @@ import java.util.Set;
  *   <li>토큰 발급/회수는 별도 관리 콘솔에서 처리</li>
  *   <li>토큰 저장은 Redis 또는 KMS</li>
  *   <li>이 장의 정적 매핑은 학습용</li>
- *   <li>OAuth 2.0 또는 mTLS로 교체하는 단계가 자연스러운 다음 점프</li>
+ *   <li>OAuth 2.0 또는 mTLS로 교체하는 작업이 다음 단계</li>
  * </ul>
  *
  * @author egovframe-springai

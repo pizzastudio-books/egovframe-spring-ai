@@ -12,6 +12,7 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.EnumSet;
 import java.util.Set;
+import org.springframework.beans.factory.annotation.Value;
 
 /**
  * 요청 헤더에서 사용자 정보를 꺼내 {@link EgovUserContextHolder}에 적재하는 필터.
@@ -34,10 +35,13 @@ public class UserContextFilter extends OncePerRequestFilter {
 
     private final EgovUserContextHolder userContext;
 
-    /** MCP 요청의 권한은 McpAuthFilter가 토큰을 기준으로 지정한다. */
+    @Value("${egov.mcp.auth.enabled:true}")
+    private boolean mcpAuthEnabled;
+
+    /** MCP 요청의 권한은 McpAuthFilter가 토큰을 기준으로 지정한다. 토큰 인증을 끄면 헤더 권한을 적용한다. */
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
-        return request.getServletPath().startsWith("/mcp/");
+        return mcpAuthEnabled && request.getServletPath().startsWith("/mcp/");
     }
 
     @Override

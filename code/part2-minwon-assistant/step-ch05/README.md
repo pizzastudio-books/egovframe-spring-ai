@@ -3,7 +3,7 @@
 ## 이 단계에서 할 수 있는 것
 
 - 시민이 sessionId를 유지하면서 이전 질문 맥락을 이어 물을 수 있다.
-- Redis Stack 기반 `ChatMemoryRepository`로 대화를 분산, 만료 가능한 형태로 저장한다.
+- Redis Stack 기반 `ChatMemoryRepository`에 대화를 저장해 여러 서버에서 공유한다. 만료 시간은 지정하지 않았다.
 - 모든 LLM 호출이 감사 로그(auditId, 사용자 메시지, 응답, 토큰)에 자동 기록된다.
 - 주민등록번호, 전화, 이메일이 LLM에 도달하기 전에 자동 마스킹된다.
 - 분류 ChatClient는 메모리, Advisor를 두지 않는다. 책임 분리.
@@ -28,15 +28,18 @@ mvn spring-boot:run -Dspring-boot.run.profiles=dev
 
 ```bash
 SID="sess-$(date +%s)"
-curl "http://localhost:8080/api/v1/minwon?persona=citizen&sessionId=${SID}&q=주민등록증을 잃어버렸어요"
-curl "http://localhost:8080/api/v1/minwon?persona=citizen&sessionId=${SID}&q=그러면 그건 얼마예요?"
+curl -G "http://localhost:8080/api/v1/minwon?persona=citizen&sessionId=${SID}" \
+  --data-urlencode 'q=주민등록증을 잃어버렸어요'
+curl -G "http://localhost:8080/api/v1/minwon?persona=citizen&sessionId=${SID}" \
+  --data-urlencode 'q=그러면 그건 얼마예요?'
 # 두 번째 호출에서 LLM이 "주민등록증 재발급 수수료"를 기억하고 답한다.
 ```
 
 PII 마스킹 시연:
 
 ```bash
-curl 'http://localhost:8080/api/v1/minwon?persona=citizen&q=저는 홍길동 901101-1234567 010-1234-5678 입니다. 주민등록증 재발급 해주세요'
+curl -G 'http://localhost:8080/api/v1/minwon?persona=citizen' \
+  --data-urlencode 'q=저는 홍길동 901101-1234567 010-1234-5678 입니다. 주민등록증 재발급 해주세요'
 # 감사 로그에 901101-1******, 010-****-**** 만 남는다.
 ```
 
@@ -61,7 +64,7 @@ mvn test
 1. **Advisor는 LLM 호출의 미들웨어다.** PiiMask → AuditLog → ChatMemory 순서로 누적된다.
 2. **`ChatMemory.CONVERSATION_ID`**: `.advisors(a -> a.param(...))`로 호출 시점에 세션 분리.
 3. **`MessageWindowChatMemory`**: 윈도우 크기로 토큰 비용, 관련성 균형. 이 장은 20.
-4. **Redis가 표준 백엔드**: Spring AI 공식 권장, 만료, 다중 노드 친화.
+4. **저장소는 Redis**: 여러 서버에서 대화를 공유하고, 키의 만료 시간을 지정할 수 있다.
 5. **PII 마스킹은 Advisor 0번**: 다른 Advisor가 원본 PII를 보지 못해야 한다.
 
 ## 다음 장으로

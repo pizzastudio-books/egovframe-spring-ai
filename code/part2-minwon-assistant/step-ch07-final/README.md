@@ -2,9 +2,9 @@
 
 ## 이 단계에서 할 수 있는 것
 
-- 시민이 묻고 챗봇이 답할 때 **답변 끝에 [근거: ...]가 자동 부착**된다.
+- `/api/v1/minwon/cited`는 답변과 함께 **근거 조항을 `citations` 배열로 반환**한다.
 - 검색 결과가 0개이면 챗봇이 **답하지 않고** 민원실 안내로 폴백한다.
-- `effectiveDate ≤ 오늘`인 자료만 검색해 폐지된 조항을 제외한다.
+- `effectiveDate ≤ 오늘`인 자료만 검색해 아직 시행되지 않은 조항을 제외한다.
 - 사용자 질의에 명시된 "제3조", "○○ 조례"가 메타와 매칭되면 부스트된다.
 - `/api/v1/minwon/retrieval/inspect`로 검색 결과를 LLM 호출 없이 디버깅한다.
 
@@ -14,7 +14,7 @@
 |------|-----------|
 | Docker | Redis Stack + pgvector + Ollama |
 | Java | 17 LTS |
-| 적재된 자료 | 6장에서 적재한 minwon_documents 테이블 (또는 동일 키마 다시 적재) |
+| 적재된 자료 | 6장에서 적재한 minwon_documents 테이블 (또는 같은 스키마로 다시 적재) |
 
 ## 실행 방법
 
@@ -77,7 +77,9 @@ curl -X POST http://localhost:8080/api/v1/minwon/cited \
 검색 디버깅:
 
 ```bash
-curl 'http://localhost:8080/api/v1/minwon/retrieval/inspect?q=자전거 보관시설&topK=4&department=도로교통과'
+curl -G 'http://localhost:8080/api/v1/minwon/retrieval/inspect?topK=4' \
+  --data-urlencode 'q=자전거 보관시설' \
+  --data-urlencode 'department=도로교통과'
 ```
 
 테스트:
@@ -94,6 +96,7 @@ mvn test
 | 필터 | 없음 | effectiveDate, lawId, department |
 | 답변 거부 | 검색 0개여도 LLM 자기 지식 | 검색 0개 → status: NO_EVIDENCE |
 | 근거 인용 | LLM 자유 형식 | 응답에 citations 배열 자동 |
+| ChatClient | citizen/officer/classifier | + cited(RAG Advisor 제외) |
 | 새 패키지 추가 | - | `rag/` 안에 3개 새 클래스 |
 | 새 엔드포인트 | - | `/cited`, `/retrieval/inspect` |
 
