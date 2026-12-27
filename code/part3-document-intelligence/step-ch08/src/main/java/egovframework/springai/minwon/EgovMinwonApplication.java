@@ -14,7 +14,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  *
  * <p>실행 방법:
  * <pre>
- *   mvn spring-boot:run -Dspring-boot.run.profiles=dev      # OpenAI gpt-4o-mini
+ *   mvn spring-boot:run -Dspring-boot.run.profiles=dev      # OpenAI gpt-6-luna
  *   mvn spring-boot:run -Dspring-boot.run.profiles=airgap   # Ollama qwen3:4b
  * </pre>
  *

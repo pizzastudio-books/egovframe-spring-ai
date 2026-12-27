@@ -102,6 +102,6 @@ mvn test
 
 ## 미니 미션 해답 힌트
 
-**미션 1.** `MinwonPromptTemplates.CITIZEN_SYSTEM_TEMPLATE`에서 "60대 이상 어르신도 이해할 수 있어야 합니다" 규칙을 삭제하고 `gpt-4o-mini`/`qwen3:4b` 양쪽에서 같은 질문을 비교해 보자. 5문장 응답이 어떻게 더 형식적으로 바뀌는지를 본다.
+**미션 1.** `MinwonPromptTemplates.CITIZEN_SYSTEM_TEMPLATE`에서 "60대 이상 어르신도 이해할 수 있어야 합니다" 규칙을 삭제하고 `gpt-6-luna`/`qwen3:4b` 양쪽에서 같은 질문을 비교해 보자. 5문장 응답이 어떻게 더 형식적으로 바뀌는지를 본다.
 
 **미션 2.** 시민 ChatClient에 `defaultSystem("...영어로만 답하세요...")`를 추가해 보자. 호출 시점에 우리가 다시 `system(...)`을 부르면 어느 쪽이 이기는지 확인. Spring AI 1.0.x의 동작은 "호출 시점 system이 default를 덮어쓴다"이다.

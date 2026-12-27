@@ -53,11 +53,11 @@ curl http://localhost:8080/api/v2/governance/cost/today
 
 ```json
 {
-  "gpt-4o-mini": {
+  "gpt-6-luna": {
     "promptTokens": 4520,
     "completionTokens": 1320,
     "calls": 8,
-    "estimatedUsd": 0.0015
+    "estimatedUsd": 0.0011
   }
 }
 ```

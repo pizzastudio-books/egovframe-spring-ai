@@ -29,7 +29,7 @@ import java.util.Map;
  * @param endpoint       호출된 컨트롤러 경로 (예: "/api/v2/documents/analyze")
  * @param maskedPrompt   PII 마스킹된 시스템+사용자 메시지(앞부분만)
  * @param maskedResponse 응답 본문(앞부분만)
- * @param model          모델 식별자 (예: "gpt-4o-mini" 또는 "qwen3:4b")
+ * @param model          모델 식별자 (예: "gpt-6-luna" 또는 "qwen3:4b")
  * @param temperature    호출 시 사용한 temperature
  * @param promptTokens   prompt 토큰 수
  * @param completionTokens completion 토큰 수

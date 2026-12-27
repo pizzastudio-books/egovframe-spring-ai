@@ -65,6 +65,18 @@ mvn spring-boot:run -Dspring-boot.run.profiles=dev
 
 초판에 인쇄된 링크로 접속할 수 있도록 이전 폴더에는 새 위치를 안내하는 `README.md`만 남겼습니다.
 
+`dev` 프로파일의 기본 모델을 `gpt-6-luna`로 변경했습니다. OpenAI는 `gpt-4o-mini`의 API 제공을 2027년 1월 14일에 종료합니다. 초판 코드를 계속 사용하려면 `application-dev.yml`에 다음 값을 지정합니다.
+
+```yaml
+spring:
+  ai:
+    openai:
+      chat:
+        options:
+          model: gpt-6-luna
+          reasoning-effort: none
+```
+
 다음 결함을 수정했습니다. 앞 장에서 고친 코드는 뒤 장의 프로젝트에도 반영했습니다.
 
 | 장 | 수정 내용 |

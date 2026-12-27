@@ -36,9 +36,9 @@ public class CostTracker {
 
     /** 학습용 가상 단가: USD 기준 1,000 토큰당. 실제 운영시 외부 설정으로. */
     private static final Map<String, double[]> UNIT_PRICE_USD_PER_1K = Map.of(
-            "gpt-4o-mini",  new double[]{0.00015, 0.00060},   // prompt, completion
-            "gpt-4o",       new double[]{0.00250, 0.01000},
-            "qwen3:4b",     new double[]{0.00000, 0.00000}    // 온프레미스: 외부 비용 없음
+            "gpt-6-luna",    new double[]{0.00010, 0.00050},  // prompt, completion
+            "gpt-6.1-terra", new double[]{0.00100, 0.00500},
+            "qwen3:4b",      new double[]{0.00000, 0.00000}   // 온프레미스: 외부 비용 없음
     );
 
     private final StringRedisTemplate redis;

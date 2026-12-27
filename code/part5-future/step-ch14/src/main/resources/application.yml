@@ -12,7 +12,9 @@ spring:
       api-key: ${OPENAI_API_KEY:}
       chat:
         options:
-          model: gpt-4o-mini
+          model: gpt-6-luna
+          # Chat Completions API는 none일 때만 도구 호출을 지원한다. 다른 값을 사용하면 temperature를 제거한다.
+          reasoning-effort: none
           temperature: 0.2
 
 server:

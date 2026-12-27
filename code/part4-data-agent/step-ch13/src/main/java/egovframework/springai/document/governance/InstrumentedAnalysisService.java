@@ -170,7 +170,7 @@ public class InstrumentedAnalysisService implements EgovDocumentAnalysisService 
      */
     private String detectModelFromActuator() {
         // 학습용 단순값. 실제 운영시 ChatResponse Usage 메타로 교체.
-        return "gpt-4o-mini";
+        return "gpt-6-luna";
     }
 
     private String resolveUserId() {
