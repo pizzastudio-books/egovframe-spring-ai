@@ -20,7 +20,7 @@ spring:
         options:
           # 모든 dev 프로파일에서 사용하는 기본 모델. OpenAI가 gpt-4o-mini의 대체 모델로 안내한다.
           model: gpt-6-luna
-          # Chat Completions API는 none일 때만 도구 호출을 지원한다. 다른 값을 사용하면 temperature를 제거한다.
+          # gpt-6-luna는 none일 때만 Chat Completions API의 도구 호출과 temperature 지정을 지원한다.
           reasoning-effort: none
           # 행정 답변은 보수적 톤이 필요하므로 temperature를 낮게.
           # 1장에서 설명한 "샘플링 옵션" 중 가장 자주 만지는 값이다.

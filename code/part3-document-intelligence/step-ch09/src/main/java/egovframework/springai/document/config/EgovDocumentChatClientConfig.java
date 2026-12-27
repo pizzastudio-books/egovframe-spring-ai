@@ -20,7 +20,7 @@ import org.springframework.context.annotation.Configuration;
  *   <tr><th>구분</th><th>2부 (citizenChatClient)</th><th>3부 (documentAnalysisChatClient)</th></tr>
  *   <tr><td>대상</td><td>시민</td><td>공무원</td></tr>
  *   <tr><td>응답</td><td>자연어 답변</td><td>JSON 구조화</td></tr>
- *   <tr><td>temperature</td><td>0.4 (자연스러움)</td><td>0.0 (결정성)</td></tr>
+ *   <tr><td>temperature</td><td>0.3 (프로파일 설정)</td><td>0.0 (결정성)</td></tr>
  *   <tr><td>ChatMemory</td><td>필요 (대화)</td><td>불필요 (단발 분석)</td></tr>
  *   <tr><td>RAG</td><td>필수 (시민 답변 근거)</td><td>선택 (답신 초안에만)</td></tr>
  * </table>

@@ -165,11 +165,10 @@ public class InstrumentedAnalysisService implements EgovDocumentAnalysisService 
     }
 
     /**
-     * 이 장에서는 spring.ai 활성 모델을 단순 감지한다. 운영 환경에서는
-     * ChatOptions에서 받은 model 이름을 정확히 기록하는 편이 정확하다.
+     * 활성 프로파일과 관계없이 학습용 고정값을 반환한다. 운영 환경에서는
+     * {@code ChatResponse.getMetadata().getModel()}의 값을 기록한다.
      */
     private String detectModelFromActuator() {
-        // 학습용 단순값. 실제 운영시 ChatResponse Usage 메타로 교체.
         return "gpt-6-luna";
     }
 

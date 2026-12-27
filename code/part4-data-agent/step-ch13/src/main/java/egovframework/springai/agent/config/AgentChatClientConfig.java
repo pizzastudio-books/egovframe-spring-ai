@@ -36,8 +36,7 @@ public class AgentChatClientConfig {
     /**
      * 행정 에이전트 전용 ChatClient.
      *
-     * <p>temperature는 0.2로 두었다. 도구 호출 결정은 결정적이어야 하지만, 최종
-     * 응답 단계의 자연스러움도 필요하기 때문에 분석용 0.0과 답신용 0.4의 중간.
+     * <p>temperature는 답신 초안용 ChatClient와 같은 0.2로 지정한다. 공문 분석용은 0.0이다.
      */
     @Bean
     @Qualifier("agentChatClient")

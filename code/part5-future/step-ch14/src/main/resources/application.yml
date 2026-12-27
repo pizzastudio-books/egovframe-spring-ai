@@ -13,7 +13,7 @@ spring:
       chat:
         options:
           model: gpt-6-luna
-          # Chat Completions API는 none일 때만 도구 호출을 지원한다. 다른 값을 사용하면 temperature를 제거한다.
+          # gpt-6-luna는 none일 때만 Chat Completions API의 도구 호출과 temperature 지정을 지원한다.
           reasoning-effort: none
           temperature: 0.2
 
