@@ -27,14 +27,18 @@ import org.springframework.boot.autoconfigure.web.servlet.WebMvcAutoConfiguratio
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import org.springframework.beans.factory.annotation.Autowired;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.verify;
 
 /** 내장 톰캣에서 MCP 엔드포인트를 호출한다. Redis와 LLM은 사용하지 않는다. */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, classes = {
@@ -58,7 +62,7 @@ class McpEndpointTest {
     @LocalServerPort
     private int port;
 
-    @Autowired
+    @MockitoSpyBean
     private ReactDecisionLog decisionLog;
 
     @MockitoBean
@@ -109,7 +113,9 @@ class McpEndpointTest {
     @DisplayName("요청이 끝나면 도구 호출 트레이스를 메모리에 남기지 않는다")
     void clearsTraceAfterRequest() throws Exception {
         var response = send("POST", "/mcp/tools/call", "TOKEN_PLANNING", null, BUDGET_CALL);
+        assertThat(response.statusCode()).isEqualTo(200);
         String correlationId = response.headers().firstValue(CorrelationIdFilter.HEADER).orElseThrow();
+        verify(decisionLog).append(eq(correlationId), eq("getBudgetSummary"), any(), any(), eq(true), anyLong());
         assertThat(decisionLog.currentStepCount(correlationId)).isZero();
     }
 
