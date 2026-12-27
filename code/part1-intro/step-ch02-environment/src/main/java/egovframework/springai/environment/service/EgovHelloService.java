@@ -3,9 +3,8 @@ package egovframework.springai.environment.service;
 /**
  * "Hello, Spring AI" 시연 서비스의 계약.
  *
- * <p>1, 2장 도입부에서만 eGovFrame 전통 패턴인 인터페이스 + Impl 분리를 보여준다.
- * 그 이후 장은 학습 부담을 줄이기 위해 단일 클래스로 합쳐 작성한다.
- * 이 컨벤션은 {@code code/conventions/code-examples-guide.md}에 정의되어 있다.
+ * <p>eGovFrame 표준에 따라 인터페이스와 Impl 클래스로 분리한다.
+ * 이름 규칙은 {@code code/conventions/code-examples-guide.md}에 있다.
  *
  * @author egovframe-springai
  * @since 1.0
