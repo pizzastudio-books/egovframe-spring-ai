@@ -21,12 +21,12 @@ import java.util.Map;
  *
  * <p>두 개 엔드포인트:
  * <ul>
- *   <li>{@code POST /api/v1/minwon/rag/ingest/text} — 본문 직접 적재</li>
- *   <li>{@code POST /api/v1/minwon/rag/ingest/pdf} — PDF 파일 경로 적재</li>
+ *   <li>{@code POST /api/v1/minwon/rag/ingest/text}: 본문 직접 적재</li>
+ *   <li>{@code POST /api/v1/minwon/rag/ingest/pdf}: PDF 파일 경로 적재</li>
  * </ul>
  *
- * <p>본 컨트롤러는 운영보다 학습·POC에 가깝다. 운영에서는 배치 잡(8장)·이벤트
- * 트리거(예: 조례 갱신 알림)·파일 업로드 인터페이스가 추가된다. 본 챕터는
+ * <p>이 컨트롤러는 운영보다 학습, POC에 가깝다. 운영에서는 배치 잡(8장), 이벤트
+ * 트리거(예: 조례 갱신 알림), 파일 업로드 인터페이스가 추가된다. 이 장은
  * 시민 챗봇의 RAG 동작 시연이 목적이다.
  *
  * @author egovframe-springai

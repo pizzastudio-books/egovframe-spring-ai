@@ -13,11 +13,11 @@ import java.time.LocalDate;
 /**
  * {@link EgovAgentService}의 11장 단일 라운드 구현.
  *
- * <p>본 클래스의 핵심은 시스템 메시지 한 줄에 있다 — "필요한 정보는 도구로 직접
+ * <p>이 클래스의 핵심은 시스템 메시지 한 줄에 있다. "필요한 정보는 도구로 직접
  * 조회하라"고 명시한다. 시스템 메시지에 이 한 줄이 빠지면 LLM이 도구를 부르지 않고
  * 일반 지식으로 답하는 사고가 흔하다.
  *
- * <p>본 챕터는 단일 라운드. {@code .call().content()}을 한 번 부르면 LLM이 도구를
+ * <p>이 장은 단일 라운드. {@code .call().content()}을 한 번 부르면 LLM이 도구를
  * 0~1회 호출하고 최종 응답을 만든다. 다중 라운드(ReAct)는 12장.
  *
  * @author egovframe-springai

@@ -19,14 +19,14 @@ import java.util.List;
  *   <li>키: {@code egov:doc:dlq:{jobId}}</li>
  *   <li>값: {@link DeadLetterEntry} 한 건이 JSON으로 직렬화되어 LPUSH로 적재</li>
  *   <li>조회: LRANGE 0 -1 (전체) 또는 LRANGE 0 N (최근 N건)</li>
- *   <li>TTL: 7일 — 운영자가 분석 실패 패턴을 살펴볼 충분한 기간</li>
+ *   <li>TTL: 7일: 운영자가 분석 실패 패턴을 살펴볼 충분한 기간</li>
  * </ul>
  *
  * <p>Redis List를 고른 이유:
  * <ol>
  *   <li>적재(LPUSH)와 조회(LRANGE)가 O(1) ~ O(n).</li>
  *   <li>재처리 시 RPOP/LPOP으로 큐 의미론을 그대로 활용 가능.</li>
- *   <li>본격 메시지 브로커(RabbitMQ·Kafka)보다 운영 부담이 가볍다.</li>
+ *   <li>본격 메시지 브로커(RabbitMQ, Kafka)보다 운영 부담이 가볍다.</li>
  * </ol>
  *
  * @author egovframe-springai
@@ -69,7 +69,7 @@ public class DeadLetterStore {
      * 최근 적재된 엔트리부터 조회한다.
      *
      * @param jobId 배치 작업 ID
-     * @param limit 최대 반환 건수 — 0 이하이면 전체
+     * @param limit 최대 반환 건수: 0 이하이면 전체
      */
     public List<DeadLetterEntry> recent(String jobId, int limit) {
         long end = limit > 0 ? limit - 1 : -1L;

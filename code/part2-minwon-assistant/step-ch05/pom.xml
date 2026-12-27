@@ -1,19 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  5장 — 대화 기억과 Advisor: 공공 감사 대응
+  5장: 대화 기억과 Advisor: 공공 감사 대응
   ============================================
   이 모듈은 4장 step-ch04의 구조화 응답 위에
-  Redis Stack 기반 ChatMemory · 감사 로그 Advisor · PII 마스킹 Advisor를
+  Redis Stack 기반 ChatMemory, 감사 로그 Advisor, PII 마스킹 Advisor를
   얹어 "공공 감사를 통과할 수 있는" 챗봇으로 진화한다.
 
   4장 대비 추가된 것:
     1. Redis Stack (Spring AI 공식 권장 ChatMemory 저장소) 의존성
     2. ChatMemory 빈 + sessionId 기반 대화 분리
-    3. AuditLogAdvisor — 누가/언제/어떤 프롬프트/응답/토큰을 사용했는지 기록
-    4. PiiMaskAdvisor — 사용자 입력의 주민번호·전화·이메일을 LLM 호출 전 마스킹
+    3. AuditLogAdvisor: 누가/언제/어떤 프롬프트/응답/토큰을 사용했는지 기록
+    4. PiiMaskAdvisor: 사용자 입력의 주민번호, 전화, 이메일을 LLM 호출 전 마스킹
     5. 시민 ChatClient에 메모리 + Advisor 체인 부착
-
-  베이스라인:  manuscript/resources/baseline.md
 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -37,14 +35,12 @@
     <artifactId>step-ch05-memory-advisor</artifactId>
     <version>1.0.0-SNAPSHOT</version>
     <name>step-ch05-memory-advisor</name>
-    <description>5장 — Redis 기반 ChatMemory + 감사/PII 마스킹 Advisor</description>
+    <description>5장: Redis 기반 ChatMemory + 감사/PII 마스킹 Advisor</description>
 
     <properties>
         <java.version>17</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <!-- eGovFrame 5.0 부모 POM은 spring.ai.version=1.0.1을 핀한다. 이 책의 베이스라인인
-             1.0.8(1.0 라인 최신 안정판)로 올려 고정한다. 부모가 관리하는 spring-ai 아티팩트가
-             모두 이 값으로 해석된다. -->
+        <!-- 부모 POM의 기본값(1.0.1)을 1.0.8로 올려 고정 -->
         <spring.ai.version>1.0.8</spring.ai.version>
     </properties>
 
@@ -58,7 +54,7 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-actuator</artifactId>
         </dependency>
-        <!-- 입력 검증 — @Valid·@NotBlank 등 도메인 객체 검증에 사용 (4장 본격 활용) -->
+        <!-- 입력 검증: @Valid, @NotBlank 등 도메인 객체 검증에 사용 (4장 본격 활용) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-validation</artifactId>
@@ -71,7 +67,7 @@
         </dependency>
 
         <!-- ===== Spring AI Memory: Redis 저장소 =====
-             Spring AI 1.0.x는 chat-memory 저장소 스타터로 JDBC·Cassandra·Neo4j만 공식
+             Spring AI 1.0.x는 chat-memory 저장소 스타터로 JDBC, Cassandra, Neo4j만 공식
              제공한다(Redis용 스타터는 없다). 그래서 ChatMemoryRepository를 직접 구현한
              RedisChatMemoryRepository를 두고, 아래 spring-boot-starter-data-redis로 연결한다.
              Redis Stack(또는 Redis 7+)이 6379에서 동작해야 한다. -->

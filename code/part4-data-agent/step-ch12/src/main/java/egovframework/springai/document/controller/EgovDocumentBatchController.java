@@ -25,16 +25,16 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 9장 — 대량 공문 야간 배치를 위한 컨트롤러.
+ * 9장: 대량 공문 야간 배치를 위한 컨트롤러.
  *
  * <p>엔드포인트:
  * <ul>
- *   <li>{@code POST /api/v2/documents/batch} — 배치 시작(즉시 jobId 반환)</li>
- *   <li>{@code GET  /api/v2/documents/batch/{jobId}} — 진행 상태 조회</li>
- *   <li>{@code GET  /api/v2/documents/batch/{jobId}/dead-letters} — 실패 격리 목록</li>
+ *   <li>{@code POST /api/v2/documents/batch}: 배치 시작(즉시 jobId 반환)</li>
+ *   <li>{@code GET  /api/v2/documents/batch/{jobId}}: 진행 상태 조회</li>
+ *   <li>{@code GET  /api/v2/documents/batch/{jobId}/dead-letters}: 실패 격리 목록</li>
  * </ul>
  *
- * <p>운영 시나리오: 매일 새벽 1시 cron이 본 컨트롤러를 호출하여 야간 배치를 트리거하고,
+ * <p>운영 시나리오: 매일 새벽 1시 cron이 이 컨트롤러를 호출하여 야간 배치를 트리거하고,
  * 오전 9시 운영자가 진행 상태와 DLQ를 확인한다.
  *
  * @author egovframe-springai

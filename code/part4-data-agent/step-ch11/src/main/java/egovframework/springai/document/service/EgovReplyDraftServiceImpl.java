@@ -21,23 +21,23 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * {@link EgovReplyDraftService}의 8장 기본 구현체.
+ * {@link EgovReplyDraftService}의 8장 기이 구현체.
  *
- * <p>본 구현은 1부의 RAG 코어({@link KeywordHybridRetriever},
- * {@link EgovMetadataFilterBuilder})를 그대로 재사용한다. <strong>이것이 본 챕터의
- * 핵심 메시지다</strong> — 잘 짠 RAG 코어 하나가 도메인을 가로질러 가치를 만든다.
+ * <p>이 구현은 2부의 RAG 코어({@link KeywordHybridRetriever},
+ * {@link EgovMetadataFilterBuilder})를 그대로 재사용한다. <strong>이것이 이 장의
+ * 핵심 메시지다</strong>: 잘 짠 RAG 코어 하나가 도메인을 가로질러 가치를 만든다.
  *
- * <p>1부 RAG와 다른 점:
+ * <p>2부 RAG와 다른 점:
  * <ul>
  *   <li>검색 질의가 시민의 질문이 아니라 "공문 제목 + 본문 요약"이다.</li>
- *   <li>{@code QuestionAnswerAdvisor}가 자동 부착하지 않는다 — 컨트롤된 시스템
+ *   <li>{@code QuestionAnswerAdvisor}가 자동 부착하지 않는다. 컨트롤된 시스템
  *       메시지의 {@code {evidence}}에 명시적으로 주입한다.</li>
  *   <li>출처는 시민용 Citation이 아니라 운영자용 ReferencedSource로 노출.</li>
  * </ul>
  *
  * <p>응답 파싱은 단순한 두 줄 형식("제목: ...\n본문: ...")이다. 일관성을 위해
  * JSON 구조화 응답 패턴을 다시 적용할 수도 있지만, 답신 본문은 어차피 자연어
- * 단락이라 추가 구조화 비용 대비 효과가 작다고 보고 본 챕터는 단순 파서를 쓴다.
+ * 단락이라 추가 구조화 비용 대비 효과가 작다고 보고 이 장은 단순 파서를 쓴다.
  *
  * @author egovframe-springai
  * @since 1.0
@@ -64,7 +64,7 @@ public class EgovReplyDraftServiceImpl implements EgovReplyDraftService {
             throw new IllegalArgumentException("document와 analysis가 모두 필요합니다.");
         }
 
-        // 1) RAG 검색 — "공문 제목 + 요약"을 질의로 써서 관련 내부 규정/과거 회신 추출
+        // 1) RAG 검색: "공문 제목 + 요약"을 질의로 써서 관련 내부 규정/과거 회신 추출
         String ragQuery = document.title() + " " + analysis.summary();
         List<Document> hits = retriever.retrieve(
                 ragQuery,
@@ -73,7 +73,7 @@ public class EgovReplyDraftServiceImpl implements EgovReplyDraftService {
         );
         log.debug("답신 초안 RAG — documentId={}, hits={}", document.documentId(), hits.size());
 
-        // 2) evidence 블록 만들기 — 시민용 [참고 자료]와 형식은 유사하나 운영용 라벨
+        // 2) evidence 블록 만들기: 시민용 [참고 자료]와 형식은 유사하나 운영용 라벨
         String evidence = buildEvidenceSection(hits);
 
         // 3) 시스템 메시지 렌더링
@@ -84,7 +84,7 @@ public class EgovReplyDraftServiceImpl implements EgovReplyDraftService {
                 evidence
         );
 
-        // 4) 사용자 메시지 — 공문 입력 + 분석 결과 요약
+        // 4) 사용자 메시지: 공문 입력 + 분석 결과 요약
         String userMessage = buildUserMessage(document, analysis);
 
         // 5) LLM 호출

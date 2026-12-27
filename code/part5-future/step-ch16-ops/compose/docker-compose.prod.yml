@@ -76,7 +76,7 @@ services:
               count: 1
               capabilities: [gpu]
 
-  # Prometheus (관측 — 본 챕터 신규)
+  # Prometheus (관측: 이 장 신규)
   prometheus:
     image: ${REGISTRY:-harbor.intranet.example.go.kr}/library/prometheus:v2.55.0
     container_name: egov-prometheus
@@ -102,7 +102,7 @@ services:
     depends_on:
       - prometheus
     volumes:
-      # 데이터소스·대시보드 자동 프로비저닝 (compose/ 기준 상대경로)
+      # 데이터소스, 대시보드 자동 프로비저닝 (compose/ 기준 상대경로)
       - ../grafana/provisioning:/etc/grafana/provisioning:ro
       - ../grafana/dashboards:/var/lib/grafana/dashboards:ro
       - grafana-data:/var/lib/grafana

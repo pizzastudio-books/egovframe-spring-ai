@@ -20,22 +20,22 @@ import java.util.List;
 /**
  * 정답셋 기반 단순 평가 서비스.
  *
- * <p>본 서비스가 답하는 운영 질문:
+ * <p>이 서비스가 답하는 운영 질문:
  * <ol>
  *   <li>지난주 운영팀이 검증한 100건의 공문을 다시 분석하면 카테고리/회신유형이 일치하는가?</li>
  *   <li>프롬프트 또는 모델을 바꿨을 때 정확도가 올라갔는가, 떨어졌는가?</li>
  *   <li>어느 카테고리에서 가장 많이 틀리는가?</li>
  * </ol>
  *
- * <p><strong>본격 LLM 평가 도구(RAGAS·deepeval)</strong>는 Python 생태계라 본 챕터는
+ * <p><strong>본격 LLM 평가 도구(RAGAS, deepeval)</strong>는 Python 생태계라 이 장은
  * 다음 두 단계로 구분한다.
  * <ul>
- *   <li><strong>본 챕터의 단순 평가</strong>: Java 안에서 카테고리·회신유형 일치율만 측정.</li>
+ *   <li><strong>이 장의 단순 평가</strong>: Java 안에서 카테고리, 회신유형 일치율만 측정.</li>
  *   <li><strong>본격 평가</strong>: 감사 로그를 BigQuery 등으로 export → Python RAGAS 파이프라인.</li>
  * </ul>
  *
- * <p>본 챕터의 단순 평가만으로도 운영 도입 후 첫 한 달의 의사결정에는 충분하다 —
- * "분류 정확도가 매주 떨어지는가?"가 본 챕터의 가장 큰 답이다.
+ * <p>이 장의 단순 평가만으로도 운영 도입 후 첫 한 달의 의사결정에는 충분하다:
+ * "분류 정확도가 매주 떨어지는가?"가 이 장의 가장 큰 답이다.
  *
  * @author egovframe-springai
  * @since 1.0
@@ -45,7 +45,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class EvaluationService {
 
-    /** 보고서에 포함될 오분류 최대 개수 — 너무 많으면 운영자가 한 화면에 못 본다. */
+    /** 보고서에 포함될 오분류 최대 개수: 너무 많으면 운영자가 한 화면에 못 본다. */
     private static final int MAX_MISMATCHES = 50;
 
     private final EgovDocumentAnalysisService analysisService;
@@ -57,8 +57,8 @@ public class EvaluationService {
      * <p>운영 워크플로:
      * <ol>
      *   <li>운영자가 매주 새 정답셋 JSON을 {@code src/main/resources/data/ground-truth/}에 추가.</li>
-     *   <li>본 메서드를 호출하면 결과가 EvaluationReport로 반환.</li>
-     *   <li>보고서를 감사 로그·대시보드에 영구 저장(별도 컴포넌트).</li>
+     *   <li>이 메서드를 호출하면 결과가 EvaluationReport로 반환.</li>
+     *   <li>보고서를 감사 로그, 대시보드에 영구 저장(별도 컴포넌트).</li>
      * </ol>
      */
     public EvaluationReport runFromResource(Resource resource) throws IOException {
@@ -98,7 +98,7 @@ public class EvaluationService {
                     ));
                 }
             } catch (DocumentAnalysisException analysisError) {
-                // 분석 자체 실패도 오분류와 같은 차원으로 기록 — 운영자가 패턴 분석할 자료.
+                // 분석 자체 실패도 오분류와 같은 차원으로 기록: 운영자가 패턴 분석할 자료.
                 log.warn("평가 실행 중 분석 실패 — documentId={}", e.document().documentId());
                 if (mismatches.size() < MAX_MISMATCHES) {
                     mismatches.add(new EvaluationReport.Mismatch(

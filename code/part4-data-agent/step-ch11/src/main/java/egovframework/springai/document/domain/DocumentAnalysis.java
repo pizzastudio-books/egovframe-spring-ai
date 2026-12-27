@@ -15,15 +15,15 @@ import java.util.List;
  * 응답의 표준 예시다. 차이점:
  * <ul>
  *   <li>분류 + 요약 + 결정사항(리스트) + 회신여부 + 담당부서 후보(리스트)를 한 응답에 담음</li>
- *   <li>리스트 필드 2개를 포함 — Spring AI의 {@code BeanOutputConverter}가
+ *   <li>리스트 필드 2개를 포함: Spring AI의 {@code BeanOutputConverter}가
  *       List 매개타입을 어떻게 처리하는지 확인할 수 있다.</li>
  *   <li>중첩 record({@link DecisionItem}, {@link DepartmentCandidate})를 검증 대상으로 포함.
  *       {@link Valid} 어노테이션이 중첩 객체의 검증을 트리거한다.</li>
  * </ul>
  *
- * <p>필드 순서가 의도적이다 — LLM이 JSON을 생성할 때 앞쪽 필드에 더 많은 컨텍스트를
- * 할당하는 경향이 있다. 따라서 가장 중요한 분류·요약을 앞에 두고, 부수적인
- * 신뢰도·태그를 뒤에 둔다.
+ * <p>필드 순서가 의도적이다. LLM이 JSON을 생성할 때 앞쪽 필드에 더 많은 컨텍스트를
+ * 할당하는 경향이 있다. 따라서 가장 중요한 분류, 요약을 앞에 두고, 부수적인
+ * 신뢰도, 태그를 뒤에 둔다.
  *
  * @param category           공문 큰 분류
  * @param summary            본문 요약 (3~5문장)
@@ -71,7 +71,7 @@ public record DocumentAnalysis(
      * 응답 자체에서 빠르게 검증할 수 있는 일관성 규칙.
      *
      * <p>Bean Validation으로 표현하기 까다로운 "필드 간 의존성"을 여기에 모은다.
-     * 본 메서드가 false를 반환하면 서비스 계층이 재시도해야 한다.
+     * 이 메서드가 false를 반환하면 서비스 계층이 재시도해야 한다.
      */
     public boolean isInternallyConsistent() {
         // 회신 필수인데 후보 부서가 비어 있으면 비정상

@@ -20,11 +20,11 @@ import java.util.UUID;
  * <ul>
  *   <li>시민 호출 시 {@code sessionId}를 받아 {@link ChatMemory#CONVERSATION_ID}로
  *       사용. ChatMemory가 이전 대화를 자동 부착한다.</li>
- *   <li>sessionId가 null이면 UUID로 새 세션 생성 — 무세션 시민 호출도 지원.</li>
+ *   <li>sessionId가 null이면 UUID로 새 세션 생성: 무세션 시민 호출도 지원.</li>
  *   <li>민원관 호출은 메모리를 쓰지 않으므로 sessionId 무시.</li>
  * </ul>
  *
- * <p>다음 챕터에서 추가될 책임:
+ * <p>다음 장에서 추가될 책임:
  * <ul>
  *   <li>6장: RAG 컨텍스트 검색 후 사용자 메시지에 부착</li>
  *   <li>7장: 출처 인용 의무화</li>

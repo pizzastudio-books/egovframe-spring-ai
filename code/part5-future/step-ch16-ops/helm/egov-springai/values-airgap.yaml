@@ -1,4 +1,4 @@
-# airgap(prod) 오버라이드 — 망분리 운영. 외부망 호출 0건.
+# airgap(prod) 오버라이드: 망분리 운영. 외부망 호출 0건.
 # 사용: helm install egov ./egov-springai -f values.yaml -f values-airgap.yaml
 
 global:

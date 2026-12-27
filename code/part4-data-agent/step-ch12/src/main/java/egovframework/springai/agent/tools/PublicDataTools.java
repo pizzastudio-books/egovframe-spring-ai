@@ -14,9 +14,9 @@ import java.util.Map;
 /**
  * 공공데이터포털({@code data.go.kr}) 연동 도구.
  *
- * <p>실제 운영에서는 공공데이터포털 API 키를 받아 HTTP 호출을 한다. 본 챕터는
- * <strong>학습용 Mock 데이터셋</strong>을 반환한다. 운영 도입 시 본 클래스의 메서드
- * 본문만 RestClient 기반 호출로 교체하면 된다 — @Tool 메서드 시그니처와
+ * <p>실제 운영에서는 공공데이터포털 API 키를 받아 HTTP 호출을 한다. 이 장은
+ * <strong>학습용 Mock 데이터셋</strong>을 반환한다. 운영 도입 시 이 클래스의 메서드
+ * 본문만 RestClient 기반 호출로 교체하면 된다. @Tool 메서드 시그니처와
  * 매개변수 설명은 그대로 유지.
  *
  * <p>{@code @Tool} 어노테이션의 description은 LLM이 "이 도구를 언제 써야 하는지"를

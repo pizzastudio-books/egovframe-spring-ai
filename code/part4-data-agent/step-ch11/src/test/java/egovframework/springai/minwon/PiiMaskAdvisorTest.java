@@ -9,8 +9,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 /**
  * {@link PiiMaskAdvisor#maskPii(String)}의 정규식 패턴을 검증한다.
  *
- * <p>본 테스트는 LLM 호출 없이 순수 문자열 변환만 본다 — 본 Advisor의 진짜 가치는
- * "이 패턴이 정말 마스킹되는가"이므로 입력·출력을 명시적으로 검증한다.
+ * <p>본 테스트는 LLM 호출 없이 순수 문자열 변환만 본다. 본 Advisor의 진짜 가치는
+ * "이 패턴이 정말 마스킹되는가"이므로 입력, 출력을 명시적으로 검증한다.
  */
 class PiiMaskAdvisorTest {
 

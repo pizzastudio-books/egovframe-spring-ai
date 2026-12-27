@@ -23,7 +23,7 @@ import java.util.stream.Collectors;
 /**
  * {@link EgovMinwonClassifyService}의 4장 구현체.
  *
- * <p>본 클래스는 다음 흐름으로 동작한다.
+ * <p>이 클래스는 다음 흐름으로 동작한다.
  *
  * <ol>
  *   <li>입력 검증</li>
@@ -39,10 +39,10 @@ import java.util.stream.Collectors;
  * <ol>
  *   <li>{@code getFormat()}을 시스템 메시지에 우리가 직접 주입할 수 있다.
  *       사용자 메시지에만 format이 들어가는 {@code .entity()} 방식보다 통제가 명확.</li>
- *   <li>변환 실패 시 raw 응답을 로그에 남길 수 있다 — 운영 디버깅에 결정적이다.</li>
+ *   <li>변환 실패 시 raw 응답을 로그에 남길 수 있다. 운영 디버깅에 결정적이다.</li>
  * </ol>
  *
- * <p>본 챕터는 단순 재시도(직접 호출)를 사용한다. Spring Retry를 도입하지 않은
+ * <p>이 장은 단순 재시도(직접 호출)를 사용한다. Spring Retry를 도입하지 않은
  * 이유는 의존성을 가볍게 두기 위함이다. 5장에서 Advisor 체인으로 옮긴다.
  *
  * @author egovframe-springai
@@ -54,7 +54,7 @@ public class EgovMinwonClassifyServiceImpl implements EgovMinwonClassifyService 
 
     /**
      * 분류 응답이 검증을 통과하지 못했을 때 재호출 횟수.
-     * 3회 = "처음 호출 + 재시도 2회". 4회 이상은 비용·지연 대비 효과 미미.
+     * 3회 = "처음 호출 + 재시도 2회". 4회 이상은 비용, 지연 대비 효과 미미.
      */
     private static final int MAX_RETRIES = 2;
 

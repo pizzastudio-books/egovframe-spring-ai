@@ -27,14 +27,14 @@ import java.util.Map;
  *
  * <p>엔드포인트:
  * <ul>
- *   <li>{@code GET /api/v2/governance/audit-logs/recent?limit=N} — 최근 감사 로그</li>
- *   <li>{@code GET /api/v2/governance/audit-logs/{correlationId}} — 특정 요청의 감사 트레일</li>
- *   <li>{@code GET /api/v2/governance/cost/today} — 오늘 토큰 비용 누적</li>
- *   <li>{@code POST /api/v2/governance/evaluation/run?resource=...} — 정답셋 평가 실행</li>
+ *   <li>{@code GET /api/v2/governance/audit-logs/recent?limit=N}: 최근 감사 로그</li>
+ *   <li>{@code GET /api/v2/governance/audit-logs/{correlationId}}: 특정 요청의 감사 트레일</li>
+ *   <li>{@code GET /api/v2/governance/cost/today}: 오늘 토큰 비용 누적</li>
+ *   <li>{@code POST /api/v2/governance/evaluation/run?resource=...}: 정답셋 평가 실행</li>
  * </ul>
  *
- * <p>본 컨트롤러는 인증/권한이 빠져 있다. 실제 운영에서는 eGovFrame 권한관리
- * 또는 Spring Security로 "감사·운영자" 역할에만 접근을 허용해야 한다.
+ * <p>이 컨트롤러는 인증/권한이 빠져 있다. 실제 운영에서는 eGovFrame 권한관리
+ * 또는 Spring Security로 "감사, 운영자" 역할에만 접근을 허용해야 한다.
  *
  * @author egovframe-springai
  * @since 1.0

@@ -15,20 +15,20 @@ import java.util.Set;
 /**
  * 감사 로그 영구 저장소.
  *
- * <p>본 구현은 다음 두 가지 인덱스를 동시에 관리한다.
+ * <p>이 구현은 다음 두 가지 인덱스를 동시에 관리한다.
  * <ol>
- *   <li><strong>전체 시계열 인덱스</strong> — Redis ZSET. score는 epochMillis.
+ *   <li><strong>전체 시계열 인덱스</strong>: Redis ZSET. score는 epochMillis.
  *       시간 범위 조회({@code ZRANGEBYSCORE})에 유리.</li>
- *   <li><strong>correlationId 인덱스</strong> — Redis Hash.
+ *   <li><strong>correlationId 인덱스</strong>: Redis Hash.
  *       한 HTTP 요청에서 발생한 모든 LLM 호출을 한 번에 묶어 조회.</li>
  * </ol>
  *
- * <p>본 챕터는 Redis로 충분한 운영 규모를 가정한다. 더 큰 규모에선
- * Elasticsearch·BigQuery·S3 등으로 이전한다. 본 인터페이스만 유지하면 호출자 코드는
+ * <p>이 장은 Redis로 충분한 운영 규모를 가정한다. 더 큰 규모에선
+ * Elasticsearch, BigQuery, S3 등으로 이전한다. 본 인터페이스만 유지하면 호출자 코드는
  * 바뀌지 않는다.
  *
  * <p>저장 정책: 90일 TTL. 공공기관 정보공개 청구 시한(통상 10일)과 감사 주기를
- * 고려한 보수적 값. 보안 검토에 따라 1년·3년으로 확장 가능.
+ * 고려한 보수적 값. 보안 검토에 따라 1년, 3년으로 확장 가능.
  *
  * @author egovframe-springai
  * @since 1.0
@@ -60,9 +60,9 @@ public class AuditLogStore {
     /**
      * 감사 로그 1건을 저장한다.
      *
-     * <p>3개의 Redis 키를 갱신한다 — 본문(STRING), 시계열 인덱스(ZSET),
+     * <p>3개의 Redis 키를 갱신한다. 본문(STRING), 시계열 인덱스(ZSET),
      * correlation 인덱스(HASH). 트랜잭션을 묶지 않은 이유는 일부 실패해도
-     * 운영 결과에 큰 영향이 없고, 트랜잭션 도입은 본 챕터 범위 밖이라서다.
+     * 운영 결과에 큰 영향이 없고, 트랜잭션 도입은 이 장 범위 밖이라서다.
      */
     public void save(AuditLogEntry entry) {
         try {
@@ -71,7 +71,7 @@ public class AuditLogStore {
                     + entry.timestamp().toString();
             // 1) 본문 저장
             redis.opsForValue().set(entryKey, json, TTL);
-            // 2) 시계열 인덱스 — score = epochMillis
+            // 2) 시계열 인덱스: score = epochMillis
             long epochMs = entry.timestamp()
                     .atZone(java.time.ZoneId.systemDefault())
                     .toInstant().toEpochMilli();

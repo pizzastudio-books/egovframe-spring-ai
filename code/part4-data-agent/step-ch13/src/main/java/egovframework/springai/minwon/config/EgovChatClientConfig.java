@@ -27,10 +27,10 @@ import org.springframework.context.annotation.Configuration;
  *
  * <p>Advisor 체인 순서 (시민 ChatClient):
  * <ol>
- *   <li>{@link PiiMaskAdvisor} — 첫 번째. 마스킹된 사용자 메시지로 RAG 검색을 한다.</li>
- *   <li>{@link AuditLogAdvisor} — 마스킹된 메시지·응답·토큰 기록.</li>
- *   <li>{@link MessageChatMemoryAdvisor} — 이전 대화 부착.</li>
- *   <li>{@link QuestionAnswerAdvisor} — VectorStore 검색 + 컨텍스트 주입.</li>
+ *   <li>{@link PiiMaskAdvisor}: 첫 번째. 마스킹된 사용자 메시지로 RAG 검색을 한다.</li>
+ *   <li>{@link AuditLogAdvisor}: 마스킹된 메시지, 응답, 토큰 기록.</li>
+ *   <li>{@link MessageChatMemoryAdvisor}: 이전 대화 부착.</li>
+ *   <li>{@link QuestionAnswerAdvisor}: VectorStore 검색 + 컨텍스트 주입.</li>
  * </ol>
  *
  * @author egovframe-springai
@@ -59,7 +59,7 @@ public class EgovChatClientConfig {
                                         VectorStore vectorStore,
                                         PiiMaskAdvisor piiMaskAdvisor,
                                         AuditLogAdvisor auditLogAdvisor) {
-        // 6장 신규: QuestionAnswerAdvisor — VectorStore에서 검색 결과를 자동으로
+        // 6장 신규: QuestionAnswerAdvisor: VectorStore에서 검색 결과를 자동으로
         // 시스템 메시지에 부착한다. topK=4, 유사도 ≥ 0.5만 채택.
         QuestionAnswerAdvisor ragAdvisor = QuestionAnswerAdvisor.builder(vectorStore)
                 .searchRequest(SearchRequest.builder()
@@ -82,7 +82,7 @@ public class EgovChatClientConfig {
      * 민원관 전용 ChatClient.
      *
      * <p>민원관은 통상 회신 초안 1회 호출에서 끝나므로 ChatMemory는 두지 않는다.
-     * 다만 감사·PII 마스킹은 동일하게 적용한다. 운영 요구가 바뀌면 5장 이후에
+     * 다만 감사, PII 마스킹은 동일하게 적용한다. 운영 요구가 바뀌면 5장 이후에
      * ChatMemory를 붙이는 것이 자연스럽다.
      */
     @Bean
@@ -100,7 +100,7 @@ public class EgovChatClientConfig {
      *
      * <p>Advisor를 두지 않는 이유:
      * <ul>
-     *   <li>분류는 세션 무관 단발성 — 메모리 불필요</li>
+     *   <li>분류는 세션 무관 단발성: 메모리 불필요</li>
      *   <li>분류 본문은 컨트롤러에서 입력 검증 + 마스킹 후 호출하는 게 자연스러움</li>
      *   <li>분류 응답은 JSON이므로 별도 감사 형식(컨트롤러에서 기록)</li>
      * </ul>
@@ -117,7 +117,7 @@ public class EgovChatClientConfig {
                 .build();
     }
 
-    /** Advisor 빈 — 본 클래스의 시민·민원관 ChatClient 빈에 주입된다. */
+    /** Advisor 빈: 이 클래스의 시민, 민원관 ChatClient 빈에 주입된다. */
     @Bean
     public PiiMaskAdvisor piiMaskAdvisor() {
         return new PiiMaskAdvisor();

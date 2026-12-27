@@ -1,5 +1,5 @@
 # =========================================================
-#  6장 공통 설정 — 모든 프로파일에 적용
+#  6장 공통 설정: 모든 프로파일에 적용
 # =========================================================
 #  5장 설정과의 차이:
 #    - 애플리케이션 이름: step-ch05-memory-advisor → step-ch06-rag
@@ -34,7 +34,7 @@ spring:
         dimensions: 1536
         # 유사도 측정 방식. 한국어 임베딩은 COSINE_DISTANCE가 안전.
         distance-type: COSINE_DISTANCE
-        # 본 챕터는 스키마를 자동 생성. 운영에선 명시적 마이그레이션 권장.
+        # 이 장은 스키마를 자동 생성. 운영에선 명시적 마이그레이션 권장.
         initialize-schema: true
         table-name: minwon_documents
         index-type: HNSW

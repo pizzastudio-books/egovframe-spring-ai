@@ -1,25 +1,66 @@
 # egovframe-spring-ai
 
-『공공 SI 개발자를 위한 Spring AI』 예제 코드. 피자스튜디오.
+『공공 SI 개발자를 위한 Spring AI』의 예제 코드입니다. 피자스튜디오에서 발행했습니다.
 
-장별 Maven 모듈은 `code/` 아래에 있다. 15장은 `code/part4-future/step-ch16-ops/helm/`.
+장마다 독립된 Maven 프로젝트가 `code/` 아래에 있습니다. 뒤 장의 프로젝트에는 앞 장의 코드가 모두 들어 있으므로 읽고 있는 장의 폴더만 열면 됩니다.
+
+| 폴더 | 내용 |
+| --- | --- |
+| `code/part1-intro` | 2장 환경 구축 |
+| `code/part2-minwon-assistant` | 3~7장 민원, 법령 어시스턴트 |
+| `code/part3-document-intelligence` | 8~10장 공문서 인텔리전스 |
+| `code/part4-data-agent` | 11~13장 공공데이터 에이전트 |
+| `code/part5-future` | 14장 Spring AI 2.0, 15장 Helm 차트, 16장 운영 설정 |
+
+15장의 Helm 차트는 `code/part5-future/step-ch16-ops/helm/`에 있습니다.
 
 ## 사전 조건
 
 - JDK 17 (14장은 21)
-- `~/.m2/settings.xml`에 eGovFrame 미러 등록 (예시: `code/part0-intro/step-ch02-environment/docs/maven-mirror-sample.xml`)
-- 망분리: Ollama + `qwen3:4b`
+- Maven 3.9 이상
+- `~/.m2/settings.xml`에 eGovFrame 저장소 등록 (예시: `code/part1-intro/step-ch02-environment/docs/maven-mirror-sample.xml`)
+- 5장부터 Docker (Redis, pgvector)
+- 망분리 실습: Ollama와 `qwen3:4b`
 
-## 빌드
+저장소에는 Maven Wrapper가 없습니다. 설치한 `mvn`으로 실행하거나 2장에서 만든 `mvnw`, `mvnw.cmd`, `.mvn`을 프로젝트 폴더에 복사합니다.
+
+## 테스트와 실행
+
+테스트는 LLM을 호출하지 않으므로 API 키가 없어도 실행할 수 있습니다.
 
 ```bash
-cd code/part1-minwon-assistant/step-ch06 && mvn test
-
-# Redis + pgvector 필요 시
-docker compose -f code/docker-compose.verify.yml up -d
+cd code/part2-minwon-assistant/step-ch06
+mvn test
 ```
+
+애플리케이션은 다음과 같이 실행합니다.
+
+```bash
+docker compose up -d
+export OPENAI_API_KEY=sk-...
+mvn spring-boot:run -Dspring-boot.run.profiles=dev
+```
+
+장마다 같은 포트(6379, 5432, 11434)를 사용합니다. 다른 장의 예제를 실행하기 전에 `docker compose down`으로 이전 컨테이너를 종료합니다.
 
 ## 프로파일
 
-- `dev` — OpenAI
-- `airgap` / `prod-airgap` — Ollama (`qwen3:4b`)
+- `dev`: OpenAI
+- `airgap`: Ollama (`qwen3:4b`)
+- `prod-airgap`: 16장 운영 설정에서 사용하는 이름입니다. `application-airgap.yml`을 기준으로 `application-prod-airgap.yml`을 작성합니다.
+
+## 초판과 달라진 점
+
+초판 1쇄의 코드는 `book-1st` 태그에 있습니다.
+
+폴더 이름의 부 번호가 책의 차례와 같아졌습니다.
+
+| 초판 | 현재 |
+| --- | --- |
+| `part0-intro` | `part1-intro` |
+| `part1-minwon-assistant` | `part2-minwon-assistant` |
+| `part2-document-intelligence` | `part3-document-intelligence` |
+| `part3-data-agent` | `part4-data-agent` |
+| `part4-future` | `part5-future` |
+
+CHANGES_PLACEHOLDER

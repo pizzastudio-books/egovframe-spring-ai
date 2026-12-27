@@ -1,4 +1,4 @@
-# 챕터 2 — eGovFrame 5.0 + Spring AI 통합 환경 첫 셋업
+# 2장: eGovFrame 5.0 + Spring AI 통합 환경 첫 셋업
 
 ## 이 단계에서 할 수 있는 것
 
@@ -13,7 +13,7 @@
 |------|-----------|
 | Java | 17 LTS (Temurin 또는 OpenJDK 권장) |
 | Maven | 3.9+ |
-| Docker (옵션) | 망분리 시연 시 Ollama 컨테이너 기동 |
+| Docker (옵션) | 망분리 예시 시 Ollama 컨테이너 기동 |
 | OpenAI API Key (옵션) | 외부망 dev 프로파일 사용 시 |
 
 ## 실행 방법
@@ -30,7 +30,7 @@ export $(grep -v '^#' .env | xargs)
 
 ```bash
 export OPENAI_API_KEY=sk-...
-./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
+mvn spring-boot:run -Dspring-boot.run.profiles=dev
 ```
 
 다른 터미널에서 동작 확인:
@@ -47,7 +47,7 @@ docker compose up -d
 docker compose exec ollama ollama pull qwen3:4b     # 첫 1회 (약 3GB)
 
 # Spring Boot 실행 (airgap 프로파일)
-./mvnw spring-boot:run -Dspring-boot.run.profiles=airgap
+mvn spring-boot:run -Dspring-boot.run.profiles=airgap
 ```
 
 동작 확인은 2-A와 동일.
@@ -55,26 +55,22 @@ docker compose exec ollama ollama pull qwen3:4b     # 첫 1회 (약 3GB)
 ### 3. 테스트 실행
 
 ```bash
-./mvnw test
+mvn test
 ```
 
 실제 LLM 호출 없이 통과해야 정상이다.
 
 ## 이전 단계와의 차이
 
-본 챕터는 본 서적의 **첫 코드 프로젝트**다. 이전 단계가 없다. 다음 챕터(`step-ch03-first-chatbot`)는 이 프로젝트의 ChatClient 위에 PromptTemplate과 시스템 메시지를 본격 활용한 민원 응답 챗봇을 얹는다.
+이 장은 이 책의 **첫 코드 프로젝트**다. 이전 단계가 없다. 다음 장(`step-ch03-first-chatbot`)는 이 프로젝트의 ChatClient 위에 PromptTemplate과 시스템 메시지를 본격 활용한 민원 응답 챗봇을 얹는다.
 
 ## 학습 포인트
 
-1. **eGovFrame 5.0 부모 POM의 가치** — 별도 BOM 설정 없이 Spring Boot·Spring AI·Spring Security 모든 버전이 일관 관리됨.
-2. **프로파일 분리로 망분리 대응** — `application-dev.yml`과 `application-airgap.yml`을 분리해 환경변수 한 줄로 모델 전환.
-3. **ChatClient의 fluent API** — `prompt() → user() → call() → content()` 패턴. 다음 챕터부터 여기에 PromptTemplate·Advisor·Memory가 누적된다.
-4. **테스트는 LLM을 모킹** — 실제 호출 없이 fluent 체인을 검증하는 패턴.
+1. **eGovFrame 5.0 부모 POM의 가치**: 별도 BOM 설정 없이 Spring Boot, Spring AI, Spring Security 모든 버전이 일관 관리됨.
+2. **프로파일 분리로 망분리 대응**: `application-dev.yml`과 `application-airgap.yml`을 분리해 환경변수 한 줄로 모델 전환.
+3. **ChatClient의 fluent API**: `prompt() → user() → call() → content()` 패턴. 다음 장부터 여기에 PromptTemplate, Advisor, Memory가 누적된다.
+4. **테스트는 LLM을 모킹**: 실제 호출 없이 fluent 체인을 검증하는 패턴.
 
-## 책임 분담
+## 다음 장으로
 
-본 챕터의 코드는 공동 작업물이다. 다음 챕터부터 부별 저자에게 위임된다.
-
-## 다음 챕터로
-
-3장 [첫 챗봇 — 행정 민원 응답](../../../manuscript/part1-minwon-assistant/ch03-first-chatbot.md)으로 이어진다. 코드는 `code/part1-minwon-assistant/step-ch03/`에서 이어진다.
+3장 첫 챗봇: 행정 민원 응답으로 이어진다. 코드는 `code/part2-minwon-assistant/step-ch03/`에서 이어진다.

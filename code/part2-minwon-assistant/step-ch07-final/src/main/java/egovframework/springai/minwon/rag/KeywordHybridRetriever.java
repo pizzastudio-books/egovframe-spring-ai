@@ -15,23 +15,23 @@ import java.util.Map;
 import java.util.regex.Pattern;
 
 /**
- * 시맨틱(임베딩) + 키워드(조항·법령명 매칭) 결합 하이브리드 검색.
+ * 시맨틱(임베딩) + 키워드(조항, 법령명 매칭) 결합 하이브리드 검색.
  *
- * <p>본 챕터의 단순화된 하이브리드 검색:
+ * <p>이 장의 단순화된 하이브리드 검색:
  * <ol>
  *   <li><strong>시맨틱 검색</strong>: pgvector에서 임베딩 유사도 topK*2</li>
- *   <li><strong>키워드 부스트</strong>: 사용자 질의에 "제3조"·"○○ 조례" 같은 명시적
- *       토큰이 있으면, 메타데이터 articleNumber·lawId가 일치하는 결과의 가중치를
+ *   <li><strong>키워드 부스트</strong>: 사용자 질의에 "제3조", "○○ 조례" 같은 명시적
+ *       토큰이 있으면, 메타데이터 articleNumber, lawId가 일치하는 결과의 가중치를
  *       상위로 올림 (단순 셔플 not 가중치 산식)</li>
  *   <li>중복 제거 후 topK개 반환</li>
  * </ol>
  *
- * <p>본 구현은 Elasticsearch + BM25 같은 본격 하이브리드 검색보다 단순하지만,
+ * <p>이 구현은 Elasticsearch + BM25 같은 본격 하이브리드 검색보다 단순하지만,
  * 한국어 행정 도메인에서는 효과가 매우 크다. 시민이 자연스럽게 "○○ 조례 제3조"
  * 같은 토큰을 함께 쓰는 경우가 많기 때문.
  *
- * <p>본격 하이브리드(BM25 결합)는 7장 본문의 박스 비교에서 다룬다 — Elasticsearch
- * 추가는 운영팀 부담이 커서 본 챕터 코드에선 채택하지 않았다.
+ * <p>본격 하이브리드(BM25 결합)는 7장 본문의 박스 비교에서 다룬다. Elasticsearch
+ * 추가는 운영팀 부담이 커서 이 장 코드에선 채택하지 않았다.
  *
  * @author egovframe-springai
  * @since 1.0
@@ -41,16 +41,16 @@ import java.util.regex.Pattern;
 @RequiredArgsConstructor
 public class KeywordHybridRetriever {
 
-    /** 조항 마커 — "제3조", "3조", "제 3 조" 등을 모두 잡는다. */
+    /** 조항 마커: "제3조", "3조", "제 3 조" 등을 모두 잡는다. */
     private static final Pattern ARTICLE_REF = Pattern.compile("제\\s?(\\d+)\\s?조");
 
-    /** 법령명 마커 — "○○ 조례", "OO조례". 단순 휴리스틱. */
+    /** 법령명 마커: "○○ 조례", "OO조례". 단순 휴리스틱. */
     private static final Pattern LAW_REF = Pattern.compile("([가-힣A-Za-z○]+\\s*조례)");
 
     private final VectorStore vectorStore;
 
     public List<Document> retrieve(String query, int topK, Filter.Expression filter) {
-        // 1) 시맨틱 검색 — topK의 2배를 가져와서 부스트 후 슬라이스
+        // 1) 시맨틱 검색: topK의 2배를 가져와서 부스트 후 슬라이스
         SearchRequest.Builder reqBuilder = SearchRequest.builder()
                 .query(query)
                 .topK(topK * 2)
@@ -65,7 +65,7 @@ public class KeywordHybridRetriever {
             return List.of();
         }
 
-        // 2) 키워드 부스트 — 질의에 명시된 조항·법령이 메타와 매칭되는 청크를 상위로
+        // 2) 키워드 부스트: 질의에 명시된 조항, 법령이 메타와 매칭되는 청크를 상위로
         String articleHint = extractFirst(ARTICLE_REF, query);
         String lawHint = extractFirst(LAW_REF, query);
 

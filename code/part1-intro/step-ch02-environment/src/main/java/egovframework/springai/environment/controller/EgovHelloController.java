@@ -14,18 +14,18 @@ import java.util.Map;
 /**
  * "Hello, Spring AI" 검증용 REST 컨트롤러.
  *
- * <p>본 컨트롤러는 두 개의 엔드포인트만 노출한다:
+ * <p>이 컨트롤러는 두 개의 엔드포인트만 노출한다:
  * <ul>
- *   <li>{@code GET  /api/v1/hello?msg=...} — 쿼리스트링으로 빠른 검증</li>
- *   <li>{@code POST /api/v1/hello} (JSON body) — 실제 사용 패턴</li>
+ *   <li>{@code GET  /api/v1/hello?msg=...}: 쿼리스트링으로 빠른 검증</li>
+ *   <li>{@code POST /api/v1/hello} (JSON body): 실제 사용 패턴</li>
  * </ul>
  *
  * <p>2장 검증 시나리오:
  * <pre>
- *   # 1. 외부망(dev 프로파일) — OPENAI_API_KEY 필요
+ *   # 1. 외부망(dev 프로파일): OPENAI_API_KEY 필요
  *   curl 'http://localhost:8080/api/v1/hello?msg=주민등록증 재발급 절차를 알려주세요'
  *
- *   # 2. 망분리(airgap 프로파일) — Ollama 로컬 11434 필요
+ *   # 2. 망분리(airgap 프로파일): Ollama 로컬 11434 필요
  *   curl 'http://localhost:8080/api/v1/hello?msg=주민등록증 재발급 절차를 알려주세요'
  * </pre>
  *
@@ -53,7 +53,7 @@ public class EgovHelloController {
     }
 
     /**
-     * 실제 사용 패턴 — JSON body로 메시지 전송.
+     * 실제 사용 패턴: JSON body로 메시지 전송.
      *
      * <p>요청 예시:
      * <pre>

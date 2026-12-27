@@ -3,7 +3,7 @@ package egovframework.springai.agent.mcp;
 /**
  * MCP {@code tools/call} 응답.
  *
- * <p>본 챕터는 MCP 표준의 컨텐츠 블록 구조(text/image/resource)를 단순화해
+ * <p>이 장은 MCP 표준의 컨텐츠 블록 구조(text/image/resource)를 단순화해
  * {@code result}와 {@code error}로만 노출한다. 학습 목적의 최소 호환 응답.
  *
  * @param name      호출된 도구 이름

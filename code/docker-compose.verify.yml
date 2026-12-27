@@ -1,4 +1,4 @@
-# 검증용 인프라 — 컨텍스트 기동/통합 검증에 필요한 Redis + pgvector.
+# 검증용 인프라: 컨텍스트 기동/통합 검증에 필요한 Redis + pgvector.
 # 사용: docker compose -f code/docker-compose.verify.yml up -d
 # (각 장의 운영용 docker-compose.yml과 별개. 검증 전용.)
 services:

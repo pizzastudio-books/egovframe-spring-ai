@@ -1,9 +1,9 @@
 # =========================================================
-#  5장 공통 설정 — 모든 프로파일에 적용
+#  5장 공통 설정: 모든 프로파일에 적용
 # =========================================================
 #  4장 설정과의 차이:
 #    - 애플리케이션 이름: step-ch04-structured-output → step-ch05-memory-advisor
-#    - spring.data.redis.* 추가 — ChatMemoryRepository(Redis) 자동 설정
+#    - spring.data.redis.* 추가: ChatMemoryRepository(Redis) 자동 설정
 #    - logging.pattern에 auditId MDC 키 추가
 # =========================================================
 spring:
@@ -12,7 +12,7 @@ spring:
   profiles:
     active: ${SPRING_PROFILES_ACTIVE:dev}
 
-  # ===== Redis Stack — ChatMemoryRepository 백엔드 =====
+  # ===== Redis Stack: ChatMemoryRepository 백엔드 =====
   # docker-compose의 redis 서비스에 연결. 망분리 환경에서는 사내 Redis로 교체.
   data:
     redis:
@@ -44,7 +44,7 @@ logging:
     egovframework.springai: DEBUG
     org.springframework.ai: INFO
   pattern:
-    # auditId MDC 키 추가 — AuditLogAdvisor가 부착한 호출 ID가 모든 로그에 노출됨
+    # auditId MDC 키 추가: AuditLogAdvisor가 부착한 호출 ID가 모든 로그에 노출됨
     console: "%d{HH:mm:ss.SSS} [%thread] %-5level [audit=%X{auditId:-},%X{traceId:-}] %logger{36} - %msg%n"
 
 server:

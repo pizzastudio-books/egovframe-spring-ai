@@ -7,13 +7,13 @@ import egovframework.springai.minwon.domain.MinwonClassification;
  *
  * <p>3장의 {@link EgovMinwonService}와 책임이 분리된다.
  * <ul>
- *   <li>{@link EgovMinwonService}: 시민·민원관과 대화 — 자연어 응답</li>
- *   <li>{@link EgovMinwonClassifyService}: 민원 본문 분류 — 구조화 응답</li>
+ *   <li>{@link EgovMinwonService}: 시민, 민원관과 대화: 자연어 응답</li>
+ *   <li>{@link EgovMinwonClassifyService}: 민원 본문 분류: 구조화 응답</li>
  * </ul>
  *
  * <p>같은 ChatModel을 사용하지만 별도 서비스로 둔다. 분류는 일반적으로
  * 백오피스 자동화 파이프라인에 들어가고, 대화는 시민 접점에 들어간다. 두 채널이
- * 요구하는 SLA·감사·테스트가 다르다.
+ * 요구하는 SLA, 감사, 테스트가 다르다.
  *
  * @author egovframe-springai
  * @since 1.0

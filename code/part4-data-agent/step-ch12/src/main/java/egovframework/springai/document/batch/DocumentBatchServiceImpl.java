@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 /**
- * {@link DocumentBatchService}의 9장 기본 구현체.
+ * {@link DocumentBatchService}의 9장 기이 구현체.
  *
  * <p>핵심 흐름:
  * <ol>
@@ -28,7 +28,7 @@ import java.util.List;
  * <ul>
  *   <li><strong>순차 처리</strong>를 선택한 이유: LLM 호출은 외부 API 레이트 리밋이
  *       흔하다. 동시 요청을 늘리면 429 에러가 폭증한다. 운영 환경에 따라 N-way
- *       동시 처리로 확장하되, 본 챕터는 기본 안전값으로 시작한다.</li>
+ *       동시 처리로 확장하되, 이 장은 기본 안전값으로 시작한다.</li>
  *   <li><strong>전체 try/catch</strong>: 한 건의 분석 실패가 배치 전체를 중단시키지
  *       않도록 각 건마다 격리. DLQ에 적재 후 다음 건으로 진행.</li>
  *   <li><strong>예외 분류</strong>: {@link DocumentAnalysisException}만 DLQ로 보낸다.
@@ -64,7 +64,7 @@ public class DocumentBatchServiceImpl implements DocumentBatchService {
 
         final String jobId = progressTracker.start(documents.size());
 
-        // 단일 Runnable로 제출 — 내부에서 순차 처리.
+        // 단일 Runnable로 제출: 내부에서 순차 처리.
         executor.execute(() -> runJob(jobId, documents));
 
         return jobId;
@@ -73,7 +73,7 @@ public class DocumentBatchServiceImpl implements DocumentBatchService {
     /**
      * 백그라운드 스레드에서 실제 분석 루프를 수행한다.
      *
-     * <p>본 메서드의 예외는 절대로 throw하지 않는다. 어떤 예외가 발생해도 배치 전체
+     * <p>이 메서드의 예외는 절대로 throw하지 않는다. 어떤 예외가 발생해도 배치 전체
      * 상태를 FAILED로 마감하고 정상 종료한다. AsyncTaskExecutor 안에서 던진 예외는
      * 디폴트 핸들러에서만 로깅되어 운영 추적이 어려워진다.
      */
@@ -95,8 +95,8 @@ public class DocumentBatchServiceImpl implements DocumentBatchService {
     private void processOne(String jobId, OfficialDocument doc) {
         try {
             DocumentAnalysis analysis = analysisService.analyze(doc);
-            // 본 챕터는 분석 결과를 DB에 영구 저장하지 않는다 — 10장에서 감사 로그
-            // 표준과 함께 본격 영속화를 다룬다. 본 챕터의 결과는 로그·메트릭에만 흐른다.
+            // 이 장은 분석 결과를 DB에 영구 저장하지 않는다. 10장에서 감사 로그
+            // 표준과 함께 본격 영속화를 다룬다. 이 장의 결과는 로그, 메트릭에만 흐른다.
             log.debug("분석 OK — jobId={}, documentId={}, category={}",
                       jobId, doc.documentId(), analysis.category());
             progressTracker.incrementCompleted(jobId);
@@ -111,7 +111,7 @@ public class DocumentBatchServiceImpl implements DocumentBatchService {
             ));
             progressTracker.incrementFailed(jobId);
         } catch (Exception e) {
-            // 비분석 예외 — 입력 검증 실패 등. DLQ로 보내지 않는다.
+            // 비분석 예외: 입력 검증 실패 등. DLQ로 보내지 않는다.
             log.error("배치 처리 중 비분석 예외 — jobId={}, documentId={}",
                       jobId, doc.documentId(), e);
             progressTracker.incrementFailed(jobId);

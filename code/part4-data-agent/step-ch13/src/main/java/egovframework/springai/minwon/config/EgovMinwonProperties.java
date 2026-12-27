@@ -3,20 +3,20 @@ package egovframework.springai.minwon.config;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /**
- * 1부 민원 어시스턴트 도메인의 정적 메타 정보.
+ * 2부 민원 어시스턴트 도메인의 정적 메타 정보.
  *
  * <p>실제 공공 SI 프로젝트에서는 이런 메타 정보가 자주 변한다:
  * <ul>
- *   <li>시청·구청 단위로 기관명 다름</li>
- *   <li>대표 전화·민원실 위치 변경</li>
+ *   <li>시청, 구청 단위로 기관명 다름</li>
+ *   <li>대표 전화, 민원실 위치 변경</li>
  *   <li>2025년 행정구역 개편 → 기관명 통합</li>
  * </ul>
  *
  * <p>코드 안에 하드코딩하지 않고 {@code application.yml}의 {@code egov.minwon.*}
  * 키로 분리해, 운영 단계에서 코드 빌드 없이 값을 갱신할 수 있도록 한다. 이것이
- * eGovFrame 표준 컨벤션이며 본 서적 전 챕터에서 따른다.
+ * eGovFrame 표준 컨벤션이며 이 책 전 장에서 따른다.
  *
- * <p>본 챕터는 세 필드만 사용한다. 4·5장에서 카테고리·담당부서 매핑이 추가된다.
+ * <p>이 장은 세 필드만 사용한다. 4, 5장에서 카테고리, 담당부서 매핑이 추가된다.
  *
  * @author egovframe-springai
  * @since 1.0

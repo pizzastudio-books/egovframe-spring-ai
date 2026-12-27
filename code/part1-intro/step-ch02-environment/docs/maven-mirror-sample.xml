@@ -3,7 +3,7 @@
 
   이 파일은 본 프로젝트 안에 두지만, 실제 적용 위치는 개발자의 홈 디렉토리 아래
   ~/.m2/settings.xml 이다. 본 저장소를 클론한 다음 settings.xml 의 <settings> 안에
-  아래 <profiles>·<activeProfiles> 블록을 복사해 넣는다.
+  아래 <profiles>, <activeProfiles> 블록을 복사해 넣는다.
 
   주의: 이 책의 pom.xml은 <repositories>를 따로 선언하지 않으므로, <mirror>만으로는
   거울로 삼을 저장소가 없어 eGovFrame 부모 POM 해석이 실패한다. 그래서 profile에

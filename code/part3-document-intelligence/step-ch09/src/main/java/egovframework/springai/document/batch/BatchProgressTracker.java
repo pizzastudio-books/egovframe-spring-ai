@@ -19,20 +19,20 @@ import java.util.UUID;
  * <ul>
  *   <li>키: {@code egov:doc:batch:{jobId}}</li>
  *   <li>해시 필드: total / completed / failed / status / startedAt / finishedAt</li>
- *   <li>TTL: 24시간 — 운영 콘솔이 늦게 확인해도 진행 상태가 살아 있다.</li>
+ *   <li>TTL: 24시간: 운영 콘솔이 늦게 확인해도 진행 상태가 살아 있다.</li>
  * </ul>
  *
  * <p>Redis Hash를 고른 이유:
  * <ol>
- *   <li>완료·실패 카운터를 원자적으로 증분 가능({@code HINCRBY}).
+ *   <li>완료, 실패 카운터를 원자적으로 증분 가능({@code HINCRBY}).
  *       여러 워커 스레드가 동시에 갱신해도 경쟁 상태 없음.</li>
  *   <li>한 jobId 안의 모든 필드를 한 번의 조회({@code HGETALL})로 가져옴.</li>
  *   <li>TTL을 키 단위로 설정해 자연스럽게 만료.</li>
  * </ol>
  *
- * <p>본 클래스가 {@link StringRedisTemplate}을 쓰는 이유는 RedisTemplate&lt;Object,
+ * <p>이 클래스가 {@link StringRedisTemplate}을 쓰는 이유는 RedisTemplate&lt;Object,
  * Object&gt;의 직렬화 설정 부담을 피하려는 것이다. 모든 값을 문자열로 저장하고,
- * 컨버전은 본 클래스 안에서 명시적으로 한다.
+ * 컨버전은 이 클래스 안에서 명시적으로 한다.
  *
  * @author egovframe-springai
  * @since 1.0

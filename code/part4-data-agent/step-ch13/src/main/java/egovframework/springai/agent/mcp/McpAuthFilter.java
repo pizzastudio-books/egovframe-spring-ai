@@ -24,7 +24,7 @@ import java.util.Set;
  * MCP 엔드포인트({@code /mcp/**}) 전용 토큰 인증 필터.
  *
  * <p>MCP는 외부 시스템이 호출하므로 헤더 기반 단순 인증(11장)으로는 부족하다.
- * 본 챕터는 다음 단순 보안 모델을 적용한다.
+ * 이 장은 다음 단순 보안 모델을 적용한다.
  *
  * <ul>
  *   <li>{@code Authorization: Bearer <token>} 헤더 필수</li>
@@ -35,7 +35,7 @@ import java.util.Set;
  * <ul>
  *   <li>토큰 발급/회수는 별도 관리 콘솔에서 처리</li>
  *   <li>토큰 저장은 Redis 또는 KMS</li>
- *   <li>본 챕터의 정적 매핑은 학습용</li>
+ *   <li>이 장의 정적 매핑은 학습용</li>
  *   <li>OAuth 2.0 또는 mTLS로 교체하는 단계가 자연스러운 다음 점프</li>
  * </ul>
  *
@@ -104,7 +104,7 @@ public class McpAuthFilter extends OncePerRequestFilter {
             return;
         }
 
-        // 토큰에서 사용자 ID 추출 — 본 챕터는 토큰 자체를 사용자 식별자로 사용.
+        // 토큰에서 사용자 ID 추출: 이 장은 토큰 자체를 사용자 식별자로 사용.
         userContext.bind("mcp:" + token, permissions);
         try {
             chain.doFilter(request, response);
@@ -118,7 +118,7 @@ public class McpAuthFilter extends OncePerRequestFilter {
         return token.substring(0, 4) + "...(masked)";
     }
 
-    /** 학습용 토큰 매핑 노출 — 운영에선 제거. */
+    /** 학습용 토큰 매핑 노출: 운영에선 제거. */
     public static Map<String, Set<ToolPermission>> staticTokenMap() {
         return Map.copyOf(TOKEN_TO_PERMISSIONS);
     }

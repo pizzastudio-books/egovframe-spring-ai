@@ -1,14 +1,14 @@
 # =========================================================
-#  airgap 프로파일 — 망분리, Ollama 로컬 사용
+#  airgap 프로파일: 망분리, Ollama 로컬 사용
 # =========================================================
 #  사전 작업:
 #    1) Ollama 설치 또는 컨테이너 기동
 #    2) ollama pull qwen3:4b       (첫 1회, 약 3GB)
-#    3) ollama pull bge-m3                 (첫 1회, 약 2.3GB) — 임베딩용
+#    3) ollama pull bge-m3                 (첫 1회, 약 2.3GB): 임베딩용
 #  주의:
 #    - airgap에서는 임베딩 차원이 BGE-M3(1024)에 맞춰져야 한다.
 #    - application.yml의 spring.ai.vectorstore.pgvector.dimensions를
-#      배포 시점에 1024로 바꿔야 한다. 본 챕터는 dev/airgap을 한 번에 가는 게
+#      배포 시점에 1024로 바꿔야 한다. 이 장은 dev/airgap을 한 번에 가는 게
 #      목적이 아니므로 두 환경을 동시에 띄우려면 별도 pgvector 인스턴스 권장.
 # =========================================================
 spring:
@@ -30,7 +30,7 @@ spring:
         options:
           temperature: 0.2
       embedding:
-        # BGE-M3 한국어 임베딩 — 1024차원. application.yml의 dimensions 일치 필요.
+        # BGE-M3 한국어 임베딩: 1024차원. application.yml의 dimensions 일치 필요.
         options:
           model: bge-m3
 

@@ -10,7 +10,7 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * ReAct 의사결정 로그의 누적·루프 감지·드레인 동작 검증.
+ * ReAct 의사결정 로그의 누적, 루프 감지, 드레인 동작 검증.
  *
  * <p>실제 LLM 호출 없이 추가/조회만 다룬다.
  */

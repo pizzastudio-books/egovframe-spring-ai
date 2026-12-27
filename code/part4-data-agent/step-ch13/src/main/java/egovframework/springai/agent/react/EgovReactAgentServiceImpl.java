@@ -14,12 +14,12 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * {@link EgovReactAgentService}의 12장 기본 구현.
+ * {@link EgovReactAgentService}의 12장 기이 구현.
  *
  * <p>핵심 흐름:
  * <ol>
  *   <li>요청 시작 시 {@link ReactDecisionLog#start(String)}로 트레이스 컨테이너 준비.</li>
- *   <li>{@link ChatClient}의 자동 도구 호출 흐름을 그대로 사용 — Spring AI가 LLM과 도구를
+ *   <li>{@link ChatClient}의 자동 도구 호출 흐름을 그대로 사용: Spring AI가 LLM과 도구를
  *       반복 호출한다.</li>
  *   <li>{@link egovframework.springai.agent.tools.ToolInvocationAuditor}가 매 도구 호출 직전
  *       루프/스텝 가드를 체크하고, 한 줄을 트레이스에 추가한다.</li>
@@ -27,7 +27,7 @@ import java.util.UUID;
  *   <li>요청 종료 시 {@link ReactDecisionLog#finishAndDrain(String)}로 트레이스를 회수.</li>
  * </ol>
  *
- * <p>11장 시스템 메시지에 한 줄을 추가했다 — "단계별로 도구를 활용해 답하세요". 이 한 줄이
+ * <p>11장 시스템 메시지에 한 줄을 추가했다. "단계별로 도구를 활용해 답하세요". 이 한 줄이
  * 다중 라운드 호출의 일관성을 끌어올린다.
  *
  * @author egovframe-springai

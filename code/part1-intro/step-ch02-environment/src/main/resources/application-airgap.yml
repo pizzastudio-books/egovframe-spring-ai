@@ -1,5 +1,5 @@
 # =========================================================
-#  airgap 프로파일 — 망분리 환경, Ollama 로컬 사용
+#  airgap 프로파일: 망분리 환경, Ollama 로컬 사용
 #  =========================================================
 #  사용 조건:
 #    - 로컬 또는 사내 Ollama가 11434 포트에서 동작 중
@@ -26,7 +26,7 @@ spring:
     openai:
       api-key: ""
 
-    # 망분리용 LLM — Ollama
+    # 망분리용 LLM: Ollama
     ollama:
       base-url: http://localhost:11434
       chat:
@@ -34,7 +34,7 @@ spring:
         #   - 약 3GB의 4비트 양자화 모델
         #   - 한국어 응답 품질이 4B 모델 중 우수
         #   - RTX 4090 한 장 또는 CPU 16GB 환경에서 동작
-        #   - 6장에서 다른 한국어 sLLM(EXAONE·HyperCLOVA X 등)과 본격 비교
+        #   - 6장에서 다른 한국어 sLLM(EXAONE, HyperCLOVA X 등)과 본격 비교
         model: qwen3:4b
         options:
           temperature: 0.2

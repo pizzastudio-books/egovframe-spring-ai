@@ -12,11 +12,11 @@ import java.util.Set;
  *
  * <p>실제 운영에서는 다음 어댑터로 교체한다.
  * <ul>
- *   <li>eGovFrame {@code EgovUserDetails}에서 사용자 코드·권한 코드 추출</li>
+ *   <li>eGovFrame {@code EgovUserDetails}에서 사용자 코드, 권한 코드 추출</li>
  *   <li>Spring Security {@code SecurityContextHolder.getAuthentication()}</li>
  * </ul>
  *
- * <p>본 챕터는 학습용 단순 구현이다. 요청 헤더 {@code X-User-Id} + {@code X-User-Permissions}
+ * <p>이 장은 학습용 단순 구현이다. 요청 헤더 {@code X-User-Id} + {@code X-User-Permissions}
  * (콤마 구분)를 받아 MDC와 ThreadLocal로 흘려보낸다.
  *
  * <p>Tool 호출 시점에 본 컴포넌트의 {@code currentUserId()}, {@code hasPermission()}을
@@ -32,7 +32,7 @@ public class EgovUserContextHolder {
 
     /**
      * 요청 처리 시작 시 사용자 정보를 ThreadLocal에 적재한다.
-     * 본 챕터는 {@link egovframework.springai.agent.auth.UserContextFilter}가 호출한다.
+     * 이 장은 {@link egovframework.springai.agent.auth.UserContextFilter}가 호출한다.
      */
     public void bind(String userId, Set<ToolPermission> permissions) {
         if (userId != null) MDC.put("userId", userId);

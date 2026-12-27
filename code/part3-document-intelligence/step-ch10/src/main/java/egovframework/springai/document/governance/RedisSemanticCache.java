@@ -19,10 +19,10 @@ import java.util.UUID;
  *
  * <p>구조:
  * <ul>
- *   <li>{@code egov:semcache:{namespace}:index} — Redis Set. 캐시 엔트리 ID 목록.</li>
- *   <li>{@code egov:semcache:{namespace}:vec:{id}} — String. 임베딩 벡터 JSON.</li>
- *   <li>{@code egov:semcache:{namespace}:resp:{id}} — String. 응답 텍스트.</li>
- *   <li>{@code egov:semcache:{namespace}:query:{id}} — String. 원본 질의(디버그·재현용).</li>
+ *   <li>{@code egov:semcache:{namespace}:index}: Redis Set. 캐시 엔트리 ID 목록.</li>
+ *   <li>{@code egov:semcache:{namespace}:vec:{id}}: String. 임베딩 벡터 JSON.</li>
+ *   <li>{@code egov:semcache:{namespace}:resp:{id}}: String. 응답 텍스트.</li>
+ *   <li>{@code egov:semcache:{namespace}:query:{id}}: String. 원본 질의(디버그, 재현용).</li>
  * </ul>
  *
  * <p>조회 흐름:
@@ -32,10 +32,10 @@ import java.util.UUID;
  *   <li>임계값 이상이면 응답 반환, 아니면 empty.</li>
  * </ol>
  *
- * <p><strong>주의 — 운영 규모</strong>: 본 구현은 캐시 엔트리 N에 대해 매 호출
+ * <p><strong>주의: 운영 규모</strong>: 이 구현은 캐시 엔트리 N에 대해 매 호출
  * O(N) 비교를 수행한다. N=100 이내는 합리적이지만, 그 이상이면 Redis Stack의
  * RediSearch VECTOR 인덱스(또는 Spring AI {@code RedisVectorStore})로 이전할 것.
- * 본 챕터는 학습 목적의 단순 구현이다.
+ * 이 장은 학습 목적의 단순 구현이다.
  *
  * @author egovframe-springai
  * @since 1.0
@@ -46,14 +46,14 @@ public class RedisSemanticCache implements SemanticCache {
 
     private static final String PREFIX = "egov:semcache:";
     private static final Duration CACHE_TTL = Duration.ofDays(7);
-    /** 최근 N개만 유사도 비교. 본 챕터의 단순 구현 한계. */
+    /** 최근 N개만 유사도 비교. 이 장의 단순 구현 한계. */
     private static final int MAX_ENTRIES_PER_LOOKUP = 100;
 
     private final EmbeddingModel embeddingModel;
     private final StringRedisTemplate redis;
     private final ObjectMapper mapper = new ObjectMapper();
 
-    /** 본 챕터 기본 임계값. 0.93 — 같은 의미를 잡으면서 다른 의미를 차단. */
+    /** 이 장 기본 임계값. 0.93: 같은 의미를 잡으면서 다른 의미를 차단. */
     private final double similarityThreshold;
 
     public RedisSemanticCache(EmbeddingModel embeddingModel,
@@ -72,7 +72,7 @@ public class RedisSemanticCache implements SemanticCache {
         Set<String> ids = redis.opsForSet().members(indexKey(namespace));
         if (ids == null || ids.isEmpty()) return Optional.empty();
 
-        // 최근 N개만 비교 — 운영 규모에서는 RediSearch로 이전.
+        // 최근 N개만 비교: 운영 규모에서는 RediSearch로 이전.
         List<String> trimmed = ids.stream().limit(MAX_ENTRIES_PER_LOOKUP).toList();
 
         String bestId = null;

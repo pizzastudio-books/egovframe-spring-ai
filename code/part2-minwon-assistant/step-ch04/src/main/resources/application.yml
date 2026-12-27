@@ -1,5 +1,5 @@
 # =========================================================
-#  4장 공통 설정 — 모든 프로파일에 적용
+#  4장 공통 설정: 모든 프로파일에 적용
 # =========================================================
 #  3장 설정과의 차이:
 #    - 애플리케이션 이름: step-ch03-first-chatbot → step-ch04-structured-output
@@ -11,8 +11,8 @@ spring:
   profiles:
     active: ${SPRING_PROFILES_ACTIVE:dev}
 
-# 본 챕터에서 도입하는 도메인 메타 — EgovMinwonProperties에 매핑된다.
-# 운영에서는 실제 시청·구청 정보로 교체.
+# 이 장에서 도입하는 도메인 메타: EgovMinwonProperties에 매핑된다.
+# 운영에서는 실제 시청, 구청 정보로 교체.
 egov:
   minwon:
     org-name: "○○시청"
@@ -29,7 +29,7 @@ management:
     health:
       show-details: when-authorized
 
-# 본 서적 공통 로깅 패턴 — MDC traceId·spanId 자리 마련
+# 이 책 공통 로깅 패턴: MDC traceId, spanId 자리 마련
 logging:
   level:
     root: INFO

@@ -11,9 +11,9 @@ import org.springframework.context.annotation.Configuration;
  *
  * <p>이 클래스는 Spring AI 1.0.x의 {@link MessageWindowChatMemory}와 Redis
  * {@link ChatMemoryRepository}를 연결한다. 기본 윈도우 크기는 20개 메시지로 둔다.
- * 시민 상담 시나리오에서 이전 4~5턴(질문·응답 쌍)이 유지되면 충분하다.
+ * 시민 상담 시나리오에서 이전 4~5턴(질문, 응답 쌍)이 유지되면 충분하다.
  *
- * <p>Spring AI 1.0.x는 chat-memory 저장소 스타터로 JDBC·Cassandra·Neo4j만 공식
+ * <p>Spring AI 1.0.x는 chat-memory 저장소 스타터로 JDBC, Cassandra, Neo4j만 공식
  * 제공하고 Redis용 스타터는 제공하지 않는다. 그래서 이 책은 {@link ChatMemoryRepository}를
  * 직접 구현한 {@link RedisChatMemoryRepository}({@code spring-boot-starter-data-redis}
  * 기반)를 사용한다. Redis 연결 정보는 {@code application-*.yml}의 {@code spring.data.redis.*}를
@@ -25,9 +25,9 @@ import org.springframework.context.annotation.Configuration;
  *
  * <p>대안:
  * <ul>
- *   <li>{@code InMemoryChatMemoryRepository} — 메모리 내. 테스트·POC용.</li>
- *   <li>JDBC 저장소({@code spring-ai-starter-model-chat-memory-repository-jdbc}) — 관계형 DB 백엔드. 토큰 비용 감사가 함께 필요한 환경.</li>
- *   <li>Redis (이 장 채택) — 직접 구현. 만료 정책·다중 노드 친화적.</li>
+ *   <li>{@code InMemoryChatMemoryRepository}: 메모리 내. 테스트, POC용.</li>
+ *   <li>JDBC 저장소({@code spring-ai-starter-model-chat-memory-repository-jdbc}): 관계형 DB 백엔드. 토큰 비용 감사가 함께 필요한 환경.</li>
+ *   <li>Redis (이 장 채택): 직접 구현. 만료 정책, 다중 노드 친화적.</li>
  * </ul>
  *
  * @author egovframe-springai

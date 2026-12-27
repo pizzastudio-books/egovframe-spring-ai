@@ -10,7 +10,7 @@ import org.springframework.context.annotation.Configuration;
  *
  * <p>Spring AI 1.0.x의 자동 설정은 환경변수와 의존성에 따라 {@link ChatModel} 빈을
  * 1개 이상 후보로 등록한다. 본 프로젝트는 OpenAI/Ollama 스타터 두 개를 모두 의존하기에
- * 어떤 모델이 실제로 주입되는지가 프로파일·환경변수에 따라 달라진다.
+ * 어떤 모델이 실제로 주입되는지가 프로파일, 환경변수에 따라 달라진다.
  *
  * <ul>
  *   <li>{@code dev} 프로파일 + {@code OPENAI_API_KEY} 존재 → OpenAiChatModel 우선</li>
@@ -21,9 +21,9 @@ import org.springframework.context.annotation.Configuration;
  * {@code @ConditionalOnProperty}로 자기 모델을 활성화하기 때문이다. {@code application-*.yml}
  * 파일을 분리해 명시적으로 통제한다.
  *
- * <p>본 클래스의 책임은 단순하다 — {@code ChatClient.Builder}를 받아 시스템 메시지
- * 한 줄을 기본값으로 부여한 {@link ChatClient} 빈을 반환한다. 다음 챕터부터
- * 이 빌더에 PromptTemplate·Advisor·Memory를 누적해 발전시킨다.
+ * <p>이 클래스의 책임은 단순하다. {@code ChatClient.Builder}를 받아 시스템 메시지
+ * 한 줄을 기본값으로 부여한 {@link ChatClient} 빈을 반환한다. 다음 장부터
+ * 이 빌더에 PromptTemplate, Advisor, Memory를 누적해 발전시킨다.
  *
  * @author egovframe-springai
  * @since 1.0
@@ -32,9 +32,9 @@ import org.springframework.context.annotation.Configuration;
 public class EgovChatClientConfig {
 
     /**
-     * 본 서적 전체에서 재사용할 공통 시스템 메시지.
+     * 이 책 전체에서 재사용할 공통 시스템 메시지.
      *
-     * <p>실제 운영에서는 챕터별·도메인별로 시스템 메시지를 다르게 설정한다.
+     * <p>실제 운영에서는 장별, 도메인별로 시스템 메시지를 다르게 설정한다.
      * 2장은 "동작 확인"이 목적이므로 가장 무난한 행정 보조원 페르소나를 부여한다.
      */
     private static final String DEFAULT_SYSTEM_PROMPT = """

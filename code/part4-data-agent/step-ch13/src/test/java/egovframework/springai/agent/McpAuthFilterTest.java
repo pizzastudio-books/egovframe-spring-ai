@@ -14,7 +14,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * MCP 토큰 매핑 정적 검증.
  *
  * <p>본 테스트는 학습용 정적 매핑이 의도한 권한을 부여하는지 확인한다.
- * 실제 인증 흐름(요청·응답 처리)은 통합 테스트가 자연스럽다.
+ * 실제 인증 흐름(요청, 응답 처리)은 통합 테스트가 자연스럽다.
  */
 class McpAuthFilterTest {
 

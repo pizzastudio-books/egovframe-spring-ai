@@ -15,24 +15,24 @@ import java.time.Instant;
 import java.util.UUID;
 
 /**
- * 모든 LLM 호출의 요청·응답·토큰 사용량을 감사 로그로 남긴다.
+ * 모든 LLM 호출의 요청, 응답, 토큰 사용량을 감사 로그로 남긴다.
  *
  * <p>본 Advisor가 남기는 정보:
  * <ul>
- *   <li>호출 ID (UUID) — 한 호출을 추적할 수 있는 단일 키</li>
- *   <li>사용자 ID·세션 ID — 누가, 어느 세션에서 호출했는가</li>
- *   <li>마스킹된 사용자 메시지 — 본 Advisor는 {@link PiiMaskAdvisor} 뒤에 동작해야
+ *   <li>호출 ID (UUID): 한 호출을 추적할 수 있는 단일 키</li>
+ *   <li>사용자 ID, 세션 ID: 누가, 어느 세션에서 호출했는가</li>
+ *   <li>마스킹된 사용자 메시지: 본 Advisor는 {@link PiiMaskAdvisor} 뒤에 동작해야
  *       원본 PII가 로그에 남지 않는다.</li>
  *   <li>LLM 응답 본문 (truncate)</li>
  *   <li>토큰 사용량 (prompt + completion + total)</li>
- *   <li>호출 시각·소요 시간(ms)</li>
+ *   <li>호출 시각, 소요 시간(ms)</li>
  * </ul>
  *
- * <p>현재 구현은 SLF4J 로거에 한 줄로 남긴다. 운영에서는 Filebeat·Fluentd 등으로
+ * <p>현재 구현은 SLF4J 로거에 한 줄로 남긴다. 운영에서는 Filebeat, Fluentd 등으로
  * 중앙 로그 시스템에 수집하는 것이 일반적이다. 10장에서 감사 로그 표준화를 본격
  * 다룬다.
  *
- * <p>본 Advisor는 {@link PiiMaskAdvisor}보다 큰 ORDER 값을 가진다 — 마스킹이 끝난
+ * <p>본 Advisor는 {@link PiiMaskAdvisor}보다 큰 ORDER 값을 가진다. 마스킹이 끝난
  * 뒤에 동작해 원본 PII가 로그에 남지 않게 한다.
  *
  * @author egovframe-springai
@@ -62,7 +62,7 @@ public class AuditLogAdvisor implements CallAdvisor {
         String auditId = UUID.randomUUID().toString();
         Instant startedAt = Instant.now();
 
-        // MDC에 부착 — 본 호출 동안 발생하는 모든 로그가 같은 auditId를 가진다.
+        // MDC에 부착: 본 호출 동안 발생하는 모든 로그가 같은 auditId를 가진다.
         MDC.put(MDC_KEY_AUDIT_ID, auditId);
 
         String maskedUserText = extractLastUserMessage(request);

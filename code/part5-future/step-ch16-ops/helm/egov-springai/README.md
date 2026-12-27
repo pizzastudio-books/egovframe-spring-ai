@@ -9,4 +9,4 @@ helm install egov ./egov-springai -f values.yaml -f values-dev.yaml
 helm install egov ./egov-springai -f values.yaml -f values-airgap.yaml
 ```
 
-`values-airgap.yaml`에 사내 레지스트리·StorageClass·NodeSelector 설정.
+`values-airgap.yaml`에 사내 레지스트리, StorageClass, NodeSelector 설정.

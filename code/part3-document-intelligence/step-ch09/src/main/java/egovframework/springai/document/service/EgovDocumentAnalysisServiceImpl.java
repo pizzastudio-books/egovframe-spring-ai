@@ -20,17 +20,17 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
- * {@link EgovDocumentAnalysisService}의 8장 기본 구현체.
+ * {@link EgovDocumentAnalysisService}의 8장 기이 구현체.
  *
  * <p>4장 {@code EgovMinwonClassifyServiceImpl}을 모범으로 삼고, 차이점만 표시한다:
  * <ul>
- *   <li>응답 도메인이 더 복잡하다 — 리스트 2개와 중첩 record 검증.</li>
+ *   <li>응답 도메인이 더 복잡하다. 리스트 2개와 중첩 record 검증.</li>
  *   <li>{@link DocumentAnalysis#isInternallyConsistent()}로 필드 간 의존성을 추가 검증.</li>
  *   <li>입력 도메인이 사용자 메시지로 들어가는 방식이 {@code OfficialDocument#toPromptInput()}으로 위임.</li>
  * </ul>
  *
- * <p>본 챕터에서는 1부 4장과 같이 단순 직접 재시도 패턴을 사용한다(Spring Retry
- * 의존성 회피). 9장에서 배치·스트리밍을 다룰 때 재시도 정책을 본격적으로 손본다.
+ * <p>이 장에서는 2부 4장과 같이 단순 직접 재시도 패턴을 사용한다(Spring Retry
+ * 의존성 회피). 9장에서 배치, 스트리밍을 다룰 때 재시도 정책을 본격적으로 손본다.
  *
  * @author egovframe-springai
  * @since 1.0
@@ -39,7 +39,7 @@ import java.util.stream.Collectors;
 @Service
 public class EgovDocumentAnalysisServiceImpl implements EgovDocumentAnalysisService {
 
-    /** 처음 호출 + 재시도 2회 = 최대 3회. 분석은 비용·지연이 더 크므로 분류와 같은 값으로 유지. */
+    /** 처음 호출 + 재시도 2회 = 최대 3회. 분석은 비용, 지연이 더 크므로 분류와 같은 값으로 유지. */
     private static final int MAX_RETRIES = 2;
 
     private final ChatClient analysisChatClient;

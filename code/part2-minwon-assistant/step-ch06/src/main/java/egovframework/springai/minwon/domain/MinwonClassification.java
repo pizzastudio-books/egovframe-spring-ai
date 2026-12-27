@@ -12,17 +12,17 @@ import java.util.List;
  * LLM이 분류한 민원의 구조화 응답 객체.
  *
  * <p>4장의 핵심 산출물. {@code StructuredOutputConverter}가 LLM의 JSON 응답을
- * 이 객체로 직렬화한다. 본 클래스의 설계 기준:
+ * 이 객체로 직렬화한다. 이 클래스의 설계 기준:
  *
  * <ol>
- *   <li>모든 필드는 LLM이 추측 가능해야 한다 — 너무 세부적이면 환각이 늘어난다.</li>
- *   <li>모든 필드는 사람이 검토 가능해야 한다 — 검토 UI에 그대로 노출된다.</li>
- *   <li>도메인 enum을 직접 노출하지 않고 한국어 문자열로 받는다 — LLM이 enum
+ *   <li>모든 필드는 LLM이 추측 가능해야 한다. 너무 세부적이면 환각이 늘어난다.</li>
+ *   <li>모든 필드는 사람이 검토 가능해야 한다. 검토 UI에 그대로 노출된다.</li>
+ *   <li>도메인 enum을 직접 노출하지 않고 한국어 문자열로 받는다. LLM이 enum
  *       이름보다 한국어를 훨씬 안정적으로 출력한다. enum 변환은 우리 측에서.</li>
  * </ol>
  *
  * <p>Java record가 아니라 일반 클래스(POJO)인 이유는 Jackson의 {@code @JsonProperty}
- * 명시적 매핑·기본 생성자가 필요하기 때문이다. Spring AI {@code BeanOutputConverter}는
+ * 명시적 매핑, 기본 생성자가 필요하기 때문이다. Spring AI {@code BeanOutputConverter}는
  * 내부적으로 Jackson을 사용한다.
  *
  * @author egovframe-springai
@@ -58,7 +58,7 @@ public class MinwonClassification {
 
     /**
      * 추천 담당 부서 후보 (한국어 라벨). {@link Department#fromLabel(String)}로 변환.
-     * 본 챕터는 후보 1~3개를 받는다.
+     * 이 장은 후보 1~3개를 받는다.
      */
     @NotNull(message = "departmentCandidates는 비어 있을 수 없습니다.")
     @Size(min = 1, max = 3, message = "departmentCandidates는 1~3개여야 합니다.")

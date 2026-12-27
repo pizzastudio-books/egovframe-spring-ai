@@ -20,7 +20,7 @@ import java.util.Map;
 /**
  * 11장 행정 에이전트 API 엔드포인트.
  *
- * <p>{@code POST /api/v3/agent/ask} 본 챕터의 유일한 엔드포인트.
+ * <p>{@code POST /api/v3/agent/ask} 이 장의 유일한 엔드포인트.
  * 질문 1건을 받아 에이전트 응답을 동기로 반환한다.
  *
  * <p>예시 요청:
@@ -55,7 +55,7 @@ public class EgovAgentController {
 
     /**
      * 권한 거절은 401이 아니라 403으로 응답한다.
-     * 본 챕터의 단순 인증(헤더)은 인증 자체는 성공이고, 권한이 부족한 케이스이므로.
+     * 이 장의 단순 인증(헤더)은 인증 자체는 성공이고, 권한이 부족한 케이스이므로.
      */
     @ExceptionHandler(ToolAccessDeniedException.class)
     public ResponseEntity<Map<String, Object>> handleAccessDenied(ToolAccessDeniedException e) {

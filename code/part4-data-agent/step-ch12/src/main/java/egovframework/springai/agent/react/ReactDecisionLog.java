@@ -20,8 +20,8 @@ import java.util.concurrent.ConcurrentHashMap;
  * 처리하기 때문이다. ThreadLocal로도 충분하지만, Spring AI의 내부 도구 호출이
  * 별도 스레드에서 일어날 가능성에 대비해 명시적 키 기반 저장을 쓴다.
  *
- * <p>본 클래스는 일종의 단기 in-memory 저장소다. 영구 저장은 10장의 AuditLogStore가
- * 이미 담당하므로 본 클래스는 응답에 직접 노출할 한 묶음의 트레이스만 보관한다.
+ * <p>이 클래스는 일종의 단기 in-memory 저장소다. 영구 저장은 10장의 AuditLogStore가
+ * 이미 담당하므로 이 클래스는 응답에 직접 노출할 한 묶음의 트레이스만 보관한다.
  *
  * @author egovframe-springai
  * @since 1.0
@@ -37,7 +37,7 @@ public class ReactDecisionLog {
         byCorrelation.put(correlationId, Collections.synchronizedList(new ArrayList<>()));
     }
 
-    /** 1스텝 추가. 호출 순번은 본 메서드가 자동으로 매긴다. */
+    /** 1스텝 추가. 호출 순번은 이 메서드가 자동으로 매긴다. */
     public ReactStepRecord append(String correlationId, String toolName,
                                   String arguments, String observation,
                                   boolean success, long latencyMs) {
@@ -73,7 +73,7 @@ public class ReactDecisionLog {
         return true;
     }
 
-    /** 요청 종료 — 누적된 트레이스를 회수하고 메모리에서 제거. */
+    /** 요청 종료: 누적된 트레이스를 회수하고 메모리에서 제거. */
     public List<ReactStepRecord> finishAndDrain(String correlationId) {
         List<ReactStepRecord> list = byCorrelation.remove(correlationId);
         return list == null ? List.of() : List.copyOf(list);

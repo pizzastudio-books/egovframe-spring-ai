@@ -18,12 +18,12 @@ import java.util.Set;
  *
  * <p>지원 헤더:
  * <ul>
- *   <li>{@code X-User-Id} — 사용자 식별자(미존재 시 "anonymous")</li>
- *   <li>{@code X-User-Permissions} — 콤마로 구분된 {@link ToolPermission} 이름 목록</li>
+ *   <li>{@code X-User-Id}: 사용자 식별자(미존재 시 "anonymous")</li>
+ *   <li>{@code X-User-Permissions}: 콤마로 구분된 {@link ToolPermission} 이름 목록</li>
  * </ul>
  *
  * <p>실제 운영에서는 eGovFrame 로그인 인증 후 세션에서 사용자/권한을 꺼내는
- * 별도 필터로 교체된다. 본 챕터는 학습 데모용 단순 인증.
+ * 별도 필터로 교체된다. 이 장은 학습 데모용 단순 인증.
  *
  * @author egovframe-springai
  * @since 1.0

@@ -20,24 +20,24 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * MCP 서버 컨트롤러 — 학습용 간소화 구현.
+ * MCP 서버 컨트롤러: 학습용 간소화 구현.
  *
  * <p>엔드포인트:
  * <ul>
- *   <li>{@code GET  /mcp/tools/list} — 도구 디스크립터 목록 반환</li>
- *   <li>{@code POST /mcp/tools/call} — 도구 1개 호출</li>
+ *   <li>{@code GET  /mcp/tools/list}: 도구 디스크립터 목록 반환</li>
+ *   <li>{@code POST /mcp/tools/call}: 도구 1개 호출</li>
  * </ul>
  *
- * <p>본 컨트롤러는 MCP 표준 메시지 일부만 지원하는 학습 데모다. 실제 운영에서는
+ * <p>이 컨트롤러는 MCP 표준 메시지 일부만 지원하는 학습 데모다. 실제 운영에서는
  * Spring AI 공식 MCP 스타터({@code spring-ai-starter-mcp-server-webmvc})를 쓴다.
  * 공식 스타터는 STDIO/SSE/WebFlux 전송 방식을 모두 지원하고, MCP 표준의 모든
  * 메시지 타입을 정확히 처리한다.
  *
- * <p>본 챕터의 학습 목표는 다음 세 가지를 명확히 보이는 것:
+ * <p>이 장의 학습 목표는 다음 세 가지를 명확히 보이는 것:
  * <ol>
  *   <li>도구를 외부에 표준 포맷으로 노출하는 흐름</li>
- *   <li>도구 호출 시 11·12장의 권한·감사·루프 가드가 그대로 작동함</li>
- *   <li>인증·권한이 MCP 진입점에서도 강제됨</li>
+ *   <li>도구 호출 시 11, 12장의 권한, 감사, 루프 가드가 그대로 작동함</li>
+ *   <li>인증, 권한이 MCP 진입점에서도 강제됨</li>
  * </ol>
  *
  * @author egovframe-springai
@@ -66,7 +66,7 @@ public class McpServerController {
     /**
      * 도구 호출. 매개변수는 JSON 객체로 전달.
      *
-     * <p>11·12장의 권한·감사·루프 가드는 도구 메서드 안의
+     * <p>11, 12장의 권한, 감사, 루프 가드는 도구 메서드 안의
      * {@link egovframework.springai.agent.tools.ToolInvocationAuditor}에 의해 자동 작동한다.
      * MCP 진입점은 그저 메서드 호출만 하면 된다.
      */
@@ -108,7 +108,7 @@ public class McpServerController {
     /**
      * 요청 JSON의 매개변수 맵을 메서드 시그니처에 맞춰 변환한다.
      *
-     * <p>본 챕터는 String 단일 타입에 최적화된 단순 변환을 쓴다 — 운영용으로는
+     * <p>이 장은 String 단일 타입에 최적화된 단순 변환을 쓴다. 운영용으로는
      * Jackson의 ObjectMapper로 풀 컨버전을 권장한다.
      */
     private Object[] bindArguments(Method method, Map<String, Object> argsMap) {
@@ -128,7 +128,7 @@ public class McpServerController {
     private Object convert(Object raw, Class<?> target) {
         if (target.isInstance(raw)) return raw;
         if (target == String.class) return String.valueOf(raw);
-        // 본 챕터는 도구 매개변수가 모두 String이라 추가 변환 불필요.
+        // 이 장은 도구 매개변수가 모두 String이라 추가 변환 불필요.
         // 운영 도입 시 Jackson 컨버터 추가.
         return raw;
     }

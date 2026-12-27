@@ -125,7 +125,7 @@ class EgovMinwonClassifyServiceMockTest {
     @Test
     @DisplayName("JSON 파싱 실패 시 재시도한다")
     void retriesOnJsonParseFailure() {
-        // given — 첫 호출은 잘못된 JSON, 두 번째는 정상
+        // given: 첫 호출은 잘못된 JSON, 두 번째는 정상
         when(callResponseSpec.content())
                 .thenReturn("이건 JSON이 아닙니다")
                 .thenReturn(validClassificationJson());
@@ -142,7 +142,7 @@ class EgovMinwonClassifyServiceMockTest {
     @Test
     @DisplayName("검증 실패 시 재시도한다")
     void retriesOnValidationFailure() {
-        // given — 첫 호출은 필수 필드 누락, 두 번째는 정상
+        // given: 첫 호출은 필수 필드 누락, 두 번째는 정상
         String invalidJson = """
                 {
                   "summary": "",
@@ -166,7 +166,7 @@ class EgovMinwonClassifyServiceMockTest {
     @Test
     @DisplayName("최대 재시도 횟수 초과 시 ClassificationFailedException을 던진다")
     void throwsClassificationFailedWhenMaxRetriesExceeded() {
-        // given — 매번 잘못된 응답
+        // given: 매번 잘못된 응답
         when(callResponseSpec.content()).thenReturn("이건 JSON이 아닙니다");
 
         // when / then

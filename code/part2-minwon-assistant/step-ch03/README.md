@@ -1,8 +1,8 @@
-# 챕터 3 — 첫 챗봇: 행정 민원 응답
+# 3장: 첫 챗봇: 행정 민원 응답
 
 ## 이 단계에서 할 수 있는 것
 
-- 두 가지 페르소나(시민·민원관) 분기를 갖춘 첫 행정 민원 챗봇을 띄운다.
+- 두 가지 페르소나(시민, 민원관) 분기를 갖춘 첫 행정 민원 챗봇을 띄운다.
 - `PromptTemplate` 변수 치환(`{orgName}`, `{today}`, `{channel}` 등)을 사용한다.
 - 같은 LLM 모델로도 페르소나에 따라 답변 톤이 달라지는 것을 손으로 확인한다.
 - 2장 듀얼 LLM 설정(dev/airgap) 위에서 시스템 메시지를 호출 시점에 동적으로 만든다.
@@ -13,7 +13,7 @@
 |------|-----------|
 | Java | 17 LTS |
 | Maven | 3.9+ |
-| Docker (옵션) | 망분리 시연 시 Ollama 컨테이너 기동 |
+| Docker (옵션) | 망분리 예시 시 Ollama 컨테이너 기동 |
 | OpenAI API Key (옵션) | dev 프로파일 사용 시 |
 
 ## 실행 방법
@@ -30,7 +30,7 @@ export $(grep -v '^#' .env | xargs)
 
 ```bash
 export OPENAI_API_KEY=sk-...
-./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
+mvn spring-boot:run -Dspring-boot.run.profiles=dev
 ```
 
 다른 터미널에서 두 페르소나 비교:
@@ -61,7 +61,7 @@ curl -X POST http://localhost:8080/api/v1/minwon \
 ```bash
 docker compose up -d
 docker compose exec ollama ollama pull qwen3:4b     # 첫 1회 (약 3GB)
-./mvnw spring-boot:run -Dspring-boot.run.profiles=airgap
+mvn spring-boot:run -Dspring-boot.run.profiles=airgap
 ```
 
 같은 `curl` 명령으로 동작 확인.
@@ -69,7 +69,7 @@ docker compose exec ollama ollama pull qwen3:4b     # 첫 1회 (약 3GB)
 ### 3. 테스트
 
 ```bash
-./mvnw test
+mvn test
 ```
 
 실제 LLM 호출 없이 7개 이상의 테스트가 통과해야 정상.
@@ -81,20 +81,20 @@ docker compose exec ollama ollama pull qwen3:4b     # 첫 1회 (약 3GB)
 | 패키지 | `egovframework.springai.environment` | `egovframework.springai.minwon` |
 | ChatClient 빈 | 1개 (시스템 메시지 고정) | 2개 (시민/민원관, 시스템 메시지는 호출 시점 렌더) |
 | 시스템 메시지 | 정적 문자열 | `PromptTemplate` 변수 치환 |
-| 입력 | `msg` 단일 문자열 | `persona`·`question`·`channel`·`category` |
-| 도메인 메타 | 없음 | `egov.minwon.*` (기관명·전화) |
+| 입력 | `msg` 단일 문자열 | `persona`, `question`, `channel`, `category` |
+| 도메인 메타 | 없음 | `egov.minwon.*` (기관명, 전화) |
 | 엔드포인트 | `/api/v1/hello` | `/api/v1/minwon` |
 
 ## 학습 포인트
 
-1. **시스템 메시지는 역할을 부여하는 핵심 표면** — 시민·민원관 두 페르소나가 같은 모델에서 어떻게 다른 응답을 만드는지 손으로 본다.
-2. **PromptTemplate은 자산이다** — 코드 안에 흩어진 문자열 대신 한 곳(`MinwonPromptTemplates`)에 모으면, 7장에서 근거 인용 의무화 같은 규칙을 추가할 때 한 군데만 고치면 된다.
-3. **두 ChatClient 빈** — 같은 ChatModel을 공유하지만 다른 Advisor·다른 ChatMemory를 누적할 준비. 5장에서 진가 발휘.
-4. **ConfigurationProperties로 도메인 메타 분리** — 시청·구청 단위로 기관명·전화가 다른 현실에 대응.
+1. **시스템 메시지는 역할을 부여하는 핵심 표면**: 시민, 민원관 두 페르소나가 같은 모델에서 어떻게 다른 응답을 만드는지 손으로 본다.
+2. **PromptTemplate은 자산이다**: 코드 안에 흩어진 문자열 대신 한 곳(`MinwonPromptTemplates`)에 모으면, 7장에서 근거 인용 의무화 같은 규칙을 추가할 때 한 군데만 고치면 된다.
+3. **두 ChatClient 빈**: 같은 ChatModel을 공유하지만 다른 Advisor, 다른 ChatMemory를 누적할 준비. 5장에서 진가 발휘.
+4. **ConfigurationProperties로 도메인 메타 분리**: 시청, 구청 단위로 기관명, 전화가 다른 현실에 대응.
 
-## 다음 챕터로
+## 다음 장으로
 
-4장 [구조화 응답으로 행정 데이터 다루기](../../../manuscript/part1-minwon-assistant/ch04-structured-output.md). 코드는 `code/part1-minwon-assistant/step-ch04/`에서 이어진다. 텍스트 응답 한 줄로는 표현할 수 없는 "분류·우선순위·담당부서"를 `StructuredOutputConverter`로 처리한다.
+4장 구조화 응답으로 행정 데이터 다루기. 코드는 `code/part2-minwon-assistant/step-ch04/`에서 이어진다. 텍스트 응답 한 줄로는 표현할 수 없는 "분류, 우선순위, 담당부서"를 `StructuredOutputConverter`로 처리한다.
 
 ---
 

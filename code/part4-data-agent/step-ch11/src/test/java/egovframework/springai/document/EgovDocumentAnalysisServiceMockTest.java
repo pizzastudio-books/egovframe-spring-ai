@@ -31,7 +31,7 @@ import static org.mockito.Mockito.when;
 /**
  * 8장 공문 분석 서비스 검증.
  *
- * <p>1부 4장 모의 테스트 패턴을 그대로 따른다. LLM 호출 없이 다음을 검증한다.
+ * <p>2부 4장 모의 테스트 패턴을 그대로 따른다. LLM 호출 없이 다음을 검증한다.
  * <ul>
  *   <li>정상 JSON → DocumentAnalysis 매핑</li>
  *   <li>시스템 메시지에 enum 라벨과 JSON 스키마가 주입됨</li>

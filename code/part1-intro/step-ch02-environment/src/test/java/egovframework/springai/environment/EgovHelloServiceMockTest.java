@@ -17,7 +17,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 /**
- * 2장 핵심 검증 — {@link EgovHelloServiceImpl}이 ChatClient의 fluent API를
+ * 2장 핵심 검증: {@link EgovHelloServiceImpl}이 ChatClient의 fluent API를
  * 올바른 순서로 호출하는지, 입력 검증이 동작하는지를 확인한다.
  *
  * <p>본 테스트는 의도적으로 <strong>실제 LLM API를 호출하지 않는다</strong>:
@@ -28,7 +28,7 @@ import static org.mockito.Mockito.when;
  * </ul>
  *
  * <p>ChatClient의 fluent 빌더 호출 체인이 길어서 Mock 설정도 조금 길다.
- * 다음 챕터에서는 이런 보일러플레이트를 줄이기 위해 테스트 유틸을 도입한다.
+ * 다음 장에서는 이런 보일러플레이트를 줄이기 위해 테스트 유틸을 도입한다.
  */
 @ExtendWith(MockitoExtension.class)
 class EgovHelloServiceMockTest {
@@ -42,7 +42,7 @@ class EgovHelloServiceMockTest {
     @Test
     @DisplayName("사용자 메시지에 대한 LLM 응답을 그대로 반환한다")
     void returnsLlmResponseForUserMessageAsIs() {
-        // given — ChatClient fluent 체인을 모킹
+        // given: ChatClient fluent 체인을 모킹
         ChatClient.ChatClientRequestSpec requestSpec = mock(ChatClient.ChatClientRequestSpec.class);
         ChatClient.CallResponseSpec callResponseSpec = mock(ChatClient.CallResponseSpec.class);
 

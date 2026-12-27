@@ -12,18 +12,18 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 /**
- * 11장 — Tool Calling을 위한 ChatClient 빈 설정.
+ * 11장: Tool Calling을 위한 ChatClient 빈 설정.
  *
- * <p>1·2부에서 만든 ChatClient들과 본 빈의 차이점은 단 한 줄이다 —
+ * <p>2, 3부에서 만든 ChatClient들과 본 빈의 차이점은 단 한 줄이다:
  * {@code .defaultTools(...)}로 도구 객체를 부착한다.
  *
  * <p>Spring AI 1.0.x의 {@code .defaultTools(Object... toolObjects)}는
  * 객체 안의 {@code @Tool} 어노테이션 메서드를 자동으로 발견하여 ToolCallback으로
- * 등록한다. 본 메서드 호출 시 LLM이 "이 도구 호출이 필요하다"고 판단하면
+ * 등록한다. 이 메서드 호출 시 LLM이 "이 도구 호출이 필요하다"고 판단하면
  * Spring AI 런타임이 해당 메서드를 실제로 호출하고, 결과를 LLM에 회신해 응답을
  * 이어 받는다.
  *
- * <p>본 챕터의 단계는 <strong>단일 라운드 도구 호출</strong>이다 — LLM이 한 번 도구를
+ * <p>이 장의 단계는 <strong>단일 라운드 도구 호출</strong>이다. LLM이 한 번 도구를
  * 부르고, 받은 결과로 최종 응답을 만든다. 12장에서 다중 라운드(ReAct)로 확장한다.
  *
  * @author egovframe-springai

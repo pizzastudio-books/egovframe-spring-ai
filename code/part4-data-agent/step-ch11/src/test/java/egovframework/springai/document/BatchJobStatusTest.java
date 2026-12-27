@@ -13,7 +13,7 @@ import static org.assertj.core.api.Assertions.within;
  * 진행 상태 record의 파생값 검증.
  *
  * <p>이 테스트는 Redis 없이 record의 메서드만 검증한다. Redis 통합 검증은
- * Testcontainers를 쓰는 별도 통합 테스트로 분리하는 것이 자연스럽다 — 본 챕터의
+ * Testcontainers를 쓰는 별도 통합 테스트로 분리하는 것이 자연스럽다. 이 장의
  * 단위 테스트 범위에서는 제외.
  */
 class BatchJobStatusTest {

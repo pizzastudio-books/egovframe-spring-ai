@@ -26,7 +26,7 @@ import java.util.function.Supplier;
  *   });
  * </pre>
  *
- * <p>본 클래스는 10장의 {@link AuditLogStore}를 재사용해 LLM 호출과 도구 호출이
+ * <p>이 클래스는 10장의 {@link AuditLogStore}를 재사용해 LLM 호출과 도구 호출이
  * 같은 감사 트레일로 묶이도록 한다. correlationId가 같으면 운영 콘솔에서 한 화면에
  * 모인다.
  *
@@ -43,7 +43,7 @@ public class ToolInvocationAuditor {
 
     /**
      * 권한 확인은 호출자가 직접 한다(LLM 메시지를 더 정확히 만들기 위해).
-     * 본 메서드는 도구 실행 자체의 성공/실패 + 감사 로그만 책임진다.
+     * 이 메서드는 도구 실행 자체의 성공/실패 + 감사 로그만 책임진다.
      */
     public <T> T audit(String toolName, String permissionLabel, Supplier<T> action) {
         long t0 = System.currentTimeMillis();

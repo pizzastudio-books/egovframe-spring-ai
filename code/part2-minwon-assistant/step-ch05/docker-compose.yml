@@ -1,8 +1,8 @@
 # =========================================================
-#  5장 — Redis Stack + Ollama
+#  5장: Redis Stack + Ollama
 # =========================================================
 #  4장 docker-compose에 Redis Stack 7+를 추가했다. Redis Stack은
-#  RediSearch·RedisJSON 모듈을 포함하며, Spring AI Redis ChatMemoryRepository가
+#  RediSearch, RedisJSON 모듈을 포함하며, Spring AI Redis ChatMemoryRepository가
 #  의존한다. 일반 Redis 7도 동작은 하지만, 6장에서 도입하는 Redis Semantic Cache
 #  관련 모듈을 위해 Stack을 통일해 둔다.
 #
@@ -14,7 +14,7 @@ services:
     container_name: ch05-redis-stack
     ports:
       - "6379:6379"
-      # Redis Stack 관리 UI(8001) — 학습용이며 운영에선 외부 노출 금지.
+      # Redis Stack 관리 UI(8001): 학습용이며 운영에선 외부 노출 금지.
       - "8001:8001"
     volumes:
       - redis_data:/data

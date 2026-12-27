@@ -12,11 +12,11 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * eGovFrame 인사·복무 공통컴포넌트 조회 도구.
+ * eGovFrame 인사, 복무 공통컴포넌트 조회 도구.
  *
- * <p>본 챕터는 학습용 Mock. 운영 도입 시 인사관리·복무관리 컴포넌트 DAO 호출로
- * 교체. 본 도구는 {@link ToolPermission#HR_READ}·{@link ToolPermission#ATTENDANCE_READ}
- * 두 권한이 메서드별로 다르게 요구된다 — 도구 메서드 1개당 권한 1개를 유지하는 편이
+ * <p>이 장은 학습용 Mock. 운영 도입 시 인사관리, 복무관리 컴포넌트 DAO 호출로
+ * 교체. 본 도구는 {@link ToolPermission#HR_READ}, {@link ToolPermission#ATTENDANCE_READ}
+ * 두 권한이 메서드별로 다르게 요구된다. 도구 메서드 1개당 권한 1개를 유지하는 편이
  * 감사 추적이 명확하다.
  *
  * @author egovframe-springai
@@ -58,7 +58,7 @@ public class HrTools {
                 throw new IllegalArgumentException(
                         "알 수 없는 직원 코드입니다: " + employeeCode);
             }
-            // 본 챕터는 Mock이라 yearMonth는 단순 무시. 운영 도입 시 본문 교체.
+            // 이 장은 Mock이라 yearMonth는 단순 무시. 운영 도입 시 본문 교체.
             return found;
         });
     }
@@ -66,7 +66,7 @@ public class HrTools {
     /**
      * 부서별 직원 명단 + 복무 집계 일괄 조회. HR_READ 권한 필요.
      *
-     * <p>HR_READ가 더 강한 권한이라 ATTENDANCE_READ를 자동 포함하지 않는다 —
+     * <p>HR_READ가 더 강한 권한이라 ATTENDANCE_READ를 자동 포함하지 않는다:
      * 권한 코드를 명시적으로 둠으로써 사고를 줄인다.
      */
     @Tool(description = """

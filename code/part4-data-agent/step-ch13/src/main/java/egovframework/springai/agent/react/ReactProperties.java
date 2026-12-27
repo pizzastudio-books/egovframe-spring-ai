@@ -7,11 +7,11 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  *
  * <p>운영 도입 시 {@code application.yml}의 {@code egov.react.*} 키로 조정한다.
  * <ul>
- *   <li>{@code max-steps} — 한 요청당 도구 호출 최대 횟수. 기본 6.</li>
- *   <li>{@code max-repeated-calls} — 같은 도구+인자가 N회 연속이면 루프 판정. 기본 3.</li>
+ *   <li>{@code max-steps}: 한 요청당 도구 호출 최대 횟수. 기본 6.</li>
+ *   <li>{@code max-repeated-calls}: 같은 도구+인자가 N회 연속이면 루프 판정. 기본 3.</li>
  * </ul>
  *
- * <p>본 챕터 기본값 결정 근거:
+ * <p>이 장 기본값 결정 근거:
  * <ul>
  *   <li>max-steps=6: 부서별 비교 같은 가장 복잡한 시나리오가 보통 4~5스텝.
  *       6이면 여유 있고, 토큰 비용 폭증을 막는 안전선.</li>

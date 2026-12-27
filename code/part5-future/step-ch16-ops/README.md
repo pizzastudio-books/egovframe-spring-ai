@@ -15,4 +15,4 @@ docker compose -f docker-compose.prod.yml up -d
 ```
 
 - 앱 메트릭: /actuator/prometheus
-- Prometheus: :9090 · Grafana: :3000
+- Prometheus: :9090, Grafana: :3000

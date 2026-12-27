@@ -14,12 +14,12 @@ import java.util.Map;
 /**
  * eGovFrame 예산관리 공통컴포넌트(또는 디지털예산회계시스템 dBrain) 조회 도구.
  *
- * <p>본 챕터는 학습용 Mock 데이터셋. 운영 도입 시 메서드 본문을 eGov 표준 DAO/
+ * <p>이 장은 학습용 Mock 데이터셋. 운영 도입 시 메서드 본문을 eGov 표준 DAO/
  * RestClient로 교체.
  *
  * <p>본 도구는 {@link ToolPermission#BUDGET_READ} 권한이 있는 사용자만 호출 가능.
  * 일반 직원 계정으로는 호출 시 {@link egovframework.springai.agent.auth.ToolAccessDeniedException}
- * 발생 — LLM은 이 예외를 받아 자연스럽게 "권한이 부족하다"고 응답한다.
+ * 발생: LLM은 이 예외를 받아 자연스럽게 "권한이 부족하다"고 응답한다.
  *
  * @author egovframe-springai
  * @since 1.0
@@ -31,7 +31,7 @@ public class BudgetTools {
     private final EgovUserContextHolder userContext;
     private final ToolInvocationAuditor auditor;
 
-    /** 학습용 Mock 데이터셋 — 부서 코드 → 최신 회계연도 예산 요약. */
+    /** 학습용 Mock 데이터셋: 부서 코드 → 최신 회계연도 예산 요약. */
     private static final Map<String, BudgetSummary> MOCK_BUDGET = Map.of(
             "DEPT_PLAN", new BudgetSummary("DEPT_PLAN", "정책기획관실", 2026,
                     1_200_000L, 720_000L, 0.60),

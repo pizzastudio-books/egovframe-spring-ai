@@ -1,4 +1,4 @@
-# 챕터 9 — 스트리밍과 배치 처리
+# 9장: 스트리밍과 배치 처리
 
 ## 이 단계에서 할 수 있는 것
 
@@ -11,7 +11,7 @@
 
 | 항목 | 요구 사항 |
 |------|-----------|
-| Docker | Redis Stack + pgvector + Ollama (1부 7장과 동일) |
+| Docker | Redis Stack + pgvector + Ollama (2부 7장과 동일) |
 | Java | 17 LTS |
 | 적재된 자료 | (선택) 답신 초안 RAG를 쓰지 않는 SSE 데모는 비어 있어도 동작 |
 
@@ -21,7 +21,7 @@
 docker compose up -d
 cp .env.example .env
 export OPENAI_API_KEY=sk-...
-./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
+mvn spring-boot:run -Dspring-boot.run.profiles=dev
 ```
 
 ### SSE 스트리밍 호출
@@ -100,7 +100,7 @@ curl 'http://localhost:8080/api/v2/documents/batch/{jobId}/dead-letters?limit=20
 테스트:
 
 ```bash
-./mvnw test
+mvn test
 ```
 
 ## 이전 단계와의 차이 (vs step-ch08)
@@ -111,12 +111,12 @@ curl 'http://localhost:8080/api/v2/documents/batch/{jobId}/dead-letters?limit=20
 | 처리량 | 1건 동기 | + 1~10,000건 비동기 배치 |
 | 상태 추적 | 응답 1회로 끝 | Redis Hash로 jobId 추적 |
 | 실패 격리 | 분석 예외 → 호출자에게 즉시 | + DLQ(Redis List) 7일 보관 |
-| 새 패키지 | — | `egovframework.springai.document.batch.*` |
-| 새 엔드포인트 | — | `/draft-reply/stream`, `/batch`, `/batch/{id}`, `/batch/{id}/dead-letters` |
+| 새 패키지 | - | `egovframework.springai.document.batch.*` |
+| 새 엔드포인트 | - | `/draft-reply/stream`, `/batch`, `/batch/{id}`, `/batch/{id}/dead-letters` |
 
 ## 학습 포인트
 
-1. **SSE는 JSON 응답에 쓰지 않는다**. 구조화 JSON은 동기로 받고, 자연어 단락(요약·답신 본문)만 스트리밍.
+1. **SSE는 JSON 응답에 쓰지 않는다**. 구조화 JSON은 동기로 받고, 자연어 단락(요약, 답신 본문)만 스트리밍.
 2. **순차 처리 + 스레드풀 2**. LLM 외부 API 레이트 리밋을 안전선으로 둔 보수적 기본값. 운영 환경에서 N-way 확장은 명확한 모니터링 후.
 3. **Redis Hash가 진행 상태에 최적**. HINCRBY로 워커 경쟁 상태 없이 카운트 가능. 한 번의 HGETALL로 전체 스냅숏.
 4. **DLQ는 Redis List로 충분**. 운영 부담을 본격 메시지 브로커보다 가볍게 시작. LPUSH/LRANGE로 단순.
@@ -124,13 +124,13 @@ curl 'http://localhost:8080/api/v2/documents/batch/{jobId}/dead-letters?limit=20
 
 ## eGovFrame 배치실행환경과의 관계
 
-본 챕터는 단순화를 위해 `ThreadPoolTaskExecutor` 기반 비동기 모델을 썼다. 운영 규모가 커지면 다음 두 단계 확장이 자연스럽다.
+이 장은 단순화를 위해 `ThreadPoolTaskExecutor` 기반 비동기 모델을 썼다. 운영 규모가 커지면 다음 두 단계 확장이 자연스럽다.
 
-1. **Spring Batch (eGovFrame 배치실행환경)** — Job/Step/Reader/Processor/Writer 구조로 정형화, 재시작·청크 기반 트랜잭션 지원.
-2. **메시지 큐 기반** (Spring Cloud Stream, Kafka·RabbitMQ) — 다중 인스턴스 동시 처리, 백프레셔 자동 관리.
+1. **Spring Batch (eGovFrame 배치실행환경)**: Job/Step/Reader/Processor/Writer 구조로 정형화, 재시작, 청크 기반 트랜잭션 지원.
+2. **메시지 큐 기반** (Spring Cloud Stream, Kafka, RabbitMQ): 다중 인스턴스 동시 처리, 백프레셔 자동 관리.
 
-본 챕터의 `DocumentBatchService` 인터페이스를 유지하면 호출자(컨트롤러) 코드가 바뀌지 않는다.
+이 장의 `DocumentBatchService` 인터페이스를 유지하면 호출자(컨트롤러) 코드가 바뀌지 않는다.
 
 ## 다음 단계
 
-10장 "평가·감사·비용 — 공공 거버넌스"로 이어진다. 본 챕터의 분석/초안 로그를 평가 데이터셋으로 환원하고, MDC 기반 감사 로그 표준 + Redis Semantic Cache를 도입한다.
+10장 "평가, 감사, 비용: 공공 거버넌스"로 이어진다. 이 장의 분석/초안 로그를 평가 데이터셋으로 환원하고, MDC 기반 감사 로그 표준 + Redis Semantic Cache를 도입한다.

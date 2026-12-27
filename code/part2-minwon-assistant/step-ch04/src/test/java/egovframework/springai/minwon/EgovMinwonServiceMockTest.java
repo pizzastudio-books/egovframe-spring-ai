@@ -19,7 +19,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 /**
- * 3장 핵심 검증 — {@link EgovMinwonServiceImpl}의 페르소나 분기와 PromptTemplate
+ * 3장 핵심 검증: {@link EgovMinwonServiceImpl}의 페르소나 분기와 PromptTemplate
  * 렌더링이 정상 동작하는지 확인한다.
  *
  * <p>2장과 마찬가지로 실제 LLM은 호출하지 않는다. ChatClient의 fluent 체인을
@@ -27,12 +27,12 @@ import static org.mockito.Mockito.when;
  * <ul>
  *   <li>시민 호출 시 citizenChatClient만 사용되고 officerChatClient는 호출되지 않음</li>
  *   <li>민원관 호출 시 그 반대</li>
- *   <li>system 메시지에 기관명·전화·오늘 날짜가 포함됨</li>
- *   <li>user 메시지에 채널·카테고리 메타가 부착됨</li>
+ *   <li>system 메시지에 기관명, 전화, 오늘 날짜가 포함됨</li>
+ *   <li>user 메시지에 채널, 카테고리 메타가 부착됨</li>
  *   <li>빈 질문은 IllegalArgumentException</li>
  * </ul>
  *
- * <p>본 챕터부터는 Mockito Extension을 직접 쓰지 않고 손으로 mock을 만든다.
+ * <p>이 장부터는 Mockito Extension을 직접 쓰지 않고 손으로 mock을 만든다.
  * @Qualifier 두 개를 명확히 다루기 위함이다.
  */
 class EgovMinwonServiceMockTest {

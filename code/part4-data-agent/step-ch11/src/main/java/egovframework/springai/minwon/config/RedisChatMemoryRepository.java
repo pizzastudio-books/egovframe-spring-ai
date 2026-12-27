@@ -17,7 +17,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 /**
  * Redis 기반 {@link ChatMemoryRepository} 직접 구현.
  *
- * <p>Spring AI 1.0.x는 chat-memory 저장소 스타터로 JDBC·Cassandra·Neo4j만 공식 제공한다.
+ * <p>Spring AI 1.0.x는 chat-memory 저장소 스타터로 JDBC, Cassandra, Neo4j만 공식 제공한다.
  * Redis용 스타터는 제공하지 않으므로, Redis에 대화 기억을 두려면 {@link ChatMemoryRepository}
  * 인터페이스(메서드 4개)를 직접 구현한다. 의존성은 {@code spring-boot-starter-data-redis}
  * 하나면 충분하다.

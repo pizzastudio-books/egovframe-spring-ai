@@ -8,16 +8,16 @@ import java.util.Map;
 /**
  * 3장에서 도입하는 PromptTemplate 모음.
  *
- * <p>본 서적은 다음 원칙을 1부 전체에서 일관 적용한다:
+ * <p>이 책은 다음 원칙을 2부 전체에서 일관 적용한다:
  * <ol>
- *   <li>시스템 메시지 = "역할"을 부여한다. 톤·금기·말투를 통제.</li>
+ *   <li>시스템 메시지 = "역할"을 부여한다. 톤, 금기, 말투를 통제.</li>
  *   <li>사용자 메시지 = "질문"을 담는다. 변수 치환은 PromptTemplate으로.</li>
  *   <li>예시 응답은 시스템 메시지가 아닌 별도 few-shot 블록으로 분리 (5장).</li>
  * </ol>
  *
- * <p>본 클래스가 빈으로 등록된 이유는 단순하다 — 1부 모든 챕터에서 같은
+ * <p>이 클래스가 빈으로 등록된 이유는 단순하다. 2부 모든 장에서 같은
  * PromptTemplate 인스턴스를 재사용한다. 매 호출마다 새 인스턴스를 만들면
- * 런타임 비용은 작지만, "프롬프트는 자산"이라는 본 서적의 메시지가 흐려진다.
+ * 런타임 비용은 작지만, "프롬프트는 자산"이라는 이 책의 메시지가 흐려진다.
  *
  * <p>PromptTemplate의 변수 치환 문법은 Mustache 스타일(<code>{var}</code>)이다.
  * Spring AI 1.0.x 기준이며 1.x 전 버전이 동일하게 호환된다.
@@ -36,7 +36,7 @@ public class MinwonPromptTemplates {
      *   <li>존댓말 + 60대 어르신도 이해할 수 있는 풀어쓰기</li>
      *   <li>전문 용어 사용 시 괄호로 풀이</li>
      *   <li>모르는 내용은 정직하게 모른다고 답함 (환각 방지의 1차선)</li>
-     *   <li>법령 인용은 7장에서 본격 도입 — 본 챕터는 일반 안내까지만</li>
+     *   <li>법령 인용은 7장에서 본격 도입: 이 장은 일반 안내까지만</li>
      * </ul>
      */
     private static final String CITIZEN_SYSTEM_TEMPLATE = """
@@ -67,7 +67,7 @@ public class MinwonPromptTemplates {
      *   <li>대상이 공무원이므로 행정 용어 풀이 불필요</li>
      *   <li>회신 초안 작성에 즉시 활용 가능한 격식체</li>
      *   <li>"~할 것이다"가 아니라 "~함을 알려드립니다"체</li>
-     *   <li>분류·담당 부서 후보를 함께 제시 (4장 구조화 응답의 사전 시드)</li>
+     *   <li>분류, 담당 부서 후보를 함께 제시 (4장 구조화 응답의 사전 시드)</li>
      * </ul>
      */
     private static final String OFFICER_SYSTEM_TEMPLATE = """
@@ -93,8 +93,8 @@ public class MinwonPromptTemplates {
     /**
      * 사용자 메시지에 도메인 컨텍스트를 자동 부착하는 템플릿.
      *
-     * <p>독자가 가장 헷갈리는 부분이다 — "그냥 사용자 입력을 그대로 보내면 안 되나요?"
-     * 결론부터 말하면 "이상적으로는 그래야 한다." 다만 본 챕터에서는
+     * <p>독자가 가장 헷갈리는 부분이다. "그냥 사용자 입력을 그대로 보내면 안 되나요?"
+     * 결론부터 말하면 "이상적으로는 그래야 한다." 다만 이 장에서는
      * <strong>도메인 메타 정보(예: 어디 시청, 어떤 카테고리)</strong>를 사용자
      * 메시지에 부착하는 패턴을 시연하기 위해 명시적으로 템플릿을 둔다.
      * 시스템 메시지에서 통제 못 하는 케이스(예: 상담 채널 메타)를 사용자 메시지로
@@ -111,9 +111,9 @@ public class MinwonPromptTemplates {
     /**
      * 4장에서 도입하는 분류 전용 시스템 메시지.
      *
-     * <p>3장의 페르소나 시스템 메시지와 책임이 완전히 다르다 — 시민과 대화하는
+     * <p>3장의 페르소나 시스템 메시지와 책임이 완전히 다르다. 시민과 대화하는
      * 게 아니라 시민의 본문을 "관리자가 검토할 분류 객체"로 환원하는 작업이다.
-     * 톤·길이 같은 페르소나 규칙은 모두 제거하고 분류 정확도를 최우선.
+     * 톤, 길이 같은 페르소나 규칙은 모두 제거하고 분류 정확도를 최우선.
      *
      * <p>{@code {format}} 변수는 Spring AI {@code BeanOutputConverter}가 만들어
      * 주는 JSON 스키마 지시문이다. 우리는 그 위치만 마련해 두면 된다.
@@ -162,7 +162,7 @@ public class MinwonPromptTemplates {
     /**
      * 분류 전용 시스템 메시지를 렌더링한다.
      *
-     * <p>3장의 페르소나 시스템 메시지와 달리 본 메서드는 enum 라벨 목록을
+     * <p>3장의 페르소나 시스템 메시지와 달리 이 메서드는 enum 라벨 목록을
      * 시스템 메시지에 직접 주입한다. 이렇게 해야 enum 추가/제거 시 자동으로
      * 시스템 메시지가 갱신된다.
      *
@@ -192,11 +192,11 @@ public class MinwonPromptTemplates {
     /**
      * 시민/민원관 페르소나에 맞춰 시스템 메시지를 렌더링한다.
      *
-     * <p>시스템 메시지의 변수 치환은 {@code orgName}·{@code phone}·{@code today}
+     * <p>시스템 메시지의 변수 치환은 {@code orgName}, {@code phone}, {@code today}
      * 세 가지로 통일했다. 6장 RAG 도입 전까지는 이 세 가지만으로 도메인 컨텍스트가
      * 충분하다.
      *
-     * @param persona 시민·민원관 둘 중 하나
+     * @param persona 시민, 민원관 둘 중 하나
      * @param orgName 기관명 (예: "○○시청")
      * @param phone   대표 전화번호
      * @param today   오늘 날짜(YYYY-MM-DD)
@@ -210,7 +210,7 @@ public class MinwonPromptTemplates {
                 ? officerSystemTemplate
                 : citizenSystemTemplate;
 
-        // Spring AI 1.0.x: PromptTemplate.render(Map) — 사용자 메시지·시스템 메시지
+        // Spring AI 1.0.x: PromptTemplate.render(Map): 사용자 메시지, 시스템 메시지
         // 모두 동일 API 사용. 1.x 전 버전에서도 동일하게 동작.
         return template.render(Map.of(
                 "orgName", orgName,
@@ -220,9 +220,9 @@ public class MinwonPromptTemplates {
     }
 
     /**
-     * 사용자 메시지에 채널·추정 카테고리 메타를 부착한다.
+     * 사용자 메시지에 채널, 추정 카테고리 메타를 부착한다.
      *
-     * <p>본 챕터에서는 카테고리를 단순 문자열로 받지만, 4장에서 이를
+     * <p>이 장에서는 카테고리를 단순 문자열로 받지만, 4장에서 이를
      * {@code MinwonCategory} enum으로 강화한다.
      *
      * @param question 시민이 작성한 원문

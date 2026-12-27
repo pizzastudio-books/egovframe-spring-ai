@@ -1,4 +1,4 @@
-# dev 오버라이드 — 외부 LLM 사용, 단일 인스턴스, 망분리 정책 해제 (학습·POC)
+# dev 오버라이드: 외부 LLM 사용, 단일 인스턴스, 망분리 정책 해제 (학습, POC)
 # 사용: helm install egov ./egov-springai -f values.yaml -f values-dev.yaml
 
 global:

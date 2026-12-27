@@ -1,8 +1,8 @@
 # =========================================================
-#  7장 공통 설정 — 1부 최종 완성형
+#  7장 공통 설정: 2부 최종 완성형
 # =========================================================
-#  6장 설정과 동일. 본 챕터는 코드(Advisor·Service) 차원의 확장만 있고
-#  외부 의존 인프라(Redis · pgvector · Ollama)는 그대로다.
+#  6장 설정과 동일. 이 장은 코드(Advisor, Service) 차원의 확장만 있고
+#  외부 의존 인프라(Redis, pgvector, Ollama)는 그대로다.
 # =========================================================
 spring:
   application:
@@ -33,7 +33,7 @@ spring:
         dimensions: 1536
         # 유사도 측정 방식. 한국어 임베딩은 COSINE_DISTANCE가 안전.
         distance-type: COSINE_DISTANCE
-        # 본 챕터는 스키마를 자동 생성. 운영에선 명시적 마이그레이션 권장.
+        # 이 장은 스키마를 자동 생성. 운영에선 명시적 마이그레이션 권장.
         initialize-schema: true
         table-name: minwon_documents
         index-type: HNSW
@@ -56,7 +56,7 @@ management:
     metrics:
       export:
         enabled: true
-  # 16.4 — 망분리 필수: 외부 텔레메트리(OpenTelemetry 자동 전송) 비활성
+  # 외부 텔레메트리(OpenTelemetry 자동 전송) 비활성화
   opentelemetry:
     enabled: false
   otlp:

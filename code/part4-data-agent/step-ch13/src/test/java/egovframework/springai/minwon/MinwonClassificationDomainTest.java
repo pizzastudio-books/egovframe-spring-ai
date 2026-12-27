@@ -50,7 +50,7 @@ class MinwonClassificationDomainTest {
     @Test
     @DisplayName("알 수 없는 우선순위는 NORMAL로 폴백한다")
     void unknownPriorityFallsBackToNormal() {
-        // 보수적 기본값 — 잘못 분류된 민원이 자동 에스컬레이션 되지 않게.
+        // 보수적 기본값: 잘못 분류된 민원이 자동 에스컬레이션 되지 않게.
         assertThat(Priority.fromLabel("이상한라벨"))
                 .isEqualTo(Priority.NORMAL);
         assertThat(Priority.fromLabel(null))

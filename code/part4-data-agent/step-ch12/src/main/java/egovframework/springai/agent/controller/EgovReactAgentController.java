@@ -21,7 +21,7 @@ import java.util.Map;
  * 12장 ReAct 멀티스텝 에이전트 API.
  *
  * <p>11장의 {@code /api/v3/agent/ask}는 그대로 유지(단일 라운드 호환).
- * 본 컨트롤러는 새 엔드포인트 {@code /api/v3/agent/ask-react}를 추가하고
+ * 이 컨트롤러는 새 엔드포인트 {@code /api/v3/agent/ask-react}를 추가하고
  * 응답에 의사결정 트레이스를 포함한다.
  *
  * @author egovframe-springai

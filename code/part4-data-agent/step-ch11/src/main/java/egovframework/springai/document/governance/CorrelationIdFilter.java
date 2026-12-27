@@ -29,7 +29,7 @@ import java.util.UUID;
  * 포함된다. logback 패턴 예: {@code %X{correlationId}}.
  *
  * <p>{@link Ordered#HIGHEST_PRECEDENCE}로 설정하지 않는 이유는 Spring Security 등
- * 다른 필터가 먼저 동작해도 본 필터가 MDC를 채우면 그 시점부터의 로그에 ID가 붙기
+ * 다른 필터가 먼저 동작해도 이 필터가 MDC를 채우면 그 시점부터의 로그에 ID가 붙기
  * 때문이다. 표준 우선순위로 두는 편이 디버그 친화적이다.
  *
  * @author egovframe-springai

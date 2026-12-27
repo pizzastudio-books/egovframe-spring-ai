@@ -1,11 +1,11 @@
 # =========================================================
-#  6장 — Redis Stack + pgvector + Ollama
+#  6장: Redis Stack + pgvector + Ollama
 # =========================================================
-#  5장 docker-compose에 pgvector를 추가. 본 챕터의 핵심 의존 서비스 3종이
+#  5장 docker-compose에 pgvector를 추가. 이 장의 핵심 의존 서비스 3종이
 #  모두 들어 있는 셈이다.
 #    - Redis Stack: ChatMemoryRepository
 #    - pgvector: RAG Vector Store
-#    - Ollama: 망분리 LLM·임베딩 (선택)
+#    - Ollama: 망분리 LLM, 임베딩 (선택)
 #
 #  망분리 환경에서는 세 컨테이너 이미지 모두 사내 archive로 반입한다.
 # =========================================================

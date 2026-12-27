@@ -1,7 +1,7 @@
 package egovframework.springai.agent.domain;
 
 /**
- * 부서별·연도별 예산 집행 요약.
+ * 부서별, 연도별 예산 집행 요약.
  *
  * <p>본 record는 도구 메서드의 반환 타입이다. Spring AI는 반환 타입을 JSON으로
  * 직렬화하여 LLM에게 전달하므로, 필드 이름을 한국어가 아닌 영어로 두는 편이

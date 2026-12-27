@@ -1,11 +1,11 @@
-# 챕터 12 — ReAct 에이전트로 진화
+# 12장: ReAct 에이전트로 진화
 
 ## 이 단계에서 할 수 있는 것
 
 - LLM이 **여러 도구를 단계별로 호출**해 복합 질의에 답한다.
 - **의사결정 트레이스**(Thought-Action-Observation)가 API 응답에 포함된다.
 - **최대 스텝(기본 6)** 와 **반복 호출 한도(기본 3)** 가드가 무한 루프를 방어한다.
-- 가드 발동 시 LLM이 자연스럽게 결과를 정리·마무리하거나, 컨트롤러가 안전한 한국어 메시지로 응답.
+- 가드 발동 시 LLM이 자연스럽게 결과를 정리, 마무리하거나, 컨트롤러가 안전한 한국어 메시지로 응답.
 
 ## 사전 조건
 
@@ -20,10 +20,10 @@
 docker compose up -d
 cp .env.example .env
 export OPENAI_API_KEY=sk-...
-./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
+mvn spring-boot:run -Dspring-boot.run.profiles=dev
 ```
 
-### 멀티스텝 질의 — "집행률 최저 부서는?"
+### 멀티스텝 질의: "집행률 최저 부서는?"
 
 ```bash
 curl -X POST http://localhost:8080/api/v3/agent/ask-react \
@@ -58,17 +58,17 @@ curl -X POST http://localhost:8080/api/v3/agent/ask-react \
   ...
 ```
 
-### 루프 가드 시연
+### 루프 가드 예시
 
 ```bash
 # 임의로 max-steps를 2로 낮춰 두면 빠르게 ABORTED를 본다.
-EGOV_REACT_MAX_STEPS=2 ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
+EGOV_REACT_MAX_STEPS=2 mvn spring-boot:run -Dspring-boot.run.profiles=dev
 ```
 
 테스트:
 
 ```bash
-./mvnw test
+mvn test
 ```
 
 ## 이전 단계와의 차이 (vs step-ch11)
@@ -77,14 +77,14 @@ EGOV_REACT_MAX_STEPS=2 ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
 |------|------|------|
 | 라운드 | 단일 (도구 0~1회) | 다중 (도구 N회) |
 | 응답 | answer만 | answer + steps 트레이스 |
-| 루프 방어 | — | max-steps + max-repeated-calls |
-| 새 패키지 | — | `egovframework.springai.agent.react.*` |
-| 새 엔드포인트 | — | `/api/v3/agent/ask-react` |
+| 루프 방어 | - | max-steps + max-repeated-calls |
+| 새 패키지 | - | `egovframework.springai.agent.react.*` |
+| 새 엔드포인트 | - | `/api/v3/agent/ask-react` |
 | 11장 엔드포인트 | `/ask` | 그대로 호환 (단일 라운드 유지) |
 
 ## 학습 포인트
 
-1. **멀티스텝은 Spring AI가 자동**으로 한다. 우리가 만들 것은 트레이스·가드뿐.
+1. **멀티스텝은 Spring AI가 자동**으로 한다. 우리가 만들 것은 트레이스, 가드뿐.
 2. **트레이스 키 = correlationId**. 10장 MDC 패턴을 그대로 재사용.
 3. **루프 가드는 메서드 첫 줄에**. `ToolInvocationAuditor.audit`이 도구 실행 전 가드를 던지면 LLM이 받아 흐름을 마무리한다.
 4. **시스템 메시지에 "단계별로"를 명시**. 이 한 줄이 multi-step 의도를 LLM에 정확히 전달.
@@ -94,11 +94,11 @@ EGOV_REACT_MAX_STEPS=2 ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
 
 | 시나리오 | 권장 |
 |---------|------|
-| "예산 알려줘" | 11장 (`/ask`) — 단일 라운드 |
-| "최저 부서는?" | 12장 (`/ask-react`) — 멀티스텝 |
+| "예산 알려줘" | 11장 (`/ask`): 단일 라운드 |
+| "최저 부서는?" | 12장 (`/ask-react`): 멀티스텝 |
 | 배치(야간 1,000건) | 11장 단일 라운드 + 9장 배치 |
 | 사용자 대화 (멀티턴) | 11장 + ChatMemory (5장 패턴) |
 
 ## 다음 단계
 
-13장 "MCP로 에이전트를 외부에 노출"에서는 본 챕터의 도구·에이전트를 **MCP 프로토콜**로 다른 부서·다른 시스템에서 호출할 수 있게 만든다.
+13장 "MCP로 에이전트를 외부에 노출"에서는 이 장의 도구, 에이전트를 **MCP 프로토콜**로 다른 부서, 다른 시스템에서 호출할 수 있게 만든다.

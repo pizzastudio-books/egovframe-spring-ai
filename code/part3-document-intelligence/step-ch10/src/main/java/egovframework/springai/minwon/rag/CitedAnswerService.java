@@ -21,7 +21,7 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 /**
- * 7장 — 시민에게 "근거 인용 의무" 답변을 제공하는 서비스.
+ * 7장: 시민에게 "근거 인용 의무" 답변을 제공하는 서비스.
  *
  * <p>5장의 {@link egovframework.springai.minwon.service.EgovMinwonServiceImpl}와
  * 책임이 다음과 같이 분리된다.
@@ -31,8 +31,8 @@ import java.util.stream.Collectors;
  *       답변 끝에 항상 [근거] 섹션 자동 부착.</li>
  * </ul>
  *
- * <p>본 챕터는 시민용으로만 도입한다. 민원관용 회신 초안에도 적용 가능하지만 분량
- * 한계로 본 챕터에선 시민 한 경로만.
+ * <p>이 장은 시민용으로만 도입한다. 민원관용 회신 초안에도 적용 가능하지만 분량
+ * 한계로 이 장에선 시민 한 경로만.
  *
  * @author egovframe-springai
  * @since 1.0
@@ -80,7 +80,7 @@ public class CitedAnswerService {
             );
         }
 
-        // 3) 시스템 메시지 — "다음 근거만으로 답하라"는 강한 지시
+        // 3) 시스템 메시지: "다음 근거만으로 답하라"는 강한 지시
         String today = LocalDate.now().toString();
         String basePersona = promptTemplates.renderSystem(
                 MinwonPersona.CITIZEN,
@@ -90,7 +90,7 @@ public class CitedAnswerService {
         );
         String citedSystem = basePersona + "\n\n" + buildEvidenceSection(hits);
 
-        // 4) ChatClient 호출 (defaultAdvisors 그대로 PII·Audit·Memory·QA 사용)
+        // 4) ChatClient 호출 (defaultAdvisors 그대로 PII, Audit, Memory, QA 사용)
         String resolvedSessionId = StringUtils.hasText(sessionId)
                 ? sessionId
                 : UUID.randomUUID().toString();
@@ -176,7 +176,7 @@ public class CitedAnswerService {
      */
     public record CitedAnswer(String answer, List<Citation> citations, String status) {
 
-        /** 인쇄·로그용 한 줄 요약. */
+        /** 인쇄, 로그용 한 줄 요약. */
         public String summary() {
             String cite = citations.stream()
                     .map(c -> "[" + c.lawId() + (StringUtils.hasText(c.articleNumber()) ? " " + c.articleNumber() : "") + "]")

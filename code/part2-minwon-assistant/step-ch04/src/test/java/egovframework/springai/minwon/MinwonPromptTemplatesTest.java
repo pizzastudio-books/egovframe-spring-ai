@@ -10,8 +10,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 /**
  * {@link MinwonPromptTemplates}의 변수 치환을 검증한다.
  *
- * <p>본 테스트는 LLM 호출 없이도 가능한 가장 빠른 검증이다 — PromptTemplate은
- * 순수 문자열 치환이므로 모킹조차 필요 없다. 본 서적은 "프롬프트는 자산"이라는
+ * <p>본 테스트는 LLM 호출 없이도 가능한 가장 빠른 검증이다. PromptTemplate은
+ * 순수 문자열 치환이므로 모킹조차 필요 없다. 이 책은 "프롬프트는 자산"이라는
  * 입장이므로, 프롬프트 변경이 의도치 않게 일어나면 테스트가 실패하도록 두는 것이
  * 좋다.
  */
