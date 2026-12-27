@@ -63,6 +63,8 @@ mvn spring-boot:run -Dspring-boot.run.profiles=dev
 | `part3-data-agent` | `part4-data-agent` |
 | `part4-future` | `part5-future` |
 
+초판에 인쇄된 링크로 접속할 수 있도록 이전 폴더에는 새 위치를 안내하는 `README.md`만 남겼습니다.
+
 다음 결함을 수정했습니다. 앞 장에서 고친 코드는 뒤 장의 프로젝트에도 반영했습니다.
 
 | 장 | 수정 내용 |
