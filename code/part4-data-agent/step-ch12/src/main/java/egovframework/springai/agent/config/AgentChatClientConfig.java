@@ -6,7 +6,7 @@ import egovframework.springai.agent.tools.PublicDataTools;
 import egovframework.springai.minwon.advisor.AuditLogAdvisor;
 import egovframework.springai.minwon.advisor.PiiMaskAdvisor;
 import org.springframework.ai.chat.client.ChatClient;
-import org.springframework.ai.chat.prompt.ChatOptions;
+import org.springframework.ai.model.tool.ToolCallingChatOptions;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -14,8 +14,9 @@ import org.springframework.context.annotation.Configuration;
 /**
  * 11장: Tool Calling을 위한 ChatClient 빈 설정.
  *
- * <p>2, 3부에서 만든 ChatClient들과 본 빈의 차이점은 단 한 줄이다:
- * {@code .defaultTools(...)}로 도구 객체를 부착한다.
+ * <p>2, 3부에서 만든 ChatClient들과 본 빈의 차이점은 두 가지다:
+ * {@code .defaultTools(...)}로 도구 객체를 등록하고, 기본 옵션을
+ * {@code ToolCallingChatOptions}로 지정한다.
  *
  * <p>Spring AI 1.0.x의 {@code .defaultTools(Object... toolObjects)}는
  * 객체 안의 {@code @Tool} 어노테이션 메서드를 자동으로 발견하여 ToolCallback으로
@@ -46,7 +47,8 @@ public class AgentChatClientConfig {
                                       HrTools hrTools,
                                       PiiMaskAdvisor piiMaskAdvisor,
                                       AuditLogAdvisor auditLogAdvisor) {
-        ChatOptions agentOptions = ChatOptions.builder()
+        // 일반 ChatOptions를 지정하면 Spring AI 1.0.8은 등록한 도구를 요청에서 제외한다
+        ToolCallingChatOptions agentOptions = ToolCallingChatOptions.builder()
                 .temperature(0.2)
                 .build();
 
