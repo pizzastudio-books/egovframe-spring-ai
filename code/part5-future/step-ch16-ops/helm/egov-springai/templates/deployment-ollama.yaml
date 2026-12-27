@@ -57,9 +57,9 @@ metadata:
     {{- include "egov-springai.labels" . | nindent 4 }}
     app.kubernetes.io/component: ollama
 spec:
-  accessModes: ["ReadWriteOnce"]
-  {{- if .Values.global.storageClass }}
-  storageClassName: {{ .Values.global.storageClass }}
+  accessModes: [{{ .Values.ollama.accessMode | quote }}]
+  {{- with (.Values.ollama.storageClass | default .Values.global.storageClass) }}
+  storageClassName: {{ . }}
   {{- end }}
   resources:
     requests:

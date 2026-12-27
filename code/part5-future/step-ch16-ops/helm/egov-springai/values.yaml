@@ -42,6 +42,8 @@ ollama:
   gpu: true
   nodeSelector: {}
   storage: 20Gi
+  accessMode: ReadWriteMany   # 복제본이 모델 PVC를 함께 사용
+  storageClass: ""            # RWX를 지원하는 StorageClass. 비어 있으면 global.storageClass 사용
   resources:
     limits:
       memory: 8Gi

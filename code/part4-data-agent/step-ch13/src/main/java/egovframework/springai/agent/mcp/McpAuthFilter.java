@@ -69,7 +69,7 @@ public class McpAuthFilter extends OncePerRequestFilter {
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
         // 헬스 엔드포인트는 인증 면제.
-        String path = request.getRequestURI();
+        String path = request.getServletPath();
         return !path.startsWith("/mcp/") || path.equals("/mcp/health");
     }
 
@@ -87,7 +87,7 @@ public class McpAuthFilter extends OncePerRequestFilter {
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             log.warn("MCP 인증 헤더 누락 — uri={}", request.getRequestURI());
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-            response.setContentType("application/json");
+            response.setContentType("application/json;charset=UTF-8");
             response.getWriter().write(
                     "{\"status\":\"UNAUTHORIZED\",\"message\":\"Authorization Bearer 토큰이 필요합니다.\"}");
             return;
@@ -98,7 +98,7 @@ public class McpAuthFilter extends OncePerRequestFilter {
             log.warn("MCP 알 수 없는 토큰 — token={}, uri={}",
                      maskedToken(token), request.getRequestURI());
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-            response.setContentType("application/json");
+            response.setContentType("application/json;charset=UTF-8");
             response.getWriter().write(
                     "{\"status\":\"UNAUTHORIZED\",\"message\":\"등록되지 않은 토큰입니다.\"}");
             return;

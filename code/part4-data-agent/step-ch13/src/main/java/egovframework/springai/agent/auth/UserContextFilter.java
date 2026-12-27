@@ -34,6 +34,12 @@ public class UserContextFilter extends OncePerRequestFilter {
 
     private final EgovUserContextHolder userContext;
 
+    /** MCP 요청의 권한은 McpAuthFilter가 토큰을 기준으로 지정한다. */
+    @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) {
+        return request.getServletPath().startsWith("/mcp/");
+    }
+
     @Override
     protected void doFilterInternal(HttpServletRequest request,
                                     HttpServletResponse response,

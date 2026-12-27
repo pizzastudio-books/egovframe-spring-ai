@@ -41,7 +41,7 @@ groups:
           summary: "NO_EVIDENCE 비율 30% 초과 ({{ $value | humanizePercentage }})"
 
       - alert: DailyTokenCostBudgetExceeded
-        expr: increase(llm_cost_usd_total[24h]) > 50
+        expr: sum(increase(llm_cost_usd_total[24h])) > 50
         for: 5m
         labels:
           severity: warning

@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * {@link EgovReactAgentService}의 12장 기이 구현.
+ * {@link EgovReactAgentService}의 12장 기본 구현.
  *
  * <p>핵심 흐름:
  * <ol>
@@ -59,6 +59,7 @@ public class EgovReactAgentServiceImpl implements EgovReactAgentService {
 
         boolean aborted = false;
         String answer;
+        List<ReactStepRecord> steps;
         try {
             answer = agentChatClient.prompt()
                     .system(buildSystemMessage())
@@ -73,9 +74,10 @@ public class EgovReactAgentServiceImpl implements EgovReactAgentService {
                      correlationId, loop.getMessage());
             answer = "자동 분석이 안전 한도(" + reactProperties.getMaxSteps()
                     + "스텝)를 초과하여 중단했습니다. 질의를 더 좁혀 다시 시도해 주세요.";
+        } finally {
+            steps = decisionLog.finishAndDrain(correlationId);
         }
 
-        List<ReactStepRecord> steps = decisionLog.finishAndDrain(correlationId);
         log.info("ReAct 종료 — correlationId={}, steps={}, aborted={}",
                  correlationId, steps.size(), aborted);
         return new Result(answer, steps, aborted);

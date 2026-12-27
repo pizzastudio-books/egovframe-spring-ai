@@ -21,7 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * {@link EgovReplyDraftService}의 8장 기이 구현체.
+ * {@link EgovReplyDraftService}의 8장 기본 구현체.
  *
  * <p>이 구현은 2부의 RAG 코어({@link KeywordHybridRetriever},
  * {@link EgovMetadataFilterBuilder})를 그대로 재사용한다. <strong>이것이 이 장의

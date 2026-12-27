@@ -79,6 +79,28 @@ public class EgovChatClientConfig {
     }
 
     /**
+     * 근거 인용 답변({@code /cited}) 전용 ChatClient.
+     *
+     * <p>{@code CitedAnswerService}에서 시행일 필터를 적용해 직접 검색하므로
+     * {@link QuestionAnswerAdvisor}를 등록하지 않는다. 등록하면 필터를 거치지 않은
+     * 청크가 프롬프트에 추가된다.
+     */
+    @Bean
+    @Qualifier("citedChatClient")
+    public ChatClient citedChatClient(ChatClient.Builder builder,
+                                      ChatMemory chatMemory,
+                                      PiiMaskAdvisor piiMaskAdvisor,
+                                      AuditLogAdvisor auditLogAdvisor) {
+        return builder
+                .defaultAdvisors(
+                        piiMaskAdvisor,
+                        auditLogAdvisor,
+                        MessageChatMemoryAdvisor.builder(chatMemory).build()
+                )
+                .build();
+    }
+
+    /**
      * 민원관 전용 ChatClient.
      *
      * <p>민원관은 통상 회신 초안 1회 호출에서 끝나므로 ChatMemory는 두지 않는다.

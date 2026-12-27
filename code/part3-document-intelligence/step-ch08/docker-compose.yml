@@ -1,5 +1,11 @@
 # =========================================================
-#  7장: Redis Stack + pgvector + Ollama (6장과 동일 구성, 2부 완성형)
+#  8장: Redis Stack + pgvector + Ollama
+# =========================================================
+#    - Redis Stack: 대화 기억
+#    - pgvector: RAG Vector Store
+#    - Ollama: 망분리 LLM, 임베딩 (선택)
+#
+#  망분리 환경에서는 세 컨테이너 이미지를 모두 사내 레지스트리로 반입한다.
 # =========================================================
 #  5장 docker-compose에 pgvector를 추가. 이 장의 핵심 의존 서비스 3종이
 #  모두 들어 있는 셈이다.
@@ -12,7 +18,7 @@
 services:
   redis:
     image: redis/redis-stack:7.2.0-v9
-    container_name: ch07-redis-stack
+    container_name: ch08-redis-stack
     ports:
       - "6379:6379"
       - "8001:8001"
@@ -27,7 +33,7 @@ services:
   pgvector:
     # pgvector 0.7+이 포함된 PostgreSQL 16 공식 이미지.
     image: pgvector/pgvector:pg16
-    container_name: ch07-pgvector
+    container_name: ch08-pgvector
     environment:
       POSTGRES_USER: egov
       POSTGRES_PASSWORD: egov
@@ -45,7 +51,7 @@ services:
 
   ollama:
     image: ollama/ollama:latest
-    container_name: ch07-ollama
+    container_name: ch08-ollama
     ports:
       - "11434:11434"
     volumes:

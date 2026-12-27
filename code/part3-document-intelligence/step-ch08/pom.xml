@@ -29,10 +29,10 @@
     </parent>
 
     <groupId>egovframework.springai</groupId>
-    <artifactId>step-ch07-final-retrieval-quality</artifactId>
+    <artifactId>step-ch08-document-classification</artifactId>
     <version>1.0.0-SNAPSHOT</version>
-    <name>step-ch07-final-retrieval-quality</name>
-    <description>7장: 법령, 조례 검색 품질과 근거 인용 (1부 완성형)</description>
+    <name>step-ch08-document-classification</name>
+    <description>8장: 공문 자동 분류, 요약과 답신 초안</description>
 
     <properties>
         <java.version>17</java.version>

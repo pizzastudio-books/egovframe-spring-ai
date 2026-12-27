@@ -20,7 +20,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
- * {@link EgovDocumentAnalysisService}의 8장 기이 구현체.
+ * {@link EgovDocumentAnalysisService}의 8장 기본 구현체.
  *
  * <p>4장 {@code EgovMinwonClassifyServiceImpl}을 모범으로 삼고, 차이점만 표시한다:
  * <ul>

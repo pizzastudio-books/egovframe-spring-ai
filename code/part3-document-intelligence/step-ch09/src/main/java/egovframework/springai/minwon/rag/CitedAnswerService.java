@@ -1,5 +1,6 @@
 package egovframework.springai.minwon.rag;
 
+import egovframework.springai.minwon.advisor.PiiMaskAdvisor;
 import egovframework.springai.minwon.config.EgovMinwonProperties;
 import egovframework.springai.minwon.prompt.MinwonPersona;
 import egovframework.springai.minwon.prompt.MinwonPromptTemplates;
@@ -42,8 +43,8 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class CitedAnswerService {
 
-    @Qualifier("citizenChatClient")
-    private final ChatClient citizenChatClient;
+    @Qualifier("citedChatClient")
+    private final ChatClient citedChatClient;
     private final KeywordHybridRetriever retriever;
     private final EgovMetadataFilterBuilder filterBuilder;
     private final MinwonPromptTemplates promptTemplates;
@@ -61,9 +62,9 @@ public class CitedAnswerService {
             throw new IllegalArgumentException("질문이 비어 있습니다.");
         }
 
-        // 1) 하이브리드 검색
+        // 1) 하이브리드 검색: Advisor보다 먼저 실행되므로 질문을 직접 마스킹한다.
         List<Document> hits = retriever.retrieve(
-                question,
+                PiiMaskAdvisor.maskPii(question),
                 4,
                 filterBuilder.currentlyEffective()
         );
@@ -90,12 +91,12 @@ public class CitedAnswerService {
         );
         String citedSystem = basePersona + "\n\n" + buildEvidenceSection(hits);
 
-        // 4) ChatClient 호출 (defaultAdvisors 그대로 PII, Audit, Memory, QA 사용)
+        // 4) ChatClient 호출 (PII, Audit, Memory Advisor 적용)
         String resolvedSessionId = StringUtils.hasText(sessionId)
                 ? sessionId
                 : UUID.randomUUID().toString();
 
-        String answer = citizenChatClient.prompt()
+        String answer = citedChatClient.prompt()
                 .system(citedSystem)
                 .user(question)
                 .advisors(a -> a.param(ChatMemory.CONVERSATION_ID, resolvedSessionId))

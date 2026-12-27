@@ -75,7 +75,7 @@ public class EgovMinwonClassifyController {
                 "priorityEnum", result.priorityAsEnum().name(),
                 "departmentCandidates", result.getDepartmentCandidates(),
                 "departmentCandidatesEnum", deptEnums,
-                "draftReply", result.getDraftReply()
+                "draftReply", result.getDraftReply() == null ? "" : result.getDraftReply()
         );
     }
 

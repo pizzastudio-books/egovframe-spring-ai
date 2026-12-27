@@ -4,6 +4,7 @@ import egovframework.springai.document.domain.DocumentAnalysis;
 import egovframework.springai.document.domain.OfficialDocument;
 import egovframework.springai.document.service.DocumentAnalysisException;
 import egovframework.springai.document.service.EgovDocumentAnalysisService;
+import egovframework.springai.minwon.advisor.PiiMaskAdvisor;
 import lombok.extern.slf4j.Slf4j;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -23,7 +24,7 @@ import java.util.UUID;
 /**
  * 분석 호출에 감사 로그, 시맨틱 캐시, 비용 추적을 둘러 입히는 데코레이터.
  *
- * <p>이 클래스는 {@link EgovDocumentAnalysisService}를 구현하면서 8장의 기이 구현체를
+ * <p>이 클래스는 {@link EgovDocumentAnalysisService}를 구현하면서 8장의 기본 구현체를
  * 내부에서 호출한다. 클래식 데코레이터 패턴.
  *
  * <p>{@link Primary} 어노테이션으로 본 빈을 1차 주입 대상으로 지정한다. 컨트롤러나
@@ -66,7 +67,7 @@ public class InstrumentedAnalysisService implements EgovDocumentAnalysisService 
             new com.fasterxml.jackson.databind.ObjectMapper();
 
     /**
-     * {@code @Qualifier}로 명시한 빈 이름을 통해 8장의 기이 구현체를 직접 주입한다.
+     * {@code @Qualifier}로 명시한 빈 이름을 통해 8장의 기본 구현체를 직접 주입한다.
      * 이 클래스 자체가 {@code @Primary}로 등록되므로 빈 이름 없이 의존을 받으면
      * 무한 재귀가 발생한다.
      */
@@ -85,7 +86,7 @@ public class InstrumentedAnalysisService implements EgovDocumentAnalysisService 
     public DocumentAnalysis analyze(OfficialDocument document) {
         long t0 = System.currentTimeMillis();
 
-        String cacheKey = document.toPromptInput();
+        String cacheKey = PiiMaskAdvisor.maskPii(document.toPromptInput());
         Optional<String> cached = semanticCache.lookup(CACHE_NAMESPACE, cacheKey);
         if (cached.isPresent()) {
             try {
@@ -139,7 +140,7 @@ public class InstrumentedAnalysisService implements EgovDocumentAnalysisService 
 
         Map<String, String> meta = new HashMap<>();
         meta.put("cacheHit", String.valueOf(cacheHit));
-        if (error != null) meta.put("error", error.length() > 200 ? error.substring(0, 200) : error);
+        if (error != null) meta.put("error", truncate(PiiMaskAdvisor.maskPii(error), 200));
 
         AuditLogEntry entry = new AuditLogEntry(
                 correlationId,
@@ -147,8 +148,8 @@ public class InstrumentedAnalysisService implements EgovDocumentAnalysisService 
                 resolveUserId(),
                 resolveIp(),
                 "/api/v2/documents/analyze",
-                truncate(document.toPromptInput(), 500),
-                result == null ? "(error)" : truncate(result.summary(), 500),
+                truncate(PiiMaskAdvisor.maskPii(document.toPromptInput()), 500),
+                result == null ? "(error)" : truncate(PiiMaskAdvisor.maskPii(result.summary()), 500),
                 model,
                 0.0,
                 promptTokens,

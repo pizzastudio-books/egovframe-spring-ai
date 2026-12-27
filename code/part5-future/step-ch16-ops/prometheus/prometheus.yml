@@ -18,18 +18,16 @@ scrape_configs:
           service: 'egov-springai-app'
           part: '1-2-3'
 
-  - job_name: 'redis'
-    static_configs:
-      - targets: ['redis:6379']
-
-  - job_name: 'pgvector'
-    static_configs:
-      - targets: ['pgvector:5432']
-
-  # Ollama (망분리 LLM)
-  - job_name: 'ollama'
-    static_configs:
-      - targets: ['ollama:11434']
+  # Redis와 PostgreSQL은 메트릭 엔드포인트가 없으므로 익스포터를 추가한 뒤 주석을 해제한다.
+  # - job_name: 'redis'
+  #   static_configs:
+  #     - targets: ['redis-exporter:9121']
+  #
+  # - job_name: 'pgvector'
+  #   static_configs:
+  #     - targets: ['postgres-exporter:9187']
+  #
+  # GPU 사용률 알림에는 GPU 메트릭 익스포터가 필요하다.
 
   # Prometheus 자체
   - job_name: 'prometheus'

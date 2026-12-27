@@ -44,6 +44,22 @@ class KoreanChunkerTest {
     }
 
     @Test
+    @DisplayName("제3조의2 같은 가지 조항은 별도 청크로 분할된다")
+    void branchArticleIsSplitSeparately() {
+        String text = """
+                제1조(목적) 이 조례는 자전거 이용에 필요한 사항을 정한다.
+                제3조(시장의 책무) 시장은 자전거도로를 정비한다.
+                제3조의2(위탁) 시장은 보관시설 운영을 위탁할 수 있다.
+                """;
+
+        List<Document> chunks = chunker.chunk(text, Map.of("lawId", "○○시 자전거 조례"));
+
+        assertThat(chunks).hasSize(3);
+        assertThat(chunks.get(2).getMetadata().get("articleNumber")).isEqualTo("제3조의2");
+        assertThat(chunks.get(2).getMetadata().get("articleTitle")).isEqualTo("위탁");
+    }
+
+    @Test
     @DisplayName("조문이 없는 일반 문서는 크기 기준으로 분할된다")
     void plainDocumentWithoutArticlesIsSplitBySize() {
         StringBuilder body = new StringBuilder();

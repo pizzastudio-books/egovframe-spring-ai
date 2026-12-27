@@ -1,6 +1,6 @@
 # step-ch16-ops
 
-16장 운영 자산.
+16장 운영 설정 파일입니다. 15장의 Helm 차트도 이 폴더에 있습니다.
 
 ```
 compose/    docker-compose.prod.yml, .env.example

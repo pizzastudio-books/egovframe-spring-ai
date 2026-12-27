@@ -21,6 +21,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -56,7 +57,7 @@ public class EgovDocumentBatchController {
      */
     @PostMapping
     public ResponseEntity<Map<String, Object>> startBatch(
-            @Valid @RequestBody @NotEmpty BatchSubmitRequest request) {
+            @Valid @RequestBody BatchSubmitRequest request) {
         String jobId = batchService.submit(request.documents());
         log.info("배치 작업 시작 — jobId={}, total={}", jobId, request.documents().size());
         return ResponseEntity.accepted().body(Map.of(
@@ -78,17 +79,17 @@ public class EgovDocumentBatchController {
                     "jobId", jobId
             ));
         }
-        return ResponseEntity.ok(Map.of(
-                "jobId", status.jobId(),
-                "status", status.status(),
-                "total", status.total(),
-                "completed", status.completed(),
-                "failed", status.failed(),
-                "progress", status.progressLabel(),
-                "startedAt", status.startedAt(),
-                "finishedAt", status.finishedAt(),
-                "deadLetterCount", deadLetterStore.size(jobId)
-        ));
+        Map<String, Object> body = new LinkedHashMap<>();   // 진행 중에는 finishedAt이 null
+        body.put("jobId", status.jobId());
+        body.put("status", status.status());
+        body.put("total", status.total());
+        body.put("completed", status.completed());
+        body.put("failed", status.failed());
+        body.put("progress", status.progressLabel());
+        body.put("startedAt", status.startedAt());
+        body.put("finishedAt", status.finishedAt());
+        body.put("deadLetterCount", deadLetterStore.size(jobId));
+        return ResponseEntity.ok(body);
     }
 
     /**

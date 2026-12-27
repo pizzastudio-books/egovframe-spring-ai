@@ -1,5 +1,6 @@
 package egovframework.springai.document.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
@@ -72,7 +73,11 @@ public record DocumentAnalysis(
      *
      * <p>Bean Validation으로 표현하기 까다로운 "필드 간 의존성"을 여기에 모은다.
      * 이 메서드가 false를 반환하면 서비스 계층이 재시도해야 한다.
+     *
+     * <p>{@link JsonIgnore}가 없으면 JSON에 {@code internallyConsistent} 필드가 추가되어
+     * 캐시에 저장한 결과를 다시 읽을 때 역직렬화에 실패한다.
      */
+    @JsonIgnore
     public boolean isInternallyConsistent() {
         // 회신 필수인데 후보 부서가 비어 있으면 비정상
         if (replyType == ReplyType.REPLY_REQUIRED && (departmentCandidates == null || departmentCandidates.isEmpty())) {

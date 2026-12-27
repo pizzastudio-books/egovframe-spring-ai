@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 /**
- * {@link DocumentBatchService}의 9장 기이 구현체.
+ * {@link DocumentBatchService}의 9장 기본 구현체.
  *
  * <p>핵심 흐름:
  * <ol>

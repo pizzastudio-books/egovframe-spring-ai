@@ -41,8 +41,8 @@ import java.util.regex.Pattern;
 @RequiredArgsConstructor
 public class KeywordHybridRetriever {
 
-    /** 조항 마커: "제3조", "3조", "제 3 조" 등을 모두 잡는다. */
-    private static final Pattern ARTICLE_REF = Pattern.compile("제\\s?(\\d+)\\s?조");
+    /** 조항 마커: "제3조", "제 3 조", "제3조의2"를 찾는다. */
+    private static final Pattern ARTICLE_REF = Pattern.compile("제\\s?\\d+\\s?조(?:의\\s?\\d+)?");
 
     /** 법령명 마커: "○○ 조례", "OO조례". 단순 휴리스틱. */
     private static final Pattern LAW_REF = Pattern.compile("([가-힣A-Za-z○]+\\s*조례)");
@@ -66,8 +66,8 @@ public class KeywordHybridRetriever {
         }
 
         // 2) 키워드 부스트: 질의에 명시된 조항, 법령이 메타와 매칭되는 청크를 상위로
-        String articleHint = extractFirst(ARTICLE_REF, query);
-        String lawHint = extractFirst(LAW_REF, query);
+        String articleHint = stripWhitespace(extractFirst(ARTICLE_REF, query));
+        String lawHint = stripWhitespace(extractFirst(LAW_REF, query));
 
         Map<String, Document> boosted = new LinkedHashMap<>();
         List<Document> rest = new ArrayList<>();
@@ -77,10 +77,9 @@ public class KeywordHybridRetriever {
             String docLaw = String.valueOf(doc.getMetadata().getOrDefault("lawId", ""));
 
             boolean hitArticle = articleHint != null
-                    && docArticle.contains(articleHint);
+                    && articleHint.equals(stripWhitespace(docArticle));
             boolean hitLaw = lawHint != null
-                    && docLaw != null
-                    && docLaw.contains(stripWhitespace(lawHint));
+                    && stripWhitespace(docLaw).contains(lawHint);
 
             if (hitArticle || hitLaw) {
                 boosted.put(doc.getId(), doc);

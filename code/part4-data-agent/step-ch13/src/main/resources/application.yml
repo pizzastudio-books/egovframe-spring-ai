@@ -1,12 +1,9 @@
 # =========================================================
-#  7장 공통 설정: 2부 최종 완성형
-# =========================================================
-#  6장 설정과 동일. 이 장은 코드(Advisor, Service) 차원의 확장만 있고
-#  외부 의존 인프라(Redis, pgvector, Ollama)는 그대로다.
+#  13장 공통 설정
 # =========================================================
 spring:
   application:
-    name: step-ch07-final-retrieval-quality
+    name: step-ch13-mcp-server
   profiles:
     active: ${SPRING_PROFILES_ACTIVE:dev}
 
